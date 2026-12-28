@@ -193,6 +193,12 @@ dialog>div{padding:8px clamp(16px,3vw,32px) 28px}dialog .film{border-top:0;paddi
 .riga{border-top:1.5px solid var(--riga);padding:12px 0;display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px 14px;align-content:start}
 .riga .loc{align-self:start}
 .riga strong{display:block;line-height:1.3}.riga p{color:var(--soft);font-size:14px}.riga .voti{margin-top:8px}
+.apre{border:0;background:none;padding:0;text-align:start;display:block;align-self:start}div>.apre{padding:12px 0;margin:-12px 0;min-width:44px}.apre:hover strong{text-decoration:underline}
+.simili h3{margin:0 0 14px}.simili .seg{max-width:420px}.simili .seg button{flex:1}.simili .meta{margin:12px 0 16px}
+.sim{width:100%;border:0;border-top:1.5px solid var(--riga);background:none;padding:12px 0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;text-align:start;line-height:1.35}
+.sim b{font:400 30px/1 var(--tit);color:var(--acc);margin-inline-end:10px}.sim span span{color:var(--soft)}.sim:hover strong{text-decoration:underline}
+.sim small{display:inline-block;margin:2px 4px 2px 0;border:1.5px solid var(--riga);border-radius:5px;padding:2px 7px;font-size:13px;font-weight:600;white-space:nowrap}.sim .molto{border-color:var(--acc);color:var(--acc)}.sim span .co{display:block;margin-top:6px;color:var(--ink)}
+.chiedic{border-top:1.5px solid var(--riga);padding-top:16px;display:grid;gap:10px;justify-items:start}.torna{font-weight:700;margin-bottom:10px;text-align:start}
 .voti{display:flex;flex-wrap:wrap;gap:6px}
 .voti button{border:1.5px solid var(--riga);background:var(--bg);border-radius:7px;min-height:44px;padding:0 11px;font-size:14px;font-weight:600}
 .voti button:hover{border-color:var(--ink)}
@@ -453,7 +459,7 @@ function esito(){
  metti(b,`<article data-i="${i}">${avviso?`<p class="avv">${avviso}</p>`:''}<div class="film">${loc(c,true)}<div class="capo">${testaVoto(c)}
  <h2 tabindex="-1">${e(c.t)}</h2><p class="meta">${dati(c)}</p></div><div>
  <p class="verdetto">${verdetto(c)}</p>${somiglia(i,p)}
- ${bottoni(i)}<div class="link">${sample?'<button type="button" data-a="perme">Fa per me?</button>':''}${link(c)}</div>
+ ${bottoni(i)}<div class="azioni"><button class="pieno" type="button" data-a="simili">Trova film simili</button></div><div class="link">${sample?'<button type="button" data-a="perme">Fa per me?</button>':''}${link(c)}</div>
  <div class="arringa" hidden aria-live="polite"></div></div></div></article>
  ${resto.length?`<div class="altri"><p>${'Oppure'}</p>${resto.map(({c})=>`<button type="button" data-i="${c.i}" data-a="apri">${loc(c)}<b>${voto(c.v)}</b><span><strong>${e(c.t)}</strong> <span>${c.o?e(c.o)+', ':''}${c.a}</span></span></button>`).join('')}</div>`:''}
  ${in_corso?'<p class="meta">Per ora cerco tra i più famosi, sto caricando tutti gli altri…</p>':vErr?'<p class="meta">Non riesco a caricare l\'elenco completo: qui ci sono solo i film più famosi.</p>':''}`);
@@ -678,6 +684,7 @@ function trovaFilm(t,a){
  const k=norm(t),l=(nomi.get(k)||nomi.get(k.replace(/^(the|il|la|lo|l|a) /,''))||[]).filter(c=>!a||Math.abs(c.a-a)<=1);
  return l.sort((x,y)=>y.n-x.n)[0]}
 function dico(t,s){insegna(t,s);$('mstato').textContent=ctl?`${s}: ${t}`:''}
+const righe=s=>s.split('\n').map(l=>{const a=l.indexOf('{'),b=l.lastIndexOf('}');if(a<0||b<a)return;try{return JSON.parse(l.slice(a,b+1))}catch{}}).filter(x=>x?.titolo);
 async function chiedi(testo,mix){
  const ripiego=()=>mix?(modi(mix.nota||''),mostrati.clear(),mescola(mix.a,mix.b,mix.w,testo)):capisci(testo);
  if(!sample){ripiego();return}
@@ -687,7 +694,6 @@ async function chiedi(testo,mix){
  const msg=[{role:'user',content:regole()},...prec,{role:'user',content:'RICHIESTA: '+dom1+(vista.film.length&&prec.length?`\n(Gli ultimi mostrati: ${vista.film.map(nome).join('; ')}. Non ripeterli.)`:'')}];
  occupato(true);dico(mix?'Mescolo gli stili':'Ci penso su','Leggo la tua richiesta');
  $('stasera').setAttribute('aria-busy','true');$('spiega').textContent='Claude sta scegliendo: con calma, può volerci anche un minuto.';
- const righe=s=>s.split('\n').map(l=>{const a=l.indexOf('{'),b=l.lastIndexOf('}');if(a<0||b<a)return;try{return JSON.parse(l.slice(a,b+1))}catch{}}).filter(x=>x?.titolo);
  let testoR='',err=null;
  try{const r=await sample(msg,{modelTier:'complex',cache:false,signal:mio.signal,onText:({text})=>{const l=righe(text),u=l.at(-1);if(u&&ctl===mio)dico(trovaFilm(u.titolo,+u.anno)?.t||String(u.titolo),`Candidato ${l.length} di 9`)}});testoR=r.text}
  catch(x){err=x;testoR=x?.text||''}
@@ -859,10 +865,10 @@ function cartella(i,sola){ // sola: aperta da sola nella finestra
  <p class="meta">${dati(c)}</p>
  <div class="gradi">${tacche('Crudo',s.cr)}${tacche('Impegno',s.im)}${!sola&&visto(i)?'<span><strong>Già visto</strong></span>':!sola&&st(i)==='lista'?'<span><strong>In lista</strong></span>':''}</div></div>
  <div class="corpo">${somiglia(i,p,sola?null:s.da)}<p>${e(sola&&!S.has(i)&&!visto(i)?`Per questo non ho ancora scritto una scheda.${sample?' Con «Fa per me?» te lo dico al volo.':''}`:s.pe)}</p>${anche(!sola&&s.da?{tuo:p?.tuo}:p)}${s.oc?`<p class="occhio"><b>Da sapere prima:</b> ${e(s.oc)}</p>`:''}
- ${sola?`<div class="azioni">${bottoni(i,['amato','no','scartato'].includes(st(i))?'<button type="button" data-a="perche">Perché?</button>':'')}</div>`
+ ${sola?`<div class="azioni">${bottoni(i,['amato','no','scartato'].includes(st(i))?'<button type="button" data-a="perche">Perché?</button>':'')}</div><div class="azioni"><button class="pieno" type="button" data-a="simili">Trova film simili</button></div>`
  :`<div class="azioni">${visto(i)?'':`<button class="pieno" type="button" data-s="lista">${st(i)==='lista'?'È in lista':'Lo voglio vedere'}</button><button class="vuoto" type="button" data-a="visto">Già visto</button><button class="vuoto" type="button" data-s="scartato">Non mi va</button>`}</div>
  <div class="azioni" data-r hidden><span>Com'era?</span>${VISTI.map(k=>`<button class="vuoto" type="button" data-s="${k}">${STATI[k]}</button>`).join('')}</div>`}
- <div class="link">${sample?`<button type="button" data-a="${S.has(i)||vista.schede?.[i]?.pe?'convinci':'perme'}">${S.has(i)||vista.schede?.[i]?.pe?'Convincimi meglio':'Fa per me?'}</button>`:''}${link(c)}</div>
+ <div class="link">${sample?`<button type="button" data-a="${S.has(i)||vista.schede?.[i]?.pe?'convinci':'perme'}">${S.has(i)||vista.schede?.[i]?.pe?'Convincimi meglio':'Fa per me?'}</button>`:''}${sola?'':'<button type="button" data-a="simili">Film simili</button>'}${link(c)}</div>
  <div class="arringa" hidden aria-live="polite"></div></div></article>`}
 function disegna(){
  vista.film.sort((a,b)=>idx.get(b).v-idx.get(a).v||idx.get(b).n-idx.get(a).n);paragoni();
@@ -920,14 +926,87 @@ function muro(){
  l.sort(o==='anno'?(a,b)=>b.a-a.a||b.v-a.v:o==='fama'?(a,b)=>b.n-a.n:o==='durata'?(a,b)=>(a.d||999)-(b.d||999)||b.v-a.v:ad?(a,b)=>ad.get(b.i)-ad.get(a.i):(a,b)=>b.v-a.v||b.n-a.n);
  $('quantim').textContent=l.length===1?'Un film':`${l.length.toLocaleString('it-IT')} film`;$('ancora').hidden=l.length<=muroN;
  metti($('muro'),l.length?l.slice(0,muroN).map(c=>`<button type="button" data-i="${c.i}" data-a="scheda">${loc(c)}<b>${voto(c.v)}${st(c.i)&&st(c.i)!=='mai'?`<small>${STATI[st(c.i)]}</small>`:''}</b><span><strong>${e(c.t)}</strong> <span>${c.a}</span></span></button>`).join(''):'<p style="grid-column:1/-1">Nessun film con tutti questi filtri insieme: togline uno.</p>')}
-function apriScheda(i){const d=$('finestra');metti($('dentro'),cartella(i,true));d.dataset.i=i;d.dataset.t='scheda';if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('h3')?.focus({preventScroll:true})}
+function apriScheda(i){const d=$('finestra');metti($('dentro'),(daSimili?`<button class="testuale torna" type="button" data-a="simili" data-i="${daSimili}">Torna ai film simili a ${e(nomeB(daSimili))}</button>`:'')+cartella(i,true));d.dataset.i=i;d.dataset.t='scheda';if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('h3')?.focus({preventScroll:true})}
 function apriPerche(i){
  const d=$('finestra'),c=idx.get(i),x=stati.get(i),q=domandaFilm(i),o=[...new Set([...q.o,...(x?.m||[])])];
  metti($('dentro'),`<div class="dom" data-i="${i}"><div class="volti">${loc(c)}</div><h3 tabindex="-1">${e(q.q)}</h3>${opzioni(o,x?.m)}${scritto('pt','Oppure dimmelo con parole tue',x?.pe,'','Salva')}</div>`);
  d.dataset.i=i;d.dataset.t='perche';if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('h3').focus({preventScroll:true})}
 
+/* ---------- film simili a uno, tra visti e non visti ---------- */
+let simI='',simQ='tutti',simTop=0,daSimili='',simCtl=null;const simClaude=new Map;
+const simOk=(c,i)=>c.i!==i&&c.v>=6.5&&!haG(c,'Horror')&&!['no','scartato'].includes(st(c.i))&&(visto(c.i)||c.a>=1990&&(!SEGUITI[c.i]||SEGUITI[c.i]===i||visto(SEGUITI[c.i])));
+let SM=null;const smFilm=new Map,smFile={}; // dati per la somiglianza, scaricati solo al primo uso
+const smPrendi=n=>smFile[n]??=(async()=>{const r=await fetch(n);if(!r.ok)throw r;const d=await r.json();SM??=d.nomi?d:null;
+  const v=new Int8Array(Uint8Array.from(atob(d.v),c=>c.charCodeAt(0)).buffer);
+  d.i.forEach((x,n)=>{const e=[...v.subarray(n*32,n*32+32)],q=Math.hypot(...e)||1;smFilm.set('tt'+String(x).padStart(7,'0'),{k:[...new Set(d.k[n])],m:d.k[n],s:d.s[n],l:d.l[n]||'',e:e.map(y=>y/q)})})})().catch(x=>{delete smFile[n];throw x});
+async function caricaSimili(i){await smPrendi('simili.json');if([i,...stati.keys()].some(j=>!smFilm.has(j)&&(j===i||visto(j))))await smPrendi('simili-altri.json')}
+const smRegia=c=>c.r?c.r.split(', '):[],smGen=c=>c.gv??=(()=>{const l=gen(c).map(g=>[g,SM.generi[g]||1]),q=Math.hypot(...l.map(x=>x[1]))||1;return Object.fromEntries(l.map(([g,x])=>[g,x/q]))})(),
+ smPeso=(x,k)=>SM.peso[k]/100*(1+.5*(x.m.filter(y=>y===k).length-1)),smNorma=x=>x.q??=Math.sqrt(80+x.k.reduce((s,k)=>s+smPeso(x,k)**2,0)),
+ smTratto=t=>{if(!smTr){smTr={};for(const s of scelte)for(const t of s.tr)smTr[t]=(smTr[t]||0)+1}return Math.log(scelte.length/(smTr[t]||1))/2};let smTr=null;
+function vicinanza(a,b){ // trama, parole chiave, generi, regia e firma
+ const p=smFilm.get(a.i),q=smFilm.get(b.i),ga=smGen(a),gb=smGen(b),ra=smRegia(a);let x=0;
+ for(const g in ga)x+=.4*ga[g]*(gb[g]||0);if(smRegia(b).some(r=>ra.includes(r)))x+=.25;
+ if(p&&q){let y=0;for(let n=0;n<32;n++)y+=p.e[n]*q.e[n];x+=.5*y;y=0;for(const k of q.k)if(p.k.includes(k))y+=smPeso(p,k)*smPeso(q,k);x+=2.2*y/smNorma(p)/smNorma(q);if(q.s.some(s=>p.s.includes(s)))x+=.12;if(p.l&&p.l===q.l)x+=.12}
+ const s=S.get(a.i),t=S.get(b.i);if(s&&t)for(const y of s.tr)if(t.tr.includes(y))x+=.12*smTratto(y);
+ if(t&&(t.sid===a.i||t.sid2===a.i)||s&&(s.sid===b.i||s.sid2===b.i))x+=.6;
+ return x}
+const UGUALI={'la musica':'musica','l\'Italia':'italia','due amici inseparabili':'legami','la sopravvivenza':'sopravvivenza','innamorarsi':'amore','la commedia romantica':'amore','l\'ossessione':'ossessione','un genio':'genio','i soldi':'soldi','una vendetta':'vendetta','la comicità assurda':'assurdo','l\'amicizia':'legami','un\'amicizia tra uomini':'legami'},
+ DEBOLI=new Set(['scontri','ridere','spettacolo','tensione','legami','amore','dialoghi','ritmo','emozione']);
+function inComune(a,c){ // [frase, forza]: dal più particolare al più generico, senza dire due volte la stessa cosa
+ const s=S.get(c.i);if(s?.sid===a.i)return[s.co,3];if(s?.sid2===a.i)return[s.co2,3];
+ const p=smFilm.get(a.i),q=smFilm.get(c.i),r=smRegia(a).find(x=>smRegia(c).includes(x)),l=[],detti=new Set;let forza=0;
+ const dico=(x,t,n)=>{if(l.length>2||t&&detti.has(t))return;if(t)detti.add(t);l.push(x);forza+=n};
+ if(r)dico(`lo stesso regista (${r})`,'',1);
+ if(p&&q){for(const k of q.k.filter(k=>k<SM.nomi.length&&p.k.includes(k)).sort((x,y)=>SM.peso[y]-SM.peso[x]).slice(0,3))dico(SM.nomi[k],UGUALI[SM.nomi[k]],1);
+  if(l.length<3){const w=q.s.find(x=>p.s.includes(x)&&!smRegia(a).includes(SM.autori[x]));if(w!==undefined)dico('la firma di '+SM.autori[w],'',1)}
+  if(p.l==='it'&&q.l==='it')dico('il cinema italiano','italia',.8)}
+ if(l.length<2){const B=tratti(c);for(const t of tratti(a).filter(t=>B.includes(t)&&!NEG.has(t)&&t!=='sottotitoli').sort((x,y)=>DEBOLI.has(x)-DEBOLI.has(y)))if(l.length<2)dico(etich(t),t,DEBOLI.has(t)?.4:.8)}
+ if(l.length<2){const G=gen(c);for(const g of gen(a))if(l.length<2&&G.includes(g)&&NG[g])dico(NG[g],DAG[g],.2)}
+ return[maiu(l.length>1?l.slice(0,-1).join(', ')+' e '+l.at(-1):l[0]||''),forza]}
+function simili(i){ // due gruppi: mai visti e già visti, i più vicini al film scelto
+ const A=idx.get(i),l=[],g={nuovi:[],visti:[]},n={nuovi:10,visti:8},soglia={nuovi:.45,visti:.52};
+ for(const c of idx.values()){if(!simOk(c,i))continue;const y=vicinanza(A,c),k=visto(c.i)?'visti':'nuovi';if(y<.3)continue;
+  l.push([y+.1*Math.exp(-Math.abs(A.a-c.a)/15)+(k==='visti'?0:.2*Math.log10(c.n))+(c.v-7)*.04+stretto(affine(c)*.03,.1),c,k,y])}
+ l.sort((a,b)=>b[0]-a[0]);const vr={};
+ for(const largo of[false,true])for(const[x,c,k,y]of l){ // secondo giro, più di manica larga, solo se i mai visti sono pochi
+  if(largo?k==='visti'||g.nuovi.length>3||g.nuovi.some(o=>o.c===c):y<soglia[k])continue;
+  const r=k+c.r;if(g[k].length>=n[k]||(vr[r]||0)>3)continue;const[co,z]=inComune(A,c);if(z<(largo?.4:.8))continue;vr[r]=(vr[r]||0)+1;g[k].push({c,co,y,x})}
+ const cl=simClaude.get(i);if(cl)for(const k in g){const m=cl.filter(x=>visto(x.c.i)===(k==='visti')&&simOk(x.c,i));if(m.length)g[k]=m}
+ return g}
+function apriSimili(i,torna){
+ if(simI!==i)simQ='tutti';simI=i;daSimili='';const d=$('finestra');d.dataset.t='simili';d.dataset.i=i;
+ const pronti=!!SM&&smFilm.has(i);if(pronti)disegnaSimili();else{metti($('dentro'),`<div class="simili"><h3 tabindex="-1">Film simili a ${e(nomeB(i))}</h3><p class="meta" role="status">Cerco tra quasi 5 mila film…</p></div>`);
+  const qui=()=>d.open&&d.dataset.t==='simili'&&simI===i;caricaSimili(i).then(()=>{if(qui()){disegnaSimili();d.querySelector('h3').focus({preventScroll:true})}},()=>{if(qui())metti($('dentro'),`<div class="simili"><h3 tabindex="-1">Film simili a ${e(nomeB(i))}</h3><p class="avviso">Non riesco a scaricare i dati: controlla la connessione.</p><button class="vuoto" type="button" data-a="simili" data-i="${i}">Riprova</button></div>`)})}
+ if(!d.open)d.showModal();d.scrollTop=torna?simTop:0;d.querySelector('h3').focus({preventScroll:true})}
+function disegnaSimili(){
+ const i=simI,g=simili(i),l=(simQ==='tutti'?[...g.nuovi.slice(0,7),...g.visti.slice(0,4)]:g[simQ]).sort((a,b)=>b.c.v-a.c.v||b.c.n-a.c.n),t=e(nomeB(i));
+ metti($('dentro'),`<div class="simili" data-i="${i}"><h3 tabindex="-1">Film simili a ${t}</h3><div class="seg" id="simq" role="group" aria-label="Quali film">${[['tutti','Tutti e due'],['nuovi','Mai visti'],['visti','Già visti']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${simQ===k}">${n}</button>`).join('')}</div>
+ <p class="meta">${simClaude.has(i)?'Scelti da Claude. ':''}In ordine di voto IMDb. Sotto ogni titolo, cos'ha in comune con ${t}.</p>
+ ${l.map(({c,co,y})=>`<button type="button" class="sim" data-i="${c.i}" data-a="scheda">${loc(c)}<span><b>${voto(c.v)}</b><strong>${e(c.t)}</strong> <span>${c.a}</span>${y>1.15?' <small class="molto">Molto simile</small>':''}${visto(c.i)?` <small>Già visto${st(c.i)==='amato'?', amato':''}</small>`:st(c.i)==='lista'?' <small>In lista</small>':''}<span class="co">${e(punto(co))}.</span></span></button>`).join('')||`<p class="avviso">${simQ==='visti'?'Tra i film che hai già visto non ce n\'è uno abbastanza simile.':'Non trovo film abbastanza simili.'}</p>`}${simQ==='tutti'&&l.length&&!g.visti.length?'<p class="meta">Tra i film che hai già visto non ce n\'è uno abbastanza simile.</p>':''}
+ ${sample&&!simClaude.has(i)?`<div class="chiedic"><p>Vuoi paragoni più precisi? Claude cerca tra tutti i film, visti e non visti.</p><button class="vuoto" type="button" data-a="simclaude"${simCtl?' disabled':''}>${simCtl?'Cerco…':'Chiedi a Claude'}</button><p class="meta" id="simstato" role="status"></p></div>`:''}</div>`)}
+async function similiClaude(i){
+ simCtl?.abort();const mio=simCtl=new AbortController,c=idx.get(i),dire=t=>{if(simCtl===mio&&$('simstato'))$('simstato').textContent=t};
+ disegnaSimili();dire('Claude sta scegliendo: può volerci un minuto.');let t='',err;
+ try{t=(await sample(`Una persona italiana ha appena trovato un film e vuole vederne altri molto simili, sia mai visti sia già visti da rivedere.
+${dossier()}
+
+IL FILM: ${nome(i)}, regia di ${c.r||'ignota'}${c.c?`, con ${c.c}`:''}, generi ${c.g||'ignoti'}.
+
+Trova 12 film davvero simili a questo per storia, tono e ritmo, non solo per genere: circa 8 che non ha mai visto e fino a 4 presi dagli elenchi di quelli che ha visto e le sono piaciuti, ma solo se somigliano davvero.
+- Voto IMDb di almeno 6,5, quasi tutti da 7 in su. Dal 2000 in poi, al massimo due degli anni '90. Niente horror, serie TV, documentari o corti.
+- Niente film rifiutati o non piaciuti.
+- Se non sei certo di un dettaglio, non scriverlo. Niente spoiler.
+Rispondi solo con una riga per film, ognuna un oggetto JSON:
+{"titolo":"titolo originale","anno":2015,"comune":"cosa hanno in comune di preciso con ${breve(c.t).replace(/"/g,'')}, massimo 20 parole"}`,{modelTier:'complex',cache:false,signal:mio.signal,onText:({text})=>dire(`Trovati ${righe(text).length} di 12`)})).text}
+ catch(x){err=x;t=x?.text||''}
+ if(simCtl!==mio)return;simCtl=null;
+ const via=new Set,l=righe(t).map(x=>({c:trovaFilm(x.titolo,+x.anno),co:String(x.comune||'')})).filter(x=>x.c&&x.co&&simOk(x.c,i)&&!via.has(x.c.i)&&via.add(x.c.i));
+ if(l.length)simClaude.set(i,l);
+ if(!$('finestra').open||$('finestra').dataset.t!=='simili'||simI!==i)return;
+ disegnaSimili();if(!l.length&&$('simstato'))$('simstato').textContent=err?.code==='rate_limited'?'Hai raggiunto il limite di richieste a Claude: riprova più tardi.':err?.code==='not_granted'?'Senza il permesso di usare Claude restano i miei paragoni.':'Claude non ha risposto: riprova tra poco.'}
+
 /* ---------- i miei film ---------- */
-const riga=(c,x)=>{const y=stati.get(c.i),m=y&&motivo(y);return`<div class="riga" data-i="${c.i}">${loc(c)}<div><strong>${e(c.t)}</strong><p>${c.a}, IMDb ${voto(c.v)}${c.r?', '+e(c.r):''}</p>${m?`<p>Perché: ${e(m)}</p>`:''}${bottoni(c.i,(['amato','no','scartato'].includes(y?.s)?`<button type="button" data-a="perche">Perché?</button>`:'')+(x||''))}</div></div>`};
+const riga=(c,x)=>{const y=stati.get(c.i),m=y&&motivo(y);return`<div class="riga" data-i="${c.i}"><button type="button" class="apre" data-a="scheda" tabindex="-1" aria-hidden="true">${loc(c)}</button><div><button type="button" class="apre" data-a="scheda"><strong>${e(c.t)}</strong></button><p>${c.a}, IMDb ${voto(c.v)}${c.r?', '+e(c.r):''}</p>${m?`<p>Perché: ${e(m)}</p>`:''}${bottoni(c.i,(['amato','no','scartato'].includes(y?.s)?`<button type="button" data-a="perche">Perché?</button>`:'')+(x||''))}</div></div>`};
 function gusti(){
  const q=norm($('cerca').value);if(q.length<2){$('prova').innerHTML='';return}
  const l=cercaFilm(q,12).l.map(x=>x.c);
@@ -1055,7 +1134,9 @@ function agisci(x){const b=x.target.closest('button');if(!b)return;const i=b.clo
  else if(b.dataset.a==='visto'){const r=b.closest('.film').querySelector('[data-r]');r.hidden=false;b.closest('.azioni').hidden=true;r.querySelector('button').focus()}
  else if(b.dataset.a==='convinci')convinci(i,b);
  else if(b.dataset.a==='perme')perMe(i,b);
- else if(b.dataset.a==='scheda')apriScheda(i);
+ else if(b.dataset.a==='scheda'){daSimili=b.closest('.simili')?simI:'';if(daSimili)simTop=$('finestra').scrollTop;apriScheda(i)}
+ else if(b.dataset.a==='simili')apriSimili(i,b.classList.contains('torna'));
+ else if(b.dataset.a==='simclaude')similiClaude(i);
  else if(b.dataset.a==='perche')apriPerche(i);
  else if(b.dataset.a==='apri'){rap.i=i;rap.toccato=true;esito();$('esito').querySelector('h2').focus({preventScroll:true});$('rapido').scrollIntoView({block:'nearest'})}
  else if(b.dataset.a==='togli')segna(i,null)}
@@ -1063,11 +1144,12 @@ for(const z of[document.querySelector('main'),$('esito'),$('finestra')])z.addEve
 document.addEventListener('click',x=>{const b=x.target.closest('[data-o]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
 $('chiudi').onclick=()=>$('finestra').close();
 $('finestra').onclick=x=>{if(x.target===$('finestra'))$('finestra').close()};
-$('finestra').onclose=async()=>{document.body.append($('toast'));if(voce.on)await zitta();$('dentro').innerHTML=''};
+$('finestra').onclose=async()=>{document.body.append($('toast'));daSimili='';simCtl?.abort();if(voce.on)await zitta();if(!$('finestra').open)$('dentro').innerHTML=''};
 $('dentro').addEventListener('click',async x=>{if(!x.target.closest('[data-q=avanti]'))return;await zitta();const i=$('finestra').dataset.i;motiva(i,presi($('dentro')),$('pt').value.trim());$('finestra').close();tutto();avvisa(`${nomeB(i)}: ho segnato il perché`)});
 $('schede').onclick=x=>{const b=x.target.closest('button');if(b){scheda=b.dataset.k;miei()}};
 $('cerca').oninput=()=>cat.length&&gusti();
 $('mix').onclick=x=>{const b=x.target.closest('[data-p]');if(b&&cat.length)apriScelta(b.dataset.p)};
+$('dentro').addEventListener('click',x=>{const b=x.target.closest('#simq button');if(b){simQ=b.dataset.k;disegnaSimili();$('dentro').querySelector(`#simq [data-k=${simQ}]`).focus({preventScroll:true})}});
 $('dentro').addEventListener('input',x=>{if(x.target.id==='mcerca')striscia()});
 $('dentro').addEventListener('submit',x=>{x.preventDefault();const i=$('mcerca')?.value.trim().length>1&&$('striscia').querySelector('button')?.dataset.i;if(i)scelto(i)});
 $('dentro').addEventListener('click',x=>{const i=x.target.closest('#striscia button')?.dataset.i;if(i)scelto(i)});

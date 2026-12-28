@@ -6,6 +6,7 @@ Una pagina che consiglia film: scrivi cosa hai voglia di vedere e ricevi cinque 
 - **Mescola**: scegli due film e cerca quelli che stanno in mezzo, dicendo cosa prendono da ciascuno.
 - **Sfoglia**: la parete delle locandine, con tutti i filtri e l'ordinamento.
 - **Miei film**: quello che hai segnato, con il perché.
+- **Trova film simili**: nella scheda di ogni film, quelli che gli somigliano tra i mai visti e i già visti, con cos'hanno in comune.
 
 - `sito/index.html`: la pagina (HTML, CSS e JavaScript, senza build).
 - `dati/scelte-*.txt`: le schede scritte a mano, una riga per film.
@@ -14,8 +15,9 @@ Una pagina che consiglia film: scrivi cosa hai voglia di vedere e ricevi cinque 
 - `dati/costruisci.py`: scarica i dataset ufficiali IMDb e genera `sito/catalogo.json` (i film tra cui scegliere i consigli), `sito/scelte.json` (le schede) e `sito/voti.json` (tutti gli altri film con almeno mille voti, per «Che voto ha?»).
 
 - `dati/locandine.py`: prende da TMDB locandine, paesi, lingue e temi e genera `sito/extra.json` e i fogli di immagini in `sito/loc/`.
+- `dati/somiglianze.py`: dalla stessa copia dei dati TMDB genera `sito/simili.json` e `sito/simili-altri.json`, usati da «Trova film simili». Le parole chiave in italiano sono in `dati/parole.txt`.
 
-Catalogo, schede, voti, `extra.json` e locandine contengono dati IMDb e TMDB, concessi solo per uso personale e non commerciale: per questo non sono nel repository e vanno generati.
+Catalogo, schede, voti, `extra.json`, somiglianze e locandine contengono dati IMDb e TMDB, concessi solo per uso personale e non commerciale: per questo non sono nel repository e vanno generati.
 
 ## Provarla
 
