@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Stasera si guarda</title>
-<meta name="claude:search" content="Consigliere di film personale in italiano. Scrivi o detti cosa hai voglia di vedere e ricevi cinque film in ordine di voto IMDb, ognuno con a quale film assomiglia, perché guardarlo e il difetto da sapere prima. Si segnano i film visti, amati e da vedere e i consigli si adattano. Ha l'aspetto dell'insegna luminosa di un cinema, rossa e bianca. Simile a: cosa guardo stasera, movie recommender, watchlist.">
+<meta name="claude:search" content="Consigliere di film personale in italiano. Scrivi o detti cosa hai voglia di vedere e ricevi cinque film in ordine di voto IMDb, ognuno con a quale film assomiglia, perché guardarlo e il difetto da sapere prima. Si segnano i film visti, amati e da vedere e i consigli si adattano. In cima si cerca al volo il voto IMDb di qualsiasi film. Ha l'aspetto dell'insegna luminosa di un cinema, rossa e bianca. Simile a: cosa guardo stasera, movie recommender, watchlist, che voto ha su IMDb.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=League+Gothic&display=swap">
 <style>
@@ -31,6 +31,20 @@ a{color:inherit;text-underline-offset:3px}
 claude-header{display:flex;align-items:center;gap:4px 18px;height:44px;font-size:14px;--claude-color:#fff;--claude-background:transparent}
 claude-header nav{display:flex;gap:16px;margin-inline-end:auto}
 claude-header a{color:#fff;text-decoration:none;padding:12px 0}claude-header a:hover{text-decoration:underline}
+.rapido{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0 20px}
+.rapido label{font:400 30px/1 var(--tit)}
+.rapido input{flex:1 1 220px;min-height:48px;border:0;border-radius:8px;background:#fff;color:#1e1011;color-scheme:light;padding:0 14px;font-size:17px}
+.rapido input::placeholder{color:#75605f}
+.esito{flex:1 1 100%;background:#fff;color:#1e1011;color-scheme:light;border-radius:10px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px}
+.esito :focus-visible{outline-color:var(--acc)}
+.esito h2{font-size:clamp(30px,3.4vw,40px)}.esito h2:focus{outline:0}
+.esito .verdetto{margin-top:12px;font-weight:600}.esito .simile{margin:10px 0 0;font-size:16px}
+.esito .voti{margin-top:14px}.esito .avv{margin-bottom:14px;color:var(--soft)}
+.altri p{font-weight:700;font-size:15px;margin-bottom:4px}
+.altri button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 0;border:0;border-top:1.5px solid var(--riga);background:none;text-align:start;line-height:1.3}
+.altri button b{font:400 28px/1 var(--tit);color:var(--acc)}.altri button span span{color:var(--soft);font-size:14px}
+.altri button:hover strong{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .scena{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:10px}
 .insegna{border:0;padding:0;background:none;display:block;width:100%;text-align:inherit}
 .cappello{display:block;width:max-content;max-width:92%;margin:0 auto -2px;background:#fff;color:#b8121a;font:400 clamp(26px,4.4vw,40px)/1 var(--tit);padding:9px 26px 7px;border-radius:8px 8px 0 0;text-transform:uppercase;letter-spacing:.03em}
@@ -111,7 +125,7 @@ section.band{padding-block:clamp(32px,4.5vw,64px)}
 footer{background:var(--rosso2);color:#fff;padding-block:26px;font-size:14px}footer p{max-width:85ch}footer p+p{margin-top:6px}
 #toast{position:fixed;inset:auto 16px 18px;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:#1e1011;color:#fff;border:1px solid #fff3;border-radius:9px;padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center;z-index:9;font-size:15px}
 #toast button{border:0;background:none;color:var(--lampada);font-weight:700;min-height:44px;padding:0 10px}
-@media(min-width:960px){.scena{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:18px}.pannello{height:clamp(280px,25vw,350px)}.film{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(min-width:960px){.scena{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:18px}.esito.due{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.pannello{height:clamp(280px,25vw,350px)}.film{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 @media(max-width:520px){.azioni .pieno,.azioni .vuoto{padding:0 11px}.seg{width:100%}.seg button{flex:1;padding:0 6px}.capo{grid-template-columns:66px minmax(0,1fr);gap:12px}.voto{font-size:58px}.filtri label{flex:1 1 100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -119,6 +133,7 @@ footer{background:var(--rosso2);color:#fff;padding-block:26px;font-size:14px}foo
 <body>
 <header class="hero band"><div class="in">
   <claude-header><nav aria-label="Sezioni"><a href="#stasera">Consigli</a><a href="#gusti">I miei gusti</a><a href="#miei">I miei film</a></nav></claude-header>
+  <form class="rapido" id="rapido" role="search"><label for="vq">Che voto ha?</label><input id="vq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Titolo, es. Heat"><div class="esito" id="esito" hidden></div><p class="sr" id="vs" role="status"></p></form>
   <div class="scena">
     <button class="insegna" id="insegna" type="button" aria-label="Vai al film consigliato">
       <span class="cappello">Stasera si guarda</span>
@@ -194,6 +209,75 @@ const leggi=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{retu
  scrivi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
  st=i=>stati.get(i)?.s, visto=i=>VISTI.includes(st(i)),
  breve=t=>{const [a,b]=t.split(' - ');if(b&&!/^parte/i.test(b)&&t.length>24)t=a;return t.length>40?t.split(': ')[0]:t};
+
+/* ---------- «Che voto ha?»: ricerca su tutti i film, anche vecchi o brutti ---------- */
+const ART=/^(the|il|la|lo|l|i|gli|le|a|an|un|una|uno) /,ROM={ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10},
+ chiave=s=>norm(s).replace(/\b(and|[ivx]+)\b/g,x=>x==='and'?'e':ROM[x]??x),
+ chiavi=c=>c.q=[...new Set([c.t,c.o,c.p].filter(Boolean).map(chiave))],
+ altri=[];
+let vd=null,vPronti=false,vErr=false,rap={q:'',i:'',l:[],forse:false};
+function caricaVoti(){ // pesa qualche MB: si scarica solo quando serve
+ return vd??=(async()=>{vErr=false;const r=await fetch('voti.json');if(!r.ok)throw r;const l=await r.json();
+  for(let k=altri.length;k<l.length;k+=3000){
+   for(const[i,t,o,p,a,v,n,d,g,r]of l.slice(k,k+3000)){const c={i,t,o,p,a,v,n,d,g,r,c:'',k:norm(r)};chiavi(c);altri.push(c);idx.set(i,c)}
+   await new Promise(r=>setTimeout(r))}
+  vPronti=true})().catch(()=>{vd=null;vErr=true}).then(()=>{if(!rap.toccato)rapido();else esito();if($('cerca').value)gusti();miei()})}
+const dist=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return 9;let o,p=Array.from({length:b.length+1},(_,k)=>k); // conta anche due lettere scambiate come un errore solo
+ for(let i=1;i<=a.length;i++){const c=[i];let min=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],o[j-2]+1);if(c[j]<min)min=c[j]}if(min>m)return 9;o=p;p=c}
+ return p[b.length]};
+function cercaFilm(testo,n){ // ordina per somiglianza del titolo e, a parità, per fama
+ const q=chiave(testo);if(!q)return{l:[],forse:false};
+ const con=t=>({t,s:t.replace(ART,''),w:t.replace(ART,'').split(' '),u:t.replace(/ /g,''),x:norm(t).split(' ')}),A=con(q),
+  m=q.match(/^(.+) ((?:19|20)\d\d)$/),B=m&&con(m[1]),anno=m&&+m[2],l=[],tutti=[cat,altri],
+  titolo=(c,Q)=>{let b=-9;for(const k of c.q){const z=' '+k;
+   if(k!==Q.t&&k[0]===Q.t[0]&&k.length>=Q.u.length&&k.length<Q.u.length+5&&k.replace(/ /g,'')===Q.u){b=Math.max(b,2.6);continue} // «spiderman», «walle»
+   if(!Q.w.every(w=>z.includes(' '+w)))continue;
+   const s=k===Q.t?3:k.replace(ART,'')===Q.s?Q.t===Q.s?2.6:1.6:k.startsWith(Q.t)?1:.3;if(s>b)b=s}
+  return b>=0&&b<2&&c.t.includes(' - ')&&c.t.split(' - ').some(x=>chiave(x)===Q.t)?2:b};
+ for(const g of tutti)for(const c of g){let s=titolo(c,A);
+  if(B&&Math.abs(c.a-anno)<=1)s=Math.max(s,titolo(c,B)+(c.a===anno?.5:0));
+  if(s<0&&q.length>3){const z=' '+c.k+' ';if(A.x.every(w=>z.includes(' '+w)))s=A.x.every(w=>z.includes(' '+w+' '))?-1:-2} // registi e attori
+  if(s<-2||(q.length<2&&s<2.6))continue;l.push({c,s,p:s+Math.log10(c.n)})}
+ if(l.some(x=>x.s>=0))return{l:l.filter(x=>x.s>-2).sort((a,b)=>b.p-a.p).slice(0,n),forse:false};
+ const Q=B||A,max=Q.s.length>7?2:Q.s.length>3?1:0,v=[]; // nessun titolo: provo con gli errori di battitura
+ if(max)for(const g of tutti)for(const c of g){if(B&&Math.abs(c.a-anno)>1)continue;let d=9;for(const k of c.q)d=Math.min(d,dist(Q.s,k.replace(ART,''),max));if(d<=max)v.push({c,s:0,p:Math.log10(c.n)-d*1.5})}
+ const o=[...v,...l].sort((a,b)=>b.p-a.p).slice(0,n);return{l:o,forse:v.length>0&&o[0].s===0}}
+function domanda(t){ // «che voto ha Heat?» scritto nel riquadro grande
+ const q=norm(t).replace(/ (su|di|da) imdb$/,'').replace(/^(ciao|scusa|senti|ma|e|ok|allora) /,''),V='(?:voto|valutazione|punteggio|rating)',
+  m=q.match(new RegExp(`^(?:dimmi |mi dici |sai )?(?:che |quale? |quale? e |il |la |quale? e il |quale? e la )?${V}(?: su)?(?: imdb)? (?:ha preso|ha|di|del|dello|della|dei|per)(?: su imdb)?(?: il film| film)? (.+)$`))
+   ||q.match(/^quanto (?:ha preso|ha|prende|fa)(?: su)?(?: imdb)?(?: di voto)?(?: il film| film)? (.+)$/)
+   ||q.match(new RegExp(`^(.+?) (?:che|quale) ${V} (?:ha|prende)$`))||q.match(/^(.+?) quanto (?:ha|prende)(?: di voto)?$/)||q.match(/^com e valutato(?: il film)? (.+)$/);
+ return m?.[1].replace(/^film /,'')||''}
+async function daRiquadro(t){ // vero se era una domanda sul voto e ho risposto
+ const q=domanda(t);if(!q)return false;await caricaVoti();
+ const r=cercaFilm(q,1).l[0];
+ if(!(r?.s>=1)&&/^(almeno|minimo|sopra|oltre|piu|superior\w*|alt[oa]|buon\w*|qualcosa|un|una) |^\d( \d)?( (in su|o piu|e mezzo))?$/.test(q+' '))return false;
+ $('vq').value=q;rapido();$('rapido').scrollIntoView();$('esito').querySelector('h2')?.focus({preventScroll:true});return true}
+function rapido(){const q=$('vq').value.trim();rap={q,i:'',toccato:false,...cercaFilm(q,6)};rap.i=rap.l[0]?.c.i||'';esito()}
+function verdetto(c){
+ const s=st(c.i),a=[];
+ a.push(s==='amato'?'L\'hai visto e lo ami.':s==='visto'?'L\'hai già visto e ti andava bene.':s==='no'?'L\'hai già visto e non ti è piaciuto.':c.v>=7?'Il voto è dal 7 in su, come piace a te.':c.v>=6.5?'Il voto è tra 6,5 e 7: per te solo se ti convince la storia.':'Il voto è sotto il tuo 6,5: di solito lo salteresti.');
+ if(/Horror/.test(c.g))a.push('Però è un horror.');
+ if(!visto(c.i)&&c.a<1990)a.push('È più vecchio di quelli che scegli di solito.');
+ if(c.n<5000)a.push('Ha pochi voti, quindi vale come indicazione.');
+ return a.join(' ')}
+function esito(){
+ const b=$('esito'),{q,l,i,forse}=rap,c=idx.get(i);b.hidden=!q;if(!q){b.innerHTML='';$('vs').textContent='';return}
+ const resto=l.filter(x=>x.c.i!==i).slice(0,5),in_corso=!vPronti&&!vErr;b.classList.toggle('due',!!c&&!!resto.length);
+ if(!c){b.innerHTML=in_corso?'<p>Cerco tra tutti i film…</p>':`<p>Non trovo «${e(q)}». Può essere una serie, un film con meno di mille voti o uscito dopo ${quando()}. <a href="https://www.imdb.com/find/?q=${encodeURIComponent(q)}">Cercalo su IMDb</a></p>`;$('vs').textContent=in_corso?'':'Nessun film trovato';return}
+ const s=scelte.find(x=>x.i===i),k=l.find(x=>x.c.i===i)?.s,
+  avviso=rap.toccato||in_corso?'':forse?`Non trovo «${e(q)}». Forse cercavi questo:`:k<0?`Nessun titolo così. Il più famoso di o con «${e(q)}»:`:k<1?'Nessun titolo esatto. Il più vicino è:':'';
+ b.innerHTML=`<article data-i="${i}">${avviso?`<p class="avv">${avviso}</p>`:''}<div class="capo"><div class="voto">${voto(c.v)}<small>IMDb<br>${quanti(c.n)} voti</small></div><div>
+ <h2 tabindex="-1">${e(c.t)}</h2><p class="meta">${dati(c)}</p></div></div>
+ <p class="verdetto">${verdetto(c)}</p>${s?`<p class="simile"><b>Molto simile a ${e(s.si)}</b>. ${e(s.co)}.</p>`:''}
+ ${bottoni(i)}<div class="link">${sample?'<button type="button" data-a="perme">Fa per me?</button>':''}${link(c)}</div>
+ <div class="arringa" hidden aria-live="polite"></div></article>
+ ${resto.length?`<div class="altri"><p>${'Oppure'}</p>${resto.map(({c})=>`<button type="button" data-i="${c.i}" data-a="apri"><b>${voto(c.v)}</b><span><strong>${e(c.t)}</strong> <span>${c.o?e(c.o)+', ':''}${c.a}</span></span></button>`).join('')}</div>`:''}
+ ${in_corso?'<p class="meta">Per ora cerco tra i più famosi, sto caricando tutti gli altri…</p>':vErr?'<p class="meta">Non riesco a caricare l\'elenco completo: qui ci sono solo i film più famosi.</p>':''}`;
+ $('vs').textContent=`${avviso?'Titolo non esatto. ':''}${c.t}, ${c.a}: IMDb ${voto(c.v)}`}
+function aggiornaEsito(){ // cambia solo i bottoni, così non si perde quello che stai leggendo
+ const a=$('esito').querySelector('article');if(!a)return;const i=a.dataset.i;
+ a.querySelectorAll('.voti [data-s]').forEach(b=>b.setAttribute('aria-pressed',st(i)===b.dataset.s));a.querySelector('.verdetto').textContent=verdetto(idx.get(i))}
 
 /* ---------- motore locale: sceglie tra le schede scritte a mano ---------- */
 const seme=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return((h>>>0)%1000)/1000},
@@ -311,13 +395,23 @@ async function chiedi(testo){
  ok.forEach(i=>mostrati.add(i));disegna();$('stasera').scrollIntoView()}
 const occupato=x=>{$('trova').disabled=x;$('ferma').hidden=!x;$('trova').textContent=x?'Cerco…':'Trovami il film'};
 
-async function convinci(i,el){
- const c=idx.get(i),s=info(i),b=el.closest('.film').querySelector('.arringa');b.hidden=false;b.textContent='Ci penso…';el.disabled=true;
- try{await sample(`Parla in italiano, dando del tu, a una persona difficile da convincere a guardare un film. Ama: ${elenco('amato')}. Non gli è piaciuto: ${elenco('no')}.
-Film: ${nome(i)}, regia di ${c.r}, con ${c.c}, ${c.d} minuti, IMDb ${c.v}, generi ${c.g}.${vista.testo?` Aveva chiesto: «${vista.testo}».`:''} Gli ho già detto: «${s.pe}»
-Scrivi 90-120 parole che lo convincano davvero, senza ripetere quello che gli ho già detto: collega il film a due di quelli che ama con somiglianze precise, descrivi la situazione di partenza e il tipo di scene che lo aspettano. Poi, a capo, una frase che comincia con «Lascia perdere se» con il caso onesto in cui non fa per lui. Niente spoiler, niente elenchi, niente formattazione, nessun dettaglio di cui non sei sicuro.`,{cache:{gcTime:864e5},onText:({text})=>b.textContent=text})}
+async function racconta(el,testo){
+ const b=el.closest('article').querySelector('.arringa');b.hidden=false;b.textContent='Ci penso…';el.disabled=true;
+ try{await sample(testo,{cache:{gcTime:864e5},onText:({text})=>b.textContent=text})}
  catch(x){b.textContent=x?.text||'Claude non è disponibile adesso: riprova tra poco.'}
  el.disabled=false}
+function convinci(i,el){
+ const c=idx.get(i),s=info(i);
+ racconta(el,`Parla in italiano, dando del tu, a una persona difficile da convincere a guardare un film. Ama: ${elenco('amato')}. Non gli è piaciuto: ${elenco('no')}.
+Film: ${nome(i)}, regia di ${c.r}, con ${c.c}, ${c.d} minuti, IMDb ${c.v}, generi ${c.g}.${vista.testo?` Aveva chiesto: «${vista.testo}».`:''} Gli ho già detto: «${s.pe}»
+Scrivi 90-120 parole che lo convincano davvero, senza ripetere quello che gli ho già detto: collega il film a due di quelli che ama con somiglianze precise, descrivi la situazione di partenza e il tipo di scene che lo aspettano. Poi, a capo, una frase che comincia con «Lascia perdere se» con il caso onesto in cui non fa per lui. Niente spoiler, niente elenchi, niente formattazione, nessun dettaglio di cui non sei sicuro.`)}
+function perMe(i,el){
+ const c=idx.get(i);
+ racconta(el,`Parla in italiano, dando del tu, a una persona che ha appena trovato un film e vuole sapere al volo se fa per lei.
+Ama: ${elenco('amato')}. Visti, andavano bene: ${elenco('visto')}. Non le sono piaciuti: ${elenco('no')}.
+Gusti: fantascienza che fa pensare, ambizione e dialoghi serrati, commedie agrodolci, commedie stupide, azione cruda. Mai horror. Di solito guarda film dal 2000 in poi con voto IMDb da 7 in su, a volte da 6,5.
+Film: ${nome(i)}, regia di ${c.r||'ignota'}${c.c?`, con ${c.c}`:''}, IMDb ${c.v} con ${c.n} voti, generi ${c.g||'ignoti'}.${visto(i)?' Lo ha già visto: dille se merita rivederlo.':''}
+Scrivi 50-70 parole. Comincia con «Sì», «Forse» o «Lascia perdere». Poi di' a quale film che conosce è molto simile e cosa hanno in comune di preciso; se non somiglia a nessuno di quelli, dillo. Chiudi con il difetto da sapere prima. Sii onesto: un voto basso o un genere che non ama contano. Se non conosci bene il film, dillo e ragiona solo sui dati qui sopra. Niente spoiler, elenchi o formattazione.`)}
 
 /* ---------- disegno ---------- */
 function insegna(t,s){
@@ -328,17 +422,21 @@ function adatta(){
 const info=i=>{const c=idx.get(i),s=scelte.find(x=>x.i===i)||{},k=vista.schede?.[i];return{...schedaDi(i),...(k?{...k,sid:''}:{}),cr:s.cr??k?.cr,im:s.im??k?.im,c}},
  tacche=(n,v)=>Number.isFinite(v)?`<span>${n} <b role="img" aria-label="${v} su 3">${[1,2,3].map(k=>`<i${k<=v?' class="on"':''}></i>`).join('')}</b></span>`:'',
  ore=d=>d<60?d+' min':Math.floor(d/60)+' h'+(d%60?' '+d%60:''),
- generi=g=>{const t=g.split(',').map(x=>GENERI[x]||x.toLowerCase()).join(', ');return t[0].toUpperCase()+t.slice(1)};
+ generi=g=>{if(!g)return'';const t=g.split(',').map(x=>GENERI[x]||x.toLowerCase()).join(', ');return t[0].toUpperCase()+t.slice(1)},
+ quanti=n=>n>=1e6?voto(n/1e6)+' mln di':n>=1e4?Math.round(n/1e3)+' mila':n.toLocaleString('it-IT'),
+ quando=()=>'il '+new Date(agg+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}),
+ dati=c=>`${c.o?e(c.o)+', ':''}${c.a}${c.d?', '+ore(c.d):''}.${c.g?` ${e(generi(c.g))}.`:''}<br>${c.r?`Di ${e(c.r.replace(/\.$/,''))}.`:''}${c.c?` Con ${e(c.c.replace(/\.$/,''))}.`:''}`,
+ link=c=>{const q=encodeURIComponent(breve(c.t));return`<a href="https://www.justwatch.com/it/cerca?q=${q}">Dove vederlo</a><a href="https://www.youtube.com/results?search_query=${q}+${c.a}+trailer+ita">Trailer</a><a href="https://www.imdb.com/title/${c.i}/">Scheda IMDb</a>`};
 function cartella(i){
- const s=info(i),c=s.c,q=encodeURIComponent(breve(c.t)),sid=s.sid||trovaFilm(s.si)?.i,am=sid&&st(sid)==='amato';
- return `<article class="film" data-i="${i}"><div class="capo"><div class="voto">${voto(c.v)}<small>IMDb<br>${c.n>=1e6?voto(c.n/1e6)+' mln':Math.round(c.n/1e3)+' mila'} voti</small></div><div>
+ const s=info(i),c=s.c,sid=s.sid||trovaFilm(s.si)?.i,am=sid&&st(sid)==='amato';
+ return `<article class="film" data-i="${i}"><div class="capo"><div class="voto">${voto(c.v)}<small>IMDb<br>${quanti(c.n)} voti</small></div><div>
  ${i===vista.prima&&vista.film.length>1?'<span class="prima">Partirei da questo</span>':''}<h3>${e(c.t)}</h3>
- <p class="meta">${c.o?e(c.o)+', ':''}${c.a}, ${ore(c.d)}. ${e(generi(c.g))}.<br>Di ${e(c.r)}. Con ${e(c.c.replace(/\.$/,''))}.</p>
+ <p class="meta">${dati(c)}</p>
  <div class="gradi">${tacche('Crudo',s.cr)}${tacche('Impegno',s.im)}${visto(i)?'<span><strong>Già visto</strong></span>':st(i)==='lista'?'<span><strong>In lista</strong></span>':''}</div></div></div>
  <div class="corpo">${s.si?`<p class="simile"><b>Molto simile a ${e(s.si)}</b>${am?', che ami':''}. ${e(s.co)}.</p>`:''}<p>${e(s.pe)}</p>${s.oc?`<p class="occhio"><b>Da sapere prima:</b> ${e(s.oc)}</p>`:''}
  <div class="azioni">${visto(i)?'':`<button class="pieno" type="button" data-s="lista">${st(i)==='lista'?'È in lista':'Lo voglio vedere'}</button><button class="vuoto" type="button" data-a="visto">Già visto</button><button class="vuoto" type="button" data-s="scartato">Non mi va</button>`}</div>
  <div class="azioni" data-r hidden><span>Com'era?</span>${VISTI.map(k=>`<button class="vuoto" type="button" data-s="${k}">${STATI[k]}</button>`).join('')}</div>
- <div class="link">${sample?'<button type="button" data-a="convinci">Convincimi meglio</button>':''}<a href="https://www.justwatch.com/it/cerca?q=${q}">Dove vederlo</a><a href="https://www.youtube.com/results?search_query=${q}+${c.a}+trailer+ita">Trailer</a><a href="https://www.imdb.com/title/${i}/">Scheda IMDb</a></div>
+ <div class="link">${sample?'<button type="button" data-a="convinci">Convincimi meglio</button>':''}${link(c)}</div>
  <div class="arringa" hidden aria-live="polite"></div></div></article>`}
 function disegna(){
  vista.film.sort((a,b)=>idx.get(b).v-idx.get(a).v||idx.get(b).n-idx.get(a).n);
@@ -355,10 +453,11 @@ const bottoni=(i,altri='')=>`<div class="voti" data-i="${i}">${['amato','visto',
  riga=(c,x)=>`<div class="riga"><div><strong>${e(c.t)}</strong><span>${c.a}, IMDb ${voto(c.v)}, ${e(c.r)}</span></div>${bottoni(c.i,x)}</div>`;
 function gusti(){
  const q=norm($('cerca').value);let l;
- if(q.length>1){const w=q.split(' ');l=cat.filter(c=>w.every(x=>c.k.includes(x))).sort((a,b)=>(norm(b.t).startsWith(q)||norm(b.o||'').startsWith(q))-(norm(a.t).startsWith(q)||norm(a.o||'').startsWith(q))||b.n-a.n).slice(0,12)}
+ if(q.length>1)l=cercaFilm(q,12).l.map(x=>x.c);
  else l=[...scelte].sort((a,b)=>b.n-a.n).map(s=>idx.get(s.i)).filter(c=>!stati.has(c.i)&&!saltati.has(c.i)).slice(0,9);
- $('prova').innerHTML=l.length?l.map(c=>riga(c,q.length>1||stati.has(c.i)?'':'<button type="button" data-a="salta">Mai visto</button>')).join(''):`<p>${q.length>1?'Nessun film con queste parole. Prova col titolo originale o con il regista.':'Li hai segnati tutti. Cerca qui sopra per aggiungerne altri.'}</p>`}
+ $('prova').innerHTML=l.length?l.map(c=>riga(c,q.length>1||stati.has(c.i)?'':'<button type="button" data-a="salta">Mai visto</button>')).join(''):`<p>${q.length>1?!vPronti&&!vErr?'Cerco tra tutti i film…':'Nessun film con queste parole. Prova col titolo originale o con il regista.':'Li hai segnati tutti. Cerca qui sopra per aggiungerne altri.'}</p>`}
 function miei(){
+ if(!vd&&!vErr&&[...stati.keys()].some(i=>!idx.has(i)))caricaVoti(); // hai segnato film fuori dal catalogo dei consigli
  const g={};for(const[i,x]of stati)if(idx.has(i))(g[x.s]??=[]).push(idx.get(i));
  $('schede').innerHTML=['lista','amato','visto','no','scartato'].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===scheda}">${STATI[k]} (${g[k]?.length||0})</button>`).join('');
  const l=(g[scheda]||[]).sort((a,b)=>b.v-a.v||b.n-a.n);
@@ -380,7 +479,7 @@ function segna(i,s,msg){
  tutto();
  avvisa(msg||(x?`${breve(idx.get(i).t)}: ${STATI[s].toLowerCase()}`:`${breve(idx.get(i).t)}: tolto`),()=>{prima?stati.set(i,prima):stati.delete(i);scrivi('ssg-stati',[...stati]);salva(i,prima);vista=vecchia;tutto()})}
 function avvisa(t,un){const b=$('toast');b.firstElementChild.textContent=t;b.lastElementChild.hidden=!un;annulla=un;b.hidden=false;clearTimeout(tT);tT=setTimeout(()=>b.hidden=true,7000)}
-const tutto=()=>{disegna();gusti();miei()};
+const tutto=()=>{disegna();gusti();miei();aggiornaEsito()};
 
 /* ---------- eventi ---------- */
 $('toast').lastElementChild.onclick=()=>{annulla?.();$('toast').hidden=true};
@@ -392,7 +491,7 @@ const ricorda=()=>scrivi('ssg-filtri',f);
 function filtra(){ricorda();if(!cat.length)return;mostrati.clear();ferma();mia()}
 function ferma(){if(ctl){const c=ctl;ctl=null;c.abort();occupato(false);$('stasera').removeAttribute('aria-busy')}}
 $('ferma').onclick=()=>{ferma();disegna()};
-$('chiedi').onsubmit=x=>{x.preventDefault();const t=$('testo').value.trim();if(!t){$('testo').focus();return}if(cat.length){turni=[];if(vista.fonte==='claude')vista.fonte='mia';chiedi(t)}};
+$('chiedi').onsubmit=async x=>{x.preventDefault();const t=$('testo').value.trim();if(!t){$('testo').focus();return}if(cat.length){if(domanda(t)&&await daRiquadro(t))return;turni=[];if(vista.fonte==='claude')vista.fonte='mia';chiedi(t)}};
 $('testo').onkeydown=x=>{if(x.key==='Enter'&&!x.shiftKey){x.preventDefault();$('chiedi').requestSubmit()}};
 $('insegna').onclick=()=>(document.querySelector(`.film[data-i="${vista.prima}"]`)||$('stasera')).scrollIntoView();
 $('affina').onclick=x=>{const b=x.target.closest('button');if(!b||ctl)return;const k=b.dataset.k;
@@ -400,10 +499,15 @@ $('affina').onclick=x=>{const b=x.target.closest('button');if(!b||ctl)return;con
  if(k==='altri'){mia(vista.testo);if(!vista.film.length){mostrati.clear();disegna()}}
  else{const op={crudo:'leggero',leggero:'crudo'}[k];if(mod.has(k))mod.delete(k);else{mod.add(k);mod.delete(op)}mostrati.clear();mia(vista.testo)}
  $('stasera').scrollIntoView()};
-document.querySelector('main').addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const i=b.closest('[data-i]')?.dataset.i;if(!i)return;
+$('vq').onfocus=$('cerca').onfocus=()=>{if(cat.length)caricaVoti()};
+$('vq').oninput=()=>{if(cat.length){caricaVoti();rapido()}};
+$('rapido').onsubmit=x=>{x.preventDefault();$('vq').blur()};
+for(const z of[document.querySelector('main'),$('esito')])z.addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const i=b.closest('[data-i]')?.dataset.i;if(!i)return;
  if(b.dataset.s)segna(i,b.dataset.s);
  else if(b.dataset.a==='visto'){const r=b.closest('.film').querySelector('[data-r]');r.hidden=false;b.closest('.azioni').hidden=true;r.querySelector('button').focus()}
  else if(b.dataset.a==='convinci')convinci(i,b);
+ else if(b.dataset.a==='perme')perMe(i,b);
+ else if(b.dataset.a==='apri'){rap.i=i;rap.toccato=true;esito();$('esito').querySelector('h2').focus({preventScroll:true});$('rapido').scrollIntoView({block:'nearest'})}
  else if(b.dataset.a==='salta'){saltati.add(i);scrivi('ssg-saltati',[...saltati]);gusti()}
  else if(b.dataset.a==='togli')segna(i,null)});
 $('schede').onclick=x=>{const b=x.target.closest('button');if(b){scheda=b.dataset.k;miei()}};
@@ -417,14 +521,15 @@ async function avvia(dati){
  try{[cat,scelte]=await Promise.all(['catalogo.json','scelte.json'].map(async u=>{const r=await fetch(u);if(!r.ok)throw r;return r.json()}))}
  catch{insegna('Intervallo','Ricarica la pagina');$('spiega').textContent='Non riesco a caricare il catalogo dei film. Ricarica la pagina.';return}
  agg=scelte[0].agg;const metti=(k,c)=>{if(k)nomi.has(k)?nomi.get(k).includes(c)||nomi.get(k).push(c):nomi.set(k,[c])};
- for(const c of cat){idx.set(c.i,c);c.k=norm([c.t,c.o,c.p,c.r,c.c].join(' '));for(const t of[c.t,c.o,c.p,breve(c.t)])if(t){const k=norm(t);metti(k,c);metti(k.replace(/^(the|il|la|lo|l|a) /,''),c)}}
- $('fonte').textContent=`Voti IMDb del ${new Date(agg+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}: ${cat.length.toLocaleString('it-IT')} film in catalogo, ${scelte.length} con scheda scritta apposta.`;
+ for(const c of cat){idx.set(c.i,c);chiavi(c);c.k=norm([c.t,c.o,c.p,c.r,c.c].join(' '));for(const t of[c.t,c.o,c.p,breve(c.t)])if(t){const k=norm(t);metti(k,c);metti(k.replace(/^(the|il|la|lo|l|a) /,''),c)}}
+ $('fonte').textContent=`Voti IMDb del ${new Date(agg+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}: ${cat.length.toLocaleString('it-IT')} film tra cui scelgo i consigli, ${scelte.length} con scheda scritta apposta, ${scelte[0].tot.toLocaleString('it-IT')} in «Che voto ha?».`;
  if(dati?.vista?.film?.every(i=>idx.has(i))&&dati.vista.film.length){vista=dati.vista;turni=dati.turni||[];$('testo').value=dati.testo||'';dati.mostrati?.forEach(i=>mostrati.add(i));tutto()}
  else{mia();gusti();miei()}
+ if(dati?.vq)$('vq').value=dati.vq;if($('vq').value||document.activeElement===$('vq')){caricaVoti();rapido()}
  collega()}
 async function collega(){
  const c=window.claude;if(!c?.use){dbErr=true;miei();return}
- c.use('sample').then(s=>{sample=s;stato();if(s&&!ctl)disegna()}).catch(()=>{});
+ c.use('sample').then(s=>{sample=s;stato();if(s&&!ctl)disegna();if(s&&rap.q)esito()}).catch(()=>{});
  c.use('dictation').then(detta).catch(()=>{});
  const d=await c.use('db').catch(()=>null);if(!d){dbErr=true;miei();return}
  let primo=true;const t=setTimeout(()=>{dbErr=true;miei()},10000);
@@ -445,7 +550,7 @@ function detta(d){
  d.onState(({state})=>{const s=state==='listening';m.setAttribute('aria-pressed',s);m.textContent=s?'Ti ascolto…':'Detta'});
  m.onclick=()=>{if(m.getAttribute('aria-pressed')==='true'){d.stop();return}base=$('testo').value;d.start().catch(x=>{if(x?.code==='not_granted')m.hidden=true})}}
 const ro=new ResizeObserver(adatta);ro.observe($('insegna'));document.fonts?.ready.then(adatta);
-const h=window.claude?.hot;h?.snapshot?.(()=>({vista,turni,testo:$('testo').value,mostrati:[...mostrati]}));
+const h=window.claude?.hot;h?.snapshot?.(()=>({vista,turni,testo:$('testo').value,vq:$('vq').value,mostrati:[...mostrati]}));
 h?.ready?h.ready(avvia):avvia(h?.data??{});
 }
 </script>

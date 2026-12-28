@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Costruisce sito/catalogo.json e sito/scelte.json.
+"""Costruisce sito/catalogo.json, sito/scelte.json e sito/voti.json.
 
 Unisce le schede scritte a mano (scelte-*.txt) ai dataset ufficiali IMDb
 (https://developer.imdb.com/non-commercial-datasets/, solo uso personale).
-I due file generati contengono dati IMDb e per questo non vanno nel repository.
+I file generati contengono dati IMDb e per questo non vanno nel repository.
 
 Uso: python3 dati/costruisci.py [cartella-temporanea]
 """
@@ -17,6 +17,7 @@ BASE = "https://datasets.imdbws.com/"
 FILE = ["title.ratings", "title.basics", "title.akas", "title.crew", "title.principals", "name.basics"]
 
 VOTO_MIN, ANNO_MIN = 6.5, 1990
+VOTI_RICERCA = 1000  # "Che voto ha?" trova ogni film, di qualunque anno e voto, con almeno questi voti
 # Commedie e film italiani con pochi voti internazionali, che i filtri taglierebbero.
 ITALIANI = set("""tt0115899 tt0122648 tt0166556 tt0169164 tt0252985 tt0265930 tt0289432 tt0295671 tt0345561
 tt0418110 tt10492998 tt1075114 tt1167611 tt1529235 tt1680058 tt20465746 tt22001304 tt3374966 tt3438354
@@ -63,15 +64,18 @@ def main():
                 assert i not in schede, i
                 schede[i] = dict(i=i, u=u.split(","), cr=int(cr), im=int(im), si=si, co=co, pe=pe, oc=oc)
 
-    voti = {t: (float(v), int(n)) for t, v, n in righe("title.ratings") if int(n) >= 1500 and float(v) >= 5.8}
-    film = {}
+    voti = {t: (float(v), int(n)) for t, v, n in righe("title.ratings") if int(n) >= VOTI_RICERCA}
+    film, altri = {}, {}
     for t, tipo, prim, orig, adulti, anno, _, durata, generi in righe("title.basics", voti):
-        if tipo != "movie" or anno == "\\N" or durata == "\\N" or int(anno) < ANNO_MIN:
+        if tipo not in ("movie", "tvMovie") or adulti == "1" or anno == "\\N":
             continue
         v, n = voti[t]
-        anno = int(anno)
+        anno, durata = int(anno), 0 if durata == "\\N" else int(durata)
+        generi = "" if generi == "\\N" else generi
         horror = "Horror" in generi
-        if t in schede or t in ITALIANI:
+        if tipo != "movie" or not durata or anno < ANNO_MIN or n < 1500 or v < 5.8:
+            tieni = False
+        elif t in schede or t in ITALIANI:
             tieni = True
         elif "Documentary" in generi:
             tieni = False
@@ -79,13 +83,12 @@ def main():
             tieni = n >= (15000 if anno >= 2000 else 30000)
         else:  # mai consigliati: servono solo per segnare quelli già visti
             tieni = n >= 80000
-        if tieni:
-            film[t] = dict(i=t, t=prim, o=orig, p=prim, a=anno, v=v, n=n, d=int(durata), g=generi)
+        (film if tieni else altri)[t] = dict(i=t, t=prim, o=orig, p=prim, a=anno, v=v, n=n, d=durata, g=generi)
     mancano = set(schede) - set(film)
     assert not mancano, mancano
 
     with ProcessPoolExecutor(3) as p:
-        akas, crew, principals = p.map(estrai, ["title.akas", "title.crew", "title.principals"], [set(film)] * 3)
+        akas, crew, principals = p.map(estrai, ["title.akas", "title.crew", "title.principals"], [{*film, *altri}, {*film, *altri}, set(film)])
 
     ita = {}
     for t, _, titolo, regione, _, tipi, attr, _ in akas:
@@ -101,16 +104,20 @@ def main():
     servono = {n for l in (*registi.values(), *cast.values()) for n in l}
     nomi = {r[0]: r[1] for r in righe("name.basics", servono)}
 
-    out = []
-    for t, f in film.items():
+    out, resto = [], []
+    for t, f in (film | altri).items():
         f["t"] = ita.get(t, (0, f["p"]))[1]
         f["r"] = ", ".join(nomi[x] for x in registi.get(t, []) if x in nomi)
-        f["c"] = ", ".join(nomi[x] for x in cast.get(t, []) if x in nomi)
+        if t in film:
+            f["c"] = ", ".join(nomi[x] for x in cast.get(t, []) if x in nomi)
         if f["p"] in (f["t"], f["o"]):
             del f["p"]
         if f["o"] == f["t"]:
             del f["o"]
-        out.append(f)
+        if t in film:
+            out.append(f)
+        else:  # righe compatte: sono decine di migliaia
+            resto.append([t, f["t"], f.get("o", ""), f.get("p", ""), f["a"], f["v"], f["n"], f["d"], f["g"], f["r"]])
     out.sort(key=lambda f: (-f["v"], -f["n"]))
 
     # Ogni scheda cita un film simile: lo collego al catalogo, così la pagina sa se l'hai visto.
@@ -129,8 +136,9 @@ def main():
     scrivi = lambda n, l: open(os.path.join(SITO, n), "w", encoding="utf-8").write(
         "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in l) + "\n]\n")
     scrivi("catalogo.json", out)
-    scrivi("scelte.json", [{**film[i], **s, "agg": data} if k == 0 else {**film[i], **s} for k, (i, s) in enumerate(schede.items())])
-    print(len(out), "film nel catalogo,", len(schede), "schede, voti del", data)
+    scrivi("voti.json", sorted(resto, key=lambda f: -f[6]))
+    scrivi("scelte.json", [{**film[i], **s, "agg": data, "tot": len(out) + len(resto)} if k == 0 else {**film[i], **s} for k, (i, s) in enumerate(schede.items())])
+    print(len(out), "film nel catalogo,", len(resto), "solo per la ricerca del voto,", len(schede), "schede, voti del", data)
 
 
 main()
