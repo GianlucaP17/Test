@@ -167,13 +167,12 @@ section.band{padding-block:clamp(28px,4vw,56px)}
 .mix{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:center;max-width:460px}
 .mix>span{font:400 54px/1 var(--tit);text-align:center;color:var(--acc)}
 .posto{border:2.5px solid transparent;border-radius:9px;background:none;padding:6px;display:grid;gap:8px;text-align:start;font-weight:700;line-height:1.25;align-self:start}
-.posto[aria-pressed=true]{border-color:var(--acc)}
+.posto:hover .cambia{border-color:var(--ink)}
+.cambia{border:1.5px solid var(--riga);border-radius:8px;min-height:44px;display:grid;place-items:center;font-size:15.5px}
 .posto .loc.libero{background:var(--campo);color:var(--soft);border:2px dashed var(--spento);font:600 15px/1.3 Archivo,Arial,sans-serif;text-transform:none;letter-spacing:0;padding:10px}
-.banco .cerca{margin:0 0 14px;max-width:none}
-.striscia{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;max-height:470px;overflow:auto;padding:4px;margin:-4px}
-.striscia button,.muro button{border:0;background:none;padding:0;text-align:start;border-radius:6px}
-.striscia button[aria-pressed=true] .loc{outline:4px solid var(--acc);outline-offset:-4px}
-.mixgiu{display:grid;gap:14px;margin-top:20px;max-width:460px}.mixgiu .seg button{flex:1;line-height:1.2;padding:6px 8px;overflow-wrap:anywhere}
+.scelta h3{margin:0}.scelta h4{margin:0 0 12px}.scelta .cerca div{display:flex;flex-wrap:wrap;gap:8px}.scelta .cerca input{flex:1 1 200px;width:auto}.scelta .senzavoce{flex-basis:100%;order:1;font-size:14px;color:var(--soft)}
+.muro button{border:0;background:none;padding:0;text-align:start;border-radius:6px}
+.mixgiu{display:grid;gap:14px;align-content:start;max-width:560px}.mixgiu .seg button{flex:1;line-height:1.2;padding:6px 8px;overflow-wrap:anywhere}
 
 .muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:20px 12px}
 .muro button{display:grid;gap:4px;align-content:start;line-height:1.25}
@@ -211,7 +210,7 @@ footer{background:var(--rosso2);color:#fff;padding-block:26px;font-size:14px}foo
 @media(min-width:960px){.tabs{margin:-44px 0 0 212px;width:max-content;position:relative;gap:4px}.tabs button{padding:0 14px;font-size:15.5px}
 .rapido{gap:8px 16px;margin-top:14px}.rapido label{flex:0 0 auto}
 .scena{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center}.esito.due{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.pannello{height:clamp(280px,25vw,350px)}
-.banco{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}.banco.pari{grid-template-columns:460px minmax(0,1fr)}
+.banco{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}.banco.pari{grid-template-columns:460px minmax(0,1fr);align-items:center}
 main>section .film{grid-template-columns:200px minmax(0,4fr) minmax(0,7fr);grid-template-rows:auto}main>section .film .corpo{grid-column:3;grid-row:1}main>section .film>.loc{grid-row:1}}
 .esito .film{border:0;padding:0;grid-template-columns:96px minmax(0,1fr);gap:16px}.esito .film .loc{grid-row:auto}.esito .film>div:last-child{grid-column:1/-1}
 @media(max-width:520px){.azioni .pieno,.azioni .vuoto{padding:0 11px}.seg{width:100%}.seg button{flex:1;padding:0 6px}.voto{font-size:52px}.barra>label{flex:1 1 100%;justify-content:space-between}.film,.qz{grid-template-columns:104px minmax(0,1fr)}.tabs button{padding:0 7px;font-size:14px}.barra>.vuoto{width:100%}}
@@ -267,13 +266,12 @@ main>section .film{grid-template-columns:200px minmax(0,4fr) minmax(0,7fr);grid-
 </div></section>
 
 <section class="band" id="mescola" data-per="mescola" hidden><div class="in">
-  <div class="testa"><h2 tabindex="-1">Mescola due stili</h2><p>Scegli due film. Cerco qualcosa che abbia un po' dell'uno e un po' dell'altro, e ti dico cosa prende da ciascuno.</p></div>
+  <div class="testa"><h2 tabindex="-1">Mescola due stili</h2><p>Tocca una locandina per cambiarla con il film che vuoi. Cerco qualcosa che abbia un po' dell'uno e un po' dell'altro, e ti dico cosa prende da ciascuno.</p></div>
   <div class="banco pari">
-    <div><div class="mix" id="mix"></div>
-      <div class="mixgiu"><div class="seg" id="peso" role="group" aria-label="Quale conta di più"></div>
+    <div class="mix" id="mix"></div>
+    <div class="mixgiu"><div class="seg" id="peso" role="group" aria-label="Quale conta di più"></div>
       <div class="box"><textarea id="mnota" rows="2" aria-label="Aggiungi un dettaglio" placeholder="Aggiungi un dettaglio, se vuoi. Es. ma più corto e senza finale triste"></textarea><div><span class="senzavoce" hidden></span><button class="vuoto mic" type="button" data-mic="mnota" aria-pressed="false" hidden>Detta</button><button class="vuoto" id="mferma" type="button" hidden>Ferma</button><button class="pieno" id="mtrova" type="button">Trova la combinazione</button></div></div>
-      <p class="meta" id="mstato" role="status"></p></div></div>
-    <div><div class="cerca"><label for="mcerca">Scegli tra quelli che ami o cercane un altro</label><input id="mcerca" type="search" autocomplete="off" placeholder="Titolo di qualsiasi film"></div><div class="striscia" id="striscia"></div></div>
+      <p class="meta" id="mstato" role="status"></p></div>
   </div>
 </div></section>
 
@@ -406,7 +404,7 @@ function caricaVoti(){ // pesa qualche MB: si scarica solo quando serve
   for(let k=altri.length;k<l.length;k+=3000){
    for(const[i,t,o,p,a,v,n,d,g,r]of l.slice(k,k+3000)){const c={i,t,o,p,a,v,n,d,g,r,c:'',k:norm(r)};chiavi(c);altri.push(veste(c));idx.set(i,c)}
    await new Promise(r=>setTimeout(r))}
-  vPronti=true})().catch(()=>{vd=null;vErr=true}).then(()=>{if(!rap.toccato)rapido();else esito();_g=null;if(pagina==='miei'){gusti();miei()}else if(pagina==='mescola')mixa();else if(pagina==='quiz')ritratto()})}
+  vPronti=true})().catch(()=>{vd=null;vErr=true}).then(()=>{if(!rap.toccato)rapido();else esito();_g=null;if(pagina==='miei'){gusti();miei()}else if(pagina==='mescola'){mixa();striscia()}else if(pagina==='quiz')ritratto()})}
 const dist=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return 9;let o,p=Array.from({length:b.length+1},(_,k)=>k); // conta anche due lettere scambiate come un errore solo
  for(let i=1;i<=a.length;i++){const c=[i];let min=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],o[j-2]+1);if(c[j]<min)min=c[j]}if(min>m)return 9;o=p;p=c}
  return p[b.length]};
@@ -886,14 +884,33 @@ function umori(){ // esempi presi dai film che ami, diversi ogni giorno
 
 /* ---------- mescola ---------- */
 function mixa(){
- const corto=i=>{const t=nomeB(i);return t.length>22?t.slice(0,20).trim()+'…':t},P=k=>{const c=idx.get(mx[k]);return`<button class="posto" type="button" data-p="${k}" aria-pressed="${mx.attivo===k}">${c?loc(c,true):'<span class="loc vuota libero">Scegli un film</span>'}<span>${c?e(breve(c.t)):k==='a'?'Primo film':'Secondo film'}</span></button>`};
- metti($('mix'),P('a')+'<span aria-hidden="true">+</span>'+P('b'));
- $('peso').innerHTML=[[.25,mx.a?'Più '+corto(mx.a):'Più il primo'],[.5,'Metà e metà'],[.75,mx.b?'Più '+corto(mx.b):'Più il secondo']].map(([w,t])=>`<button type="button" data-w="${w}" aria-pressed="${mx.w===w}">${e(t)}</button>`).join('');
- const q=$('mcerca').value.trim(),l=q.length>1?cercaFilm(q,18).l.map(x=>x.c):[...stati].filter(([,x])=>x.s==='amato').concat([...stati].filter(([,x])=>x.s==='visto')).map(([i])=>idx.get(i)).filter(Boolean);
- metti($('striscia'),l.length?l.map(c=>`<button type="button" data-i="${c.i}" aria-label="${e(c.t)}, ${c.a}" aria-pressed="${c.i===mx.a||c.i===mx.b}">${loc(c)}</button>`).join(''):`<p style="grid-column:1/-1">${q?vPronti||vErr?'Non trovo questo titolo.':'Cerco…':'Cerca un titolo qui sopra.'}</p>`)}
+ const corto=i=>{const t=nomeB(i);return t.length>22?t.slice(0,20).trim()+'…':t},P=k=>{const c=idx.get(mx[k]);return`<button class="posto" type="button" data-p="${k}" aria-label="${c?'Cambia '+e(breve(c.t)):k==='a'?'Scegli il primo film':'Scegli il secondo film'}">${c?loc(c,true):'<span class="loc vuota libero">Scegli un film</span>'}<span>${c?e(breve(c.t)):k==='a'?'Primo film':'Secondo film'}</span><span class="cambia">${c?'Cambia':'Scegli'}</span></button>`};
+ const era=$('mix').contains(document.activeElement)&&document.activeElement.dataset.p;metti($('mix'),P('a')+'<span aria-hidden="true">+</span>'+P('b'));if(era)$('mix').querySelector(`[data-p=${era}]`).focus({preventScroll:true});
+ $('peso').innerHTML=[[.25,idx.has(mx.a)?'Più '+corto(mx.a):'Più il primo'],[.5,'Metà e metà'],[.75,idx.has(mx.b)?'Più '+corto(mx.b):'Più il secondo']].map(([w,t])=>`<button type="button" data-w="${w}" aria-pressed="${mx.w===w}">${e(t)}</button>`).join('');
+ if(pagina==='mescola')mostra()}
+function coppia(a,b){ // cambia i due film: la ricerca in corso e i risultati di prima non valgono più
+ if(a===mx.a&&b===mx.b)return;mx.a=a;mx.b=b;scrivi('ssg-mix',mx);
+ if(pagina==='mescola'){if(ctl){ferma();disegna()}$('mstato').textContent='';mixa()}}
+function apriScelta(k){ // si tocca una locandina e si sceglie chi prende il suo posto
+ mx.attivo=k;caricaVoti();const d=$('finestra'),c=idx.get(mx[k]);d.dataset.t='scelta';
+ metti($('dentro'),`<div class="scelta"><h3 tabindex="-1">${c?`Quale film al posto di ${e(breve(c.t))}?`:'Quale film vuoi mescolare?'}</h3><form class="cerca" id="mform"><label for="mcerca">Scrivi un titolo qualsiasi</label><div><input id="mcerca" type="search" autocomplete="off" enterkeyhint="done" placeholder="Es. Matrix">${mic('mcerca')}</div></form><h4 id="mquali"></h4><div class="muro" id="striscia"></div></div>`);
+ striscia();if(!d.open)d.showModal();d.scrollTop=0;(matchMedia('(pointer:coarse)').matches?d.querySelector('h3'):$('mcerca')).focus({preventScroll:true})}
+function striscia(){
+ if(!$('striscia'))return;const q=$('mcerca').value.trim(),di=s=>[...stati].filter(([i,x])=>x.s===s&&i!==mx.a&&i!==mx.b).map(([i])=>idx.get(i)).filter(Boolean),l=q.length>1?cercaFilm(q,18).l.map(x=>x.c):[...di('amato'),...di('visto')];
+ $('mquali').textContent=q.length>1?'Risultati':'Oppure uno di quelli che hai segnato';
+ metti($('striscia'),l.length?l.map(c=>`<button type="button" data-i="${c.i}">${loc(c)}<span><strong>${e(c.t)}</strong> <span>${c.a}</span></span></button>`).join(''):`<p style="grid-column:1/-1">${q?vPronti||vErr?'Non trovo questo titolo.':'Cerco…':'Cerca un titolo qui sopra.'}</p>`)}
+function scelto(i){
+ const k=mx.attivo,m={a:mx.a,b:mx.b},alt=k==='a'?'b':'a';if(m[alt]===i)m[alt]=m[k];m[k]=i;
+ if(mx.letta&&mx.letta===$('mnota').value.trim())$('mnota').value=''; // il dettaglio nominava la coppia di prima
+ $('finestra').close();coppia(m.a,m.b);$('mix').querySelector(`[data-p=${k}]`).focus({preventScroll:true})}
+function dalDettaglio(nota){ // «stile Matrix ma stile Whiplash», «Matrix al posto di Interstellar»
+ const c=nota===mx.letta?[]:citati(nota);if(c.length<2)return;mx.letta=nota;
+ const via=c.find(i=>i===mx.a||i===mx.b),nuovo=c.find(i=>i!==mx.a&&i!==mx.b);
+ if(/ (al posto d|invece d|anziche )/.test(' '+norm(nota)+' ')&&via&&nuovo)via===mx.a?coppia(nuovo,mx.b):coppia(mx.a,nuovo);else coppia(c[0],c[1])}
 async function mixTrova(){
+ await zitta();const nota=$('mnota').value.trim();dalDettaglio(nota);
  const{a,b,w}=mx;if(!idx.has(a)||!idx.has(b)||a===b){$('mstato').textContent='Scegli due film diversi.';return}
- await zitta();const nota=$('mnota').value.trim(),testo=`${nomeB(a)} + ${nomeB(b)}${nota?', '+nota:''}`;turni=[];if(vista.fonte==='claude')vista.fonte='mia';
+ const testo=`${nomeB(a)} + ${nomeB(b)}${nota?', '+nota:''}`;turni=[];if(vista.fonte==='claude')vista.fonte='mia';
  if(sample)await chiedi(testo,{a,b,w,nota});else{modi(nota);mostrati.clear();mescola(a,b,w,testo)}
  if(vista.mix)$('stasera').scrollIntoView()}
 
@@ -996,7 +1013,7 @@ function tutto(){
 function mostra(){
  document.body.dataset.v=pagina;document.querySelectorAll('[data-per]').forEach(x=>x.hidden=!x.dataset.per.split(' ').includes(pagina));
  $('vq').placeholder=pagina==='consigli'?'Scrivi un titolo, es. Heat':'Che voto ha? Scrivi un titolo';
- if(pagina==='mescola')$('stasera').hidden=!vista.mix;
+ if(pagina==='mescola')$('stasera').hidden=!vista.mix||vista.mix.a!==mx.a||vista.mix.b!==mx.b; // solo i risultati dei due film che si vedono
  document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===pagina?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 async function vai(v){
  if(!cat.length||!VISTE.includes(v))return;if(voce.on)await zitta();pagina=v;mostra();
@@ -1022,7 +1039,7 @@ $('ordine').onchange=x=>{f.ordine=x.target.value;ricorda();muroN=24;muro()};
 $('ancora').onclick=()=>{const n=muroN;muroN+=24;muro();$('muro').children[n]?.focus({preventScroll:true})};
 function ferma(){if(ctl){const c=ctl;ctl=null;c.abort();occupato(false);$('mstato').textContent='';$('stasera').removeAttribute('aria-busy')}}
 $('ferma').onclick=$('mferma').onclick=()=>{ferma();disegna()};
-$('chiedi').onsubmit=async x=>{x.preventDefault();await zitta();const t=$('testo').value.trim();if(!t){$('testo').focus();return}if(cat.length){if(domanda(t)&&await daRiquadro(t))return;turni=[];if(vista.fonte==='claude')vista.fonte='mia';chiedi(t)}};
+$('chiedi').onsubmit=async x=>{x.preventDefault();await zitta();const t=$('testo').value.trim();if(!t){$('testo').focus();return}if(cat.length){if(domanda(t)&&await daRiquadro(t))return;turni=[];if(vista.fonte==='claude')vista.fonte='mia';const c=citati(t);if(c.length>1)coppia(c[0],c[1]);chiedi(t)}};
 $('testo').onkeydown=x=>{if(x.key==='Enter'&&!x.shiftKey){x.preventDefault();$('chiedi').requestSubmit()}};
 $('insegna').onclick=()=>(document.querySelector(`#lista [data-i="${vista.prima}"]`)||$('stasera')).scrollIntoView();
 $('affina').onclick=x=>{const b=x.target.closest('button');if(!b||ctl)return;const k=b.dataset.k;
@@ -1030,7 +1047,7 @@ $('affina').onclick=x=>{const b=x.target.closest('button');if(!b||ctl)return;con
  if(k==='altri'){rifai();if(!vista.film.length){mostrati.clear();rifai()}}
  else{const op={crudo:'leggero',leggero:'crudo'}[k];if(mod.has(k))mod.delete(k);else{mod.add(k);mod.delete(op)}mostrati.clear();rifai()}
  $('titolo').scrollIntoView()};
-$('vq').onfocus=$('cerca').onfocus=$('mcerca').onfocus=()=>{if(cat.length)caricaVoti()};
+$('vq').onfocus=$('cerca').onfocus=()=>{if(cat.length)caricaVoti()};
 $('vq').oninput=()=>{if(cat.length){caricaVoti();rapido()}};
 $('rapido').onsubmit=x=>{x.preventDefault();$('vq').blur()};
 function agisci(x){const b=x.target.closest('button');if(!b)return;const i=b.closest('[data-i]')?.dataset.i;if(!i||b.closest('#banco,#striscia'))return;
@@ -1050,9 +1067,10 @@ $('finestra').onclose=async()=>{document.body.append($('toast'));if(voce.on)awai
 $('dentro').addEventListener('click',async x=>{if(!x.target.closest('[data-q=avanti]'))return;await zitta();const i=$('finestra').dataset.i;motiva(i,presi($('dentro')),$('pt').value.trim());$('finestra').close();tutto();avvisa(`${nomeB(i)}: ho segnato il perché`)});
 $('schede').onclick=x=>{const b=x.target.closest('button');if(b){scheda=b.dataset.k;miei()}};
 $('cerca').oninput=()=>cat.length&&gusti();
-$('mcerca').oninput=()=>cat.length&&mixa();
-$('mix').onclick=x=>{const b=x.target.closest('[data-p]');if(b){mx.attivo=b.dataset.p;mixa();$('mix').querySelector(`[data-p=${mx.attivo}]`).focus()}};
-$('striscia').onclick=x=>{const i=x.target.closest('button')?.dataset.i;if(!i)return;const alt=mx.attivo==='a'?'b':'a';if(mx[alt]===i)mx[alt]=mx[mx.attivo];mx[mx.attivo]=i;mx.attivo=alt;$('mstato').textContent='';mixa();scrivi('ssg-mix',mx)};
+$('mix').onclick=x=>{const b=x.target.closest('[data-p]');if(b&&cat.length)apriScelta(b.dataset.p)};
+$('dentro').addEventListener('input',x=>{if(x.target.id==='mcerca')striscia()});
+$('dentro').addEventListener('submit',x=>{x.preventDefault();const i=$('mcerca')?.value.trim().length>1&&$('striscia').querySelector('button')?.dataset.i;if(i)scelto(i)});
+$('dentro').addEventListener('click',x=>{const i=x.target.closest('#striscia button')?.dataset.i;if(i)scelto(i)});
 $('peso').onclick=x=>{const b=x.target.closest('button');if(b){mx.w=+b.dataset.w;mixa()}};
 $('mtrova').onclick=()=>cat.length&&!ctl&&mixTrova();
 $('qmodo').onclick=async x=>{const b=x.target.closest('button');if(!b)return;await zitta();qz.modo=b.dataset.v;quiz()};
@@ -1086,7 +1104,7 @@ async function avvia(dati){
  for(const s of scelte){const c=idx.get(s.i);Object.assign(s,{l:c.l,ln:c.ln,pa:c.pa,te:c.te,k:c.k});S.set(s.i,s)}
  famosi=cat.filter(c=>c.l&&!/Horror/.test(c.g)).sort((a,b)=>b.n-a.n);
  $('fonte').textContent=`Voti IMDb del ${new Date(agg+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}: ${cat.length.toLocaleString('it-IT')} film tra cui scelgo i consigli, ${scelte.length} con scheda scritta apposta, ${scelte[0].tot.toLocaleString('it-IT')} in «Che voto ha?».`;
- campi();if(!idx.has(mx.a))mx.a='';if(!idx.has(mx.b))mx.b='';
+ campi();delete mx.letta;if(!idx.has(mx.a)||!idx.has(mx.b))caricaVoti();
  if(VISTE.includes(dati?.pagina))pagina=dati.pagina;
  if(dati?.vista?.film?.every(i=>idx.has(i))&&dati.vista.film.length){vista=dati.vista;turni=dati.turni||[];$('testo').value=dati.testo||'';dati.mostrati?.forEach(i=>mostrati.add(i));disegna()}
  else mia();
