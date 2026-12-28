@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Costruisce sito/catalogo.json, sito/scelte.json e sito/voti.json.
 
-Unisce le schede scritte a mano (scelte-*.txt) ai dataset ufficiali IMDb
+Unisce le schede scritte a mano (scelte-*.txt e simili.txt) ai dataset ufficiali IMDb
 (https://developer.imdb.com/non-commercial-datasets/, solo uso personale).
 I file generati contengono dati IMDb e per questo non vanno nel repository.
 
@@ -19,7 +19,7 @@ FILE = ["title.ratings", "title.basics", "title.akas", "title.crew", "title.prin
 VOTO_MIN, ANNO_MIN = 6.5, 1990
 VOTI_RICERCA = 1000  # "Che voto ha?" trova ogni film, di qualunque anno e voto, con almeno questi voti
 # Commedie e film italiani con pochi voti internazionali, che i filtri taglierebbero.
-ITALIANI = set("""tt0115899 tt0122648 tt0166556 tt0169164 tt0252985 tt0265930 tt0289432 tt0295671 tt0345561
+ITALIANI = set("""tt0115899 tt0122648 tt0135007 tt0166556 tt0169164 tt0252985 tt0265930 tt0289432 tt0295671 tt0345561
 tt0418110 tt10492998 tt1075114 tt1167611 tt1529235 tt1680058 tt20465746 tt22001304 tt3374966 tt3438354
 tt34621892 tt3894190 tt4300480 tt5897288 tt5897292 tt9392248 tt2465578""".split())
 
@@ -63,6 +63,12 @@ def main():
                 i, u, cr, im, si, co, pe, oc = l.rstrip("\n").split("|")
                 assert i not in schede, i
                 schede[i] = dict(i=i, u=u.split(","), cr=int(cr), im=int(im), si=si, co=co, pe=pe, oc=oc)
+
+    for l in open(os.path.join(QUI, "simili.txt"), encoding="utf-8"):
+        if not l.startswith("#"):
+            i, tr, si2, co2 = l.rstrip("\n").split("|")
+            schede[i].update(tr=tr.split(","), si2=si2, co2=co2)
+    assert all("tr" in s for s in schede.values())
 
     voti = {t: (float(v), int(n)) for t, v, n in righe("title.ratings") if int(n) >= VOTI_RICERCA}
     film, altri = {}, {}
@@ -130,6 +136,8 @@ def main():
                     titoli[f[k].lower()] = f
     for s in schede.values():
         s["sid"] = titoli[s["si"].lower()]["i"]
+        altro = titoli[s["si2"].lower()]
+        s["sid2"], s["si2"] = altro["i"], altro["t"]
 
     os.makedirs(SITO, exist_ok=True)
     data = datetime.date.fromtimestamp(os.path.getmtime(os.path.join(TMP, "title.ratings.tsv.gz"))).isoformat()

@@ -1,0 +1,211 @@
+# Per ogni scheda: id|tratti|altro film di paragone|cosa hanno in comune
+# I tratti servono a capire perché un film piace e a mescolare due stili. I nomi sono spiegati in sito/domande.json.
+tt0816692|idee,spettacolo,emozione,legami,sopravvivenza|Arrival|Fantascienza che usa il tempo per parlare di un genitore e di una figlia
+tt6723592|rompicapo,spettacolo,scontri,ritmo,confuso|Edge of Tomorrow|Azione militare in cui il tempo è un'arma da imparare a usare
+tt1285016|dialoghi,ossessione,soldi,genio,vera,antipatici|Whiplash|Un ragazzo di talento che vuole essere il migliore e ci rimette le persone
+tt1371150|ridere,legami,dialoghi,emozione|Little Miss Sunshine|Una famiglia che si detesta e si adora, chiusa nello stesso spazio
+tt0163651|ridere,assurdo,volgare,legami|Road Trip|Stessi anni, stesso umorismo e Seann William Scott che ruba le scene
+tt1259528|scontri,crudo,tensione,truffa,colpo|The Town|Una banda preparatissima e un colpo che sembra impossibile
+tt1375666|rompicapo,spettacolo,truffa,scontri,idee|Ocean's Eleven|Una squadra di specialisti per un colpo impossibile, solo che il caveau è una mente
+tt0482571|colpo,sfida,ossessione,rompicapo|Rush|Due rivali che si rovinano la vita a forza di superarsi
+tt0209144|rompicapo,colpo,dubbio,cupo|Shutter Island|Non puoi fidarti di quello che il protagonista crede di sapere
+tt2543164|idee,emozione,rompicapo,genio,lento|Contact|Una scienziata deve decifrare un messaggio che divide il mondo
+tt1856101|spettacolo,idee,lento,cupo|Ex Machina|Fino a che punto una macchina può sentirsi viva
+tt0470752|tensione,idee,dubbio,dialoghi,colpo|Gone Girl|Due persone che si studiano, e una delle due mente meglio
+tt0945513|ritmo,rompicapo,tensione,emozione|Edge of Tomorrow|Rifare gli stessi minuti finché non si trova la mossa giusta
+tt2397535|rompicapo,colpo,idee|The Prestige|La soluzione è lì dall'inizio, e il finale ti fa ripensare a tutto
+tt1631867|ritmo,scontri,ridere,rompicapo|Matrix|Un uomo qualunque che impara a combattere un nemico molto più forte
+tt1276104|rompicapo,scontri,crudo,emozione|L'esercito delle 12 scimmie|Bruce Willis spedito indietro nel tempo per cambiare quello che verrà
+tt0390384|rompicapo,genio,confuso|Predestination|Un paradosso che ti costringe a rivederlo da capo
+tt2866360|rompicapo,tensione,dubbio|Primer|Costa pochissimo e ti fa lavorare la testa più di un kolossal
+tt3659388|genio,sopravvivenza,ridere,idee|Cast Away|Uno solo contro tutto, che se la cava ragionando
+tt1454468|sopravvivenza,tensione,spettacolo|Dunkirk|Pochissime parole e la sensazione di stare in apnea
+tt0181689|rompicapo,ritmo,idee,dubbio|Matrix|Un futuro che controlla tutti e un uomo in fuga che scopre l'inganno
+tt1130884|colpo,dubbio,tensione,cupo|Fight Club|Ti fa dubitare di tutto quello che hai visto fin lì
+tt0485947|idee,emozione,confuso,lento|Eternal Sunshine of the Spotless Mind|L'amore visto da dentro una testa che confonde i ricordi
+tt0453467|ritmo,rompicapo,tensione|Source Code|Un attentato già successo e la possibilità di tornarci dentro
+tt0133093|idee,scontri,spettacolo,colpo,stile|Fight Club|Un impiegato che scopre che la vita che faceva era una gabbia
+tt0118884|idee,genio,emozione,lento|Arrival|Una donna sola davanti al primo messaggio che arriva da lassù
+tt0119177|ossessione,idee,tensione|Prova a prendermi|Uno che vive con l'identità di un altro, con la polizia sempre più vicina
+tt0114746|rompicapo,dubbio,cupo|Shutter Island|Un manicomio, e il dubbio che a essere pazzo sia proprio lui
+tt1182345|idee,emozione,lento,colpo|Ex Machina|Pochissimi attori, un posto isolato e una verità che cambia tutto
+tt15398776|genio,ossessione,vera,dialoghi,spettacolo|A Beautiful Mind|Un genio vero, la Guerra fredda e una testa che non dà tregua
+tt1160419|spettacolo,idee,lento|Il gladiatore|Un tradimento, una famiglia distrutta e un impero contro
+tt15239678|spettacolo,scontri,ossessione|Mad Max: Fury Road|Deserto, battaglie enormi e immagini che ti restano addosso
+tt0338013|amore,emozione,rompicapo,triste|(500) giorni insieme|Una storia finita, smontata e rimontata in disordine
+tt0246578|idee,confuso,cupo,rompicapo|Fight Club|Un protagonista che dorme male e comincia a vedere il mondo in modo pericoloso
+tt6499752|scontri,crudo,colpo,idee|Ex Machina|Un'intelligenza artificiale che aiuta, e una domanda: chi sta comandando?
+tt12042730|genio,sopravvivenza,ridere,emozione,idee,legami|The Martian|Dallo stesso autore, Andy Weir: problemi impossibili risolti con la scienza e le battute
+tt33764258|spettacolo,sopravvivenza,scontri,emozione|Il gladiatore|Mondo antico in grande e un uomo che vuole solo tornare dalla sua famiglia
+tt0756683|idee,dialoghi|Locke|Una situazione sola, soltanto parole, e non riesci a staccare
+tt9484998|ridere,amore,rompicapo|Questione di tempo|Giocare col tempo per parlare d'amore
+tt1219289|ritmo,soldi,genio,ossessione|The Wolf of Wall Street|Un mucchio di soldi troppo in fretta e la sensazione di essere invincibile
+tt1385826|amore,rompicapo,ritmo|Matrix|Agenti in giacca che correggono la realtà, e uno che non ci sta
+tt5013056|tensione,spettacolo,sopravvivenza,vera|Salvate il soldato Ryan|La guerra vista da chi vuole solo uscirne vivo
+tt2080374|dialoghi,genio,antipatici,vera,ossessione|Birdman or (The Unexpected Virtue of Ignorance)|Dietro le quinte, pochi minuti prima di andare in scena, con tutti che gli parlano addosso
+tt37510326|dialoghi,vera,tensione|Il caso Spotlight|Documenti che scottano e giornalisti che devono decidere cosa farne
+tt1210166|dialoghi,genio,vera,sfida|La grande scommessa|Uno che si fida dei numeri quando tutti ridono di lui
+tt1596363|soldi,vera,dialoghi,ridere,genio|The Wolf of Wall Street|Wall Street raccontata guardandoti in faccia, con la rabbia al posto delle feste
+tt0993846|soldi,ridere,assurdo,vera,ritmo,volgare,antipatici|Quei bravi ragazzi|Scorsese che ti fa raccontare in prima persona quanto era bello, prima del conto
+tt2582802|ossessione,tensione,sfida,musica,ritmo|Il cigno nero|L'arte come allenamento militare, fino a farsi male
+tt1615147|soldi,dialoghi,tensione|Conclave|Un palazzo, poche ore e persone potenti che decidono per tutti
+tt4276820|soldi,ossessione,vera,antipatici|Il petroliere|Un uomo d'affari che sorride finché non ha preso tutto
+tt4209788|dialoghi,vera,soldi,genio|The Wolf of Wall Street|Soldi facili, clienti famosi e l'FBI alla porta
+tt2084970|genio,vera,emozione,triste|A Beautiful Mind|Un matematico difficile, codici da decifrare e un segreto che si porta dentro
+tt21867434|ridere,soldi,vera,legami|The Founder|L'idea è di uno, ma l'azienda se la prende chi sa vendere
+tt16419074|dialoghi,vera,soldi|Jerry Maguire|Un uomo che punta tutto su un solo atleta
+tt12758060|ritmo,vera,soldi,dubbio|Argo|Una storia vera di trattative e bugie, con un aeroporto da raggiungere in tempo
+tt1950186|vera,sfida,spettacolo,legami,emozione|Rush|Gare di altri tempi e piloti che valgono più di chi li comanda
+tt1979320|sfida,ossessione,vera,ritmo|The Prestige|Due uomini che diventano grandi solo perché esiste l'altro
+tt1895587|vera,dialoghi,tensione|The Insider|Un'inchiesta che dà fastidio a gente molto potente
+tt0264464|truffa,vera,ritmo,legami,genio|Ocean's Eleven|Truffe eleganti e un protagonista per cui fai il tifo anche se ha torto
+tt1070874|dialoghi,vera,sfida|Codice d'onore|Aaron Sorkin in tribunale, con la battuta che tutti aspettano
+tt13957560|soldi,vera,ridere|Erin Brockovich|Una persona normale che da sola dà fastidio ai giganti
+tt2872718|tensione,ossessione,antipatici,cupo|Drive|Los Angeles di notte, una macchina e un uomo che ti mette a disagio
+tt0268978|genio,vera,emozione,colpo,amore|Good Will Hunting|Un genio della matematica che deve prima sistemare se stesso
+tt0454921|emozione,vera,legami,soldi|Cinderella Man|Un padre senza un soldo che non molla per i figli
+tt2005151|soldi,vera,ridere,legami,ritmo|Una notte da leoni|Stesso regista, Todd Phillips, e un'amicizia che finisce nei guai
+tt32916440|ossessione,ritmo,antipatici,sfida|Diamanti grezzi|Josh Safdie ancora dietro a uno che rilancia sempre e non respira mai
+tt16311594|spettacolo,sfida,ritmo|Top Gun: Maverick|Stesso regista: il veterano, il giovane che non lo sopporta e la velocità vista da dentro
+tt0399295|soldi,dialoghi,antipatici|Thank You for Smoking|Un venditore di cose indifendibili che ti convince lo stesso
+tt3532216|vera,ritmo,soldi,ridere|Blow|Droga, valigie di contanti e un americano qualunque che si crede furbo
+tt4627382|vera,emozione,truffa,amore|The Terminal|Un uomo gentile che si costruisce una vita in un posto dove nessuno dovrebbe vivere
+tt11995650|vera,emozione,ossessione|La ricerca della felicità|Senza soldi, con una sola occasione e nessuna intenzione di mollarla
+tt1024648|tensione,vera,truffa|Il ponte delle spie|Guerra di nervi, una storia vera e persone da riportare a casa
+tt0113277|sfida,scontri,tensione,dialoghi|The Departed|Ai due lati della legge, due uomini fatti allo stesso modo
+tt3397884|tensione,crudo,dubbio,cupo|Zero Dark Thirty|Una donna in una caccia dove le regole le decide qualcun altro
+tt2582782|legami,tensione,dialoghi|Non è un paese per vecchi|Texas, soldi rubati e un vecchio uomo di legge che non molla
+tt0840361|scontri,legami,amore,crudo|The Departed|Boston, criminali cresciuti insieme e la tentazione di uscirne
+tt1855199|legami,crudo,scontri,emozione|Training Day|Stesso sceneggiatore, David Ayer, e la stessa Los Angeles vista dall'auto di pattuglia
+tt0139654|tensione,crudo,dubbio,dialoghi|Collateral|Poche ore a Los Angeles in macchina con l'uomo sbagliato
+tt11083552|crudo,scontri,colpo|John Wick|Un uomo silenzioso con un motivo molto personale per fare male
+tt4025514|crudo,soldi,cupo|Gomorra|Criminalità italiana senza eroi e senza sconti
+tt0418110|legami,vera,soldi,crudo|Quei bravi ragazzi|Amici di strada che si prendono una città e poi si mangiano tra loro
+tt0861739|crudo,scontri,dubbio,ritmo|City of God|Le favelas di Rio, stavolta dalla parte di chi ci entra armato
+tt1899353|scontri,crudo,ritmo|Dredd|Un palazzo pieno di gente che ti vuole morto, un piano alla volta
+tt2911666|scontri,ritmo,crudo,stile|Taken|Gli toccano l'unica cosa che conta, e lui torna a fare quello che sa fare
+tt0328107|emozione,crudo,scontri,legami|Léon|Un uomo finito che ricomincia a vivere per una bambina
+tt0369339|tensione,dialoghi,scontri,sfida|Training Day|Due uomini in un'auto, e solo uno dei due decide dove si va
+tt5657856|crudo,scontri,lento|La fratellanza|Un uomo che in carcere diventa molto più pericoloso
+tt6491178|lento,crudo,dialoghi,tensione|Hell or High Water|Criminali per bisogno, tempi lunghi e dialoghi secchi
+tt5362988|tensione,cupo,triste,crudo|Prisoners|Freddo, una figlia perduta e un dolore che cerca un colpevole
+tt0407887|colpo,tensione,dubbio,dialoghi,crudo|Donnie Brasco|Un infiltrato che a forza di fingere non sa più chi è
+tt0317248|ritmo,crudo,vera|Quei bravi ragazzi|Crescere in mezzo ai criminali, raccontato di corsa e da dentro
+tt0765443|crudo,dubbio,tensione|A History of Violence|Ancora Cronenberg con Viggo Mortensen: calma, poi violenza secca
+tt0455944|scontri,crudo,emozione|Man on Fire|Denzel Washington che protegge una ragazza e non lascia in piedi nessuno
+tt7888964|scontri,ridere,ritmo|Un giorno di ordinaria follia|Un uomo normale che un giorno decide che può bastare
+tt1197624|colpo,sfida,crudo|Il caso Thomas Crawford|Un colpevole in cella che gioca con il procuratore e sembra sempre avanti
+tt0454848|truffa,colpo,dialoghi,tensione|I soliti sospetti|Un colpo raccontato a pezzi, e il pezzo che manca arriva per ultimo
+tt2140479|genio,scontri,colpo|A Beautiful Mind|Un genio dei numeri che fatica con le persone, solo che questo è anche armato
+tt1235166|ossessione,tensione,crudo,sottotitoli|Le ali della libertà|Arrivare in carcere da ultimo e usare la testa per restare in piedi, qui senza consolazione
+tt4633690|crudo,tensione,cupo,legami|American History X|Il carcere che cambia un uomo, e una famiglia fuori che lo aspetta
+tt1242422|tensione,dubbio,crudo,sottotitoli|Il profeta|Un carcere in cui per restare vivo devi imparare in fretta a chi dare retta
+tt0780504|stile,crudo,lento,musica,tensione|Baby Driver|Un autista bravissimo che lavora per gente pessima, qui in versione silenziosa
+tt1291584|emozione,legami,sfida|The Fighter|Due fratelli, un ring e una famiglia da rimettere insieme
+tt11301886|tensione,sfida,scontri|Jack Reacher|Un ex militare di passaggio nel posto dove hanno sbagliato persona
+tt30144839|ritmo,legami,ridere,tensione|The Wolf of Wall Street|DiCaprio sopra le righe, sempre a un passo dal disastro
+tt32430579|sfida,tensione,truffa|Heat - La sfida|Un ladro con le sue regole e un poliziotto solo che comincia a somigliargli
+tt32642706|dubbio,tensione,scontri,crudo|Triple Frontier|Una montagna di contanti e colleghi armati che smettono di fidarsi
+tt0265086|scontri,vera,crudo,sopravvivenza|Salvate il soldato Ryan|Combattimenti in cui non hai il tempo di capire da dove sparano
+tt17279496|tensione,crudo,cupo|I figli degli uomini|Un Paese che crolla, visto da chi lo attraversa in macchina
+tt0450259|ritmo,emozione,scontri,soldi|Hotel Rwanda|L'Africa che il mondo fa finta di non vedere, e un uomo costretto a scegliere
+tt3890160|ritmo,musica,scontri,amore,stile|Ocean's Eleven|Colpi studiati al secondo, ma con i compagni sbagliati
+tt1817273|legami,emozione,cupo,lento|Mystic River|Una scelta sbagliata che ricade sulle vite degli altri per anni
+tt8367814|dialoghi,colpo,ridere,crudo,stile|Kingsman: The Secret Service|Inglesi elegantissimi che si comportano malissimo
+tt0208092|ridere,dialoghi,ritmo,assurdo|Pulp Fiction|Storie di criminali che si incrociano e dialoghi che si citano per anni
+tt36408401|stile,dialoghi|C'era una volta a... Hollywood|È la sua continuazione, con Brad Pitt di nuovo nei panni di Cliff Booth
+tt0449059|ridere,legami,emozione|Captain Fantastic|Una famiglia strana in viaggio, e a ogni tappa le vuoi più bene
+tt1045658|amore,ridere,emozione,legami|Crazy, Stupid, Love.|Uno lasciato dalla moglie che si rimette in piedi con l'aiuto meno previsto
+tt1570728|ridere,amore,colpo,legami|Hitch|Lezioni di seduzione, e l'insegnante che ci casca per primo
+tt1727388|ridere,emozione,legami|Adventureland|Un'estate, un lavoretto in un parco e qualcuno che finalmente ti vede
+tt2194499|amore,emozione,legami,ridere|Love Actually|Stesso regista, Richard Curtis: Londra, imbarazzo e occhi lucidi
+tt1980929|musica,emozione,amore|Once|Stesso regista: due sconosciuti che si salvano facendo canzoni
+tt1033575|emozione,legami,triste|Manchester by the Sea|Un uomo impreparato che deve occuparsi di chi resta, qui con più leggerezza
+tt0375063|dialoghi,ridere,legami,antipatici|Una notte da leoni|Il viaggio prima del matrimonio che va storto, ma a quarant'anni e col vino buono
+tt2883512|emozione,legami,ridere,musica|Ratatouille|Cucina, un critico da conquistare e la voglia di fare le cose a modo proprio
+tt0480242|amore,legami,ridere|Ti presento i miei|Un fine settimana in famiglia in cui tutto quello che può imbarazzarti succede
+tt3553976|emozione,legami,idee|Into the Wild|Vivere fuori dalla società, con il conto che prima o poi arriva
+tt0467406|ridere,dialoghi,emozione|Lady Bird|Una ragazza con la risposta pronta e una famiglia che la capisce più di quanto creda
+tt1022603|amore,emozione,musica|La La Land|Musica, Los Angeles e una storia d'amore raccontata senza bugie
+tt1091722|emozione,amore,ridere|C'era una volta un'estate|Lavoretto estivo in un parco e la prima cotta seria
+tt5536736|dialoghi,legami|I Tenenbaum|Figli adulti che cercano ancora l'approvazione di un padre impossibile
+tt4901306|dialoghi,colpo,tensione,ridere,legami|Carnage|Un salotto, buone maniere e la maschera che cade in una sera
+tt14173636|dialoghi,ridere,amore|Carnage|Due coppie in un appartamento e una conversazione che deraglia
+tt1675434|ridere,legami,emozione,vera|As Good as It Gets|Una persona chiusa nel suo mondo e qualcuno che ci entra senza chiedere permesso
+tt8946378|colpo,dialoghi,ridere,dubbio|Assassinio sull'Orient Express|Un detective eccentrico e un gruppo di persone in cui tutti hanno un motivo
+tt14849194|dialoghi,emozione,legami|Scent of a Woman|Un adulto impossibile, uno studente solo e una vacanza che cambia tutti e due
+tt5462602|ridere,amore,emozione,vera|50 e 50|L'ospedale, la paura e battute che tengono in piedi tutti
+tt2390361|amore,dialoghi,ridere|As Good as It Gets|Due adulti pieni di difetti che si scelgono lo stesso
+tt0359950|spettacolo,emozione|Into the Wild|Mollare tutto e andare a vedere se il mondo è davvero così grande
+tt0333766|emozione,amore,musica,lento|(500) giorni insieme|Una colonna sonora che resta e una ragazza che scuote uno mezzo addormentato
+tt1571249|ridere,triste,legami|Little Miss Sunshine|Dolore vero, e risate che arrivano proprio dove non dovrebbero
+tt6966692|legami,vera,ridere,emozione|Il diritto di contare|L'America degli anni Sessanta e il talento fatto entrare dalla porta sul retro
+tt3011894|assurdo,ridere,colpo,crudo,sottotitoli|Un giorno di ordinaria follia|Quel giorno in cui smetti di ingoiare e reagisci
+tt1193138|dialoghi,emozione,triste|Thank You for Smoking|Stesso regista, Jason Reitman: uno bravissimo in un lavoro difficile da difendere
+tt9686708|ridere,emozione,legami|Molto incinta|Stesso regista, Judd Apatow: un eterno ragazzo costretto a crescere
+tt21823606|ridere,emozione,legami,dialoghi|Sideways|Due uomini in viaggio, e quello più rumoroso è quello che sta peggio
+tt1306980|ridere,emozione,legami,vera|The Big Sick|La malattia raccontata da chi ci è passato, senza perdere l'umorismo
+tt2452386|ridere,legami,emozione|Little Miss Sunshine|Un viaggio in furgone con gente ammaccata e nessuna pietà nelle battute
+tt10288566|emozione,legami,triste,sottotitoli|Il sospetto|Stesso regista e stesso Mads Mikkelsen, qui con molta più voglia di vivere
+tt3438354|ridere,truffa,genio|Come ti spaccio la famiglia|Gente insospettabile che si improvvisa spacciatrice
+tt0252985|ridere,legami,emozione|Tre uomini e una gamba|Aldo, Giovanni e Giacomo, un viaggio in macchina e la malinconia sotto le battute
+tt15799564|dialoghi,ridere,cupo|Tre manifesti a Ebbing, Missouri|Stesso regista, Martin McDonagh: ridi e un secondo dopo ti gela
+tt0829482|ridere,legami,volgare|Strafumati|Gli stessi autori, Seth Rogen ed Evan Goldberg: due amici e una notte che peggiora
+tt1119646|ridere,assurdo,legami,ritmo,volgare|Project X - Una festa che spacca|Una notte fuori controllo, con Todd Phillips stavolta tra i produttori
+tt0838283|ridere,assurdo,volgare|Anchorman: The Legend of Ron Burgundy|Will Ferrell e Adam McKay di nuovo insieme, senza nessun freno
+tt0942385|ridere,assurdo,scontri|Zoolander|Ben Stiller che prende in giro il suo mondo senza risparmiare nessuno
+tt1232829|ridere,scontri,legami|I poliziotti di riserva|Due poliziotti che sbagliano tutto e diventano amici sul serio
+tt2294449|ridere,assurdo,legami|Old School|Adulti al college che si divertono più degli studenti
+tt1723121|ridere,volgare,legami|Little Miss Sunshine|Una famiglia in camper che sta in piedi per miracolo, solo che questa è finta
+tt2704998|ridere,colpo,ritmo|Horrible Bosses|Gente normalissima finita in una storia criminale troppo grande
+tt1636826|ridere,assurdo,volgare,musica|Superbad|Tre amici sfigati e la festa che doveva cambiargli la vita
+tt0356150|ridere,volgare,assurdo|Road Trip|Un viaggio intero per riparare a un messaggio sbagliato
+tt0215129|ridere,volgare,legami|Una notte da leoni|Stesso regista, Todd Phillips, e la stessa idea: amici, macchina e disastri
+tt0302886|ridere,assurdo,legami|Una notte da leoni|Stesso regista, Todd Phillips: uomini cresciuti che si comportano come non dovrebbero
+tt0396269|ridere,amore,truffa|Ti presento i miei|Innamorarsi e dover sopravvivere alla famiglia di lei
+tt0800039|ridere,amore,volgare|Crazy, Stupid, Love.|Uno lasciato all'improvviso che deve ricominciare davanti a tutti
+tt0405422|ridere,amore,legami,volgare|Hitch|Uno impacciato con le donne a cui tutti vogliono insegnare come si fa
+tt0478311|ridere,legami,volgare|Juno|Una gravidanza che nessuno aveva previsto e due persone che devono crescere in fretta
+tt0910936|ridere,scontri,assurdo,legami|Il grande Lebowski|Uno che voleva solo stare tranquillo e finisce in mezzo ai criminali
+tt0364725|ridere,assurdo,sfida|Zoolander|Ben Stiller ridicolo dalla prima all'ultima inquadratura
+tt0357413|assurdo,ridere|Austin Powers: International Man of Mystery|Uno convinto di essere irresistibile, con il mondo che nel frattempo è cambiato
+tt1499658|ridere,volgare|Come ti spaccio la famiglia|Ancora Jason Sudeikis e Jennifer Aniston, e un piano criminale in mano a incapaci
+tt1637725|ridere,volgare,legami|Superbad|Un'amicizia che va bene finché non arriva il momento di crescere
+tt1155056|ridere,legami|Non mi scaricare|Paul Rudd e Jason Segel di nuovo insieme, e lo stesso affetto per gli imbranati
+tt0430922|ridere,legami,emozione|School of Rock|Un irresponsabile messo in mezzo ai ragazzini che alla fine impara qualcosa
+tt0425112|ridere,scontri,colpo,ritmo|Shaun of the Dead|Stesso regista e stessa coppia: Edgar Wright, Simon Pegg e Nick Frost
+tt3799694|ridere,dialoghi,scontri,ritmo|Kiss Kiss Bang Bang|Stesso regista, Shane Black: due investigatori sbagliati nella Los Angeles giusta
+tt1716772|ridere,volgare|EuroTrip|Vacanza all'estero e figuracce una dietro l'altra
+tt1386588|ridere,assurdo,scontri|Fratellastri a 40 anni|Adam McKay e Will Ferrell, stavolta con un distintivo
+tt0443453|assurdo,volgare,ridere|The Dictator|Sacha Baron Cohen che non si ferma davanti a niente
+tt0118715|ridere,assurdo,dialoghi|Fargo|Stessi registi, i fratelli Coen: un rapimento in mano a gente che non ne è capace
+tt0129387|ridere,amore,volgare,assurdo|Dumb and Dumber|Stessi registi, i fratelli Farrelly, e lo stesso livello di vergogna
+tt1605630|ridere,legami,volgare|Una notte da leoni|Amici di una volta, un fine settimana insieme e nessuno che si comporti da adulto
+tt0373469|dialoghi,ridere,colpo|Sherlock Holmes|Robert Downey Jr. che parla troppo e indaga, in coppia con uno che lo sopporta appena
+tt1392214|tensione,cupo,crudo,colpo|Seven|Pioggia, un'indagine che ti logora e la paura di come finirà
+tt2267998|colpo,dubbio,tensione,antipatici|The Prestige|Due persone che raccontano la loro versione, e almeno una sta mentendo
+tt0443706|ossessione,vera,tensione,lento|Memories of Murder|Un assassino senza volto e chi lo cerca fino a perderci il sonno
+tt1568346|tensione,cupo,crudo,genio|Il silenzio degli innocenti|Una donna che ne capisce più di tutti e un assassino da stanare
+tt6751668|colpo,ridere,soldi,tensione,sottotitoli|Knives Out|Una villa, una famiglia ricca e chi ci lavora che sa più di tutti
+tt0364569|colpo,crudo,cupo,sottotitoli|Shutter Island|Un uomo che scava nel proprio passato, e una risposta che fa male
+tt0477348|tensione,cupo,crudo,aperto|Fargo|Stessi registi, i Coen: gente qualunque, soldi sporchi e violenza improvvisa
+tt0327056|triste,cupo,legami,dubbio|Gone Baby Gone|Dallo stesso scrittore, Dennis Lehane: un quartiere di Boston e un segreto
+tt0452623|dubbio,colpo,triste|The Town|Ben Affleck regista e la Boston dei quartieri difficili
+tt4857264|colpo,rompicapo,dubbio,sottotitoli|The Prestige|Ti dicono di guardare bene, e non basta
+tt5727208|ritmo,tensione,ossessione,antipatici|Good Time|Stessi registi, i fratelli Safdie: due ore senza riuscire a respirare
+tt4846232|ritmo,tensione,crudo,antipatici|Diamanti grezzi|Stessi registi, stessa ansia, e un fratello da tirare fuori dai guai
+tt0119174|colpo,dubbio,tensione|The Truman Show|Il sospetto che tutto quello che ti succede sia organizzato da qualcuno
+tt0114369|tensione,cupo,crudo,colpo|Il silenzio degli innocenti|Un assassino coltissimo che sembra sempre un passo avanti
+tt0137523|colpo,idee,dialoghi,crudo,assurdo|Matrix|Un impiegato che si sveglia da una vita che non sentiva sua
+tt0114814|colpo,dialoghi,dubbio|The Prestige|Ti racconta una storia e tu guardi dalla parte sbagliata
+tt6742252|tensione,ritmo,colpo,sottotitoli|Phone Booth|Una telefonata che non si può chiudere, quasi in tempo reale
+tt2106476|cupo,triste,dubbio,tensione,sottotitoli|Mystic River|Un sospetto che si allarga in una comunità dove tutti si conoscono
+tt20215234|dialoghi,colpo,tensione,dubbio|La talpa|Un uomo corretto che indaga tra i colleghi, uno per volta
+tt2692904|dialoghi,tensione|Phone Booth|Un uomo, un telefono e tutto il resto fuori campo
+tt0425210|colpo,dialoghi,truffa,crudo|I soliti sospetti|Parlano tutti moltissimo, ma uno solo sa che storia è davvero
+tt0240772|truffa,ritmo,dialoghi,stile,ridere|The Italian Job|Ogni ladro ha la sua specialità e il piano ha un piano di riserva
+tt1670345|truffa,colpo,ritmo|Ocean's Eleven|Un colpo spettacolare fatto in squadra, con la polizia sempre in ritardo
+tt0488120|sfida,colpo,dialoghi|Primal Fear|Un avvocato sicuro di sé e un imputato che ha qualcosa in più da dire
+tt30988739|dialoghi,dubbio,stile|Mr. & Mrs. Smith|Marito e moglie spie, ma qui le armi sono le conversazioni
+tt27403986|dubbio,tensione,dialoghi|Mystic River|Stesso regista, Clint Eastwood, e una colpa che non dà pace
+tt1527793|ridere,cupo,assurdo,crudo,sottotitoli|Oldboy|Stesso regista, Park Chan-wook, qui con l'umorismo nero al posto della tragedia

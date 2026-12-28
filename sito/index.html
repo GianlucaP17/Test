@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Stasera si guarda</title>
-<meta name="claude:search" content="Consigliere di film personale in italiano. Scrivi o detti cosa hai voglia di vedere e ricevi cinque film in ordine di voto IMDb, ognuno con a quale film assomiglia, perché guardarlo e il difetto da sapere prima. Si segnano i film visti, amati e da vedere e i consigli si adattano. In cima si cerca al volo il voto IMDb di qualsiasi film. Ha l'aspetto dell'insegna luminosa di un cinema, rossa e bianca. Simile a: cosa guardo stasera, movie recommender, watchlist, che voto ha su IMDb.">
+<meta name="claude:search" content="Consigliere di film personale in italiano, con locandine. Scrivi o detti cosa hai voglia di vedere e ricevi cinque film in ordine di voto IMDb, con a quale film assomigliano, perché guardarli e il difetto da sapere prima. Quiz a raffica e intervista per capire i tuoi gusti, combinazione di due stili (Interstellar più The Wolf of Wall Street), filtri per voto, anno, durata, genere, tema, paese e attore, parete di locandine da sfogliare, voto IMDb di qualsiasi film. Rosso e bianco come l'insegna di un cinema. Simile a: cosa guardo stasera, movie recommender, watchlist.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=League+Gothic&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#190c0d);--ink:light-dark(#1e1011,#fbeeea);--soft:light-dark(#6a5253,#c9aeaa);
 --rosso:light-dark(#c4161d,#8d1017);--rosso2:light-dark(#a30f16,#6b0a10);--acc:light-dark(#b8121a,#ff7a70);
---riga:light-dark(#ecdcda,#3d2224);--campo:light-dark(#fbf1ef,#271416);--lampada:#ffd84d;
+--riga:light-dark(#ecdcda,#3d2224);--campo:light-dark(#fbf1ef,#271416);--mezzo:light-dark(#eba39f,#8f3f3c);--spento:light-dark(#b9a5a3,#6d5553);--lampada:#ffd84d;
 --luce:light-dark(#fffdf5,#fff6df);--tit:"League Gothic","Oswald","Arial Narrow",Impact,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -19,33 +19,44 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helv
 button,input,select,textarea{font:inherit;color:inherit}
 button,select{cursor:pointer}
 :focus-visible{outline:3px solid var(--lampada);outline-offset:2px}
-main :focus-visible{outline-color:var(--acc)}
+main :focus-visible,.filtri :focus-visible,dialog :focus-visible{outline-color:var(--acc)}
 h1,h2,h3,p{margin:0}
 h2{font:400 clamp(36px,5vw,52px)/1.05 var(--tit);letter-spacing:.005em}
+h2:focus,h3:focus{outline:0}
 a{color:inherit;text-underline-offset:3px}
 [hidden]{display:none!important}
 .band{padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-.hero{background:linear-gradient(var(--rosso),var(--rosso2));color:#fff;padding-block:10px clamp(28px,4vw,52px)}
+.hero{background:linear-gradient(var(--rosso),var(--rosso2));color:#fff;padding-block:10px 20px}
+[data-v=consigli] .hero{padding-bottom:clamp(28px,4vw,52px)}
 claude-header{display:flex;align-items:center;gap:4px 18px;height:44px;font-size:14px;--claude-color:#fff;--claude-background:transparent}
-claude-header nav{display:flex;gap:16px;margin-inline-end:auto}
-claude-header a{color:#fff;text-decoration:none;padding:12px 0}claude-header a:hover{text-decoration:underline}
-.rapido{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0 20px}
-.rapido label{font:400 30px/1 var(--tit)}
-.rapido input{flex:1 1 220px;min-height:48px;border:0;border-radius:8px;background:#fff;color:#1e1011;color-scheme:light;padding:0 14px;font-size:17px}
+.marchio{font:400 27px/1 var(--tit);letter-spacing:.02em;margin-inline-end:auto;white-space:nowrap}
+.tabs{display:flex;gap:2px;margin:6px -8px 0;justify-content:space-between}
+.tabs button{border:0;border-radius:7px;background:none;color:#fff;min-height:44px;padding:0 9px;font-weight:600;font-size:14.5px;white-space:nowrap}
+.tabs button:hover{background:#0003}
+.tabs button[aria-current=page]{background:#fff;color:#a30f16}
+.rapido{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0}
+.rapido label{font:400 30px/1 var(--tit);flex:1 0 100%}
+.rapido input{flex:1 1 160px;min-height:48px;border:0;border-radius:8px;background:#fff;color:#1e1011;color-scheme:light;padding:0 14px;font-size:17px}
 .rapido input::placeholder{color:#75605f}
+body:not([data-v=consigli]) .rapido label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .esito{flex:1 1 100%;background:#fff;color:#1e1011;color-scheme:light;border-radius:10px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px}
 .esito :focus-visible{outline-color:var(--acc)}
-.esito h2{font-size:clamp(30px,3.4vw,40px)}.esito h2:focus{outline:0}
+.esito h2{font-size:clamp(30px,3.4vw,40px)}
 .esito .verdetto{margin-top:12px;font-weight:600}.esito .simile{margin:10px 0 0;font-size:16px}
 .esito .voti{margin-top:14px}.esito .avv{margin-bottom:14px;color:var(--soft)}
 .altri p{font-weight:700;font-size:15px;margin-bottom:4px}
-.altri button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 0;border:0;border-top:1.5px solid var(--riga);background:none;text-align:start;line-height:1.3}
+.altri button{display:grid;grid-template-columns:34px 46px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 0;border:0;border-top:1.5px solid var(--riga);background:none;text-align:start;line-height:1.3}
+.altri .loc.vuota,.innesto .loc.vuota{font-size:0}
 .altri button b{font:400 28px/1 var(--tit);color:var(--acc)}.altri button span span{color:var(--soft);font-size:14px}
 .altri button:hover strong{text-decoration:underline}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.scena{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:10px}
+
+.loc{display:grid;place-content:center;width:100%;aspect-ratio:2/3;border-radius:5px;background-color:#5a070c;background-repeat:no-repeat;overflow:hidden;box-shadow:inset 0 0 0 1px #0002}
+.loc.vuota{background:var(--luce);color:#170d0d;border:2px solid #5a070c;padding:6px;text-align:center;text-transform:uppercase;font:400 clamp(13px,1.4vw,22px)/1.1 var(--tit);letter-spacing:.03em}
+
+.scena{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:22px}
 .insegna{border:0;padding:0;background:none;display:block;width:100%;text-align:inherit}
 .cappello{display:block;width:max-content;max-width:92%;margin:0 auto -2px;background:#fff;color:#b8121a;font:400 clamp(26px,4.4vw,40px)/1 var(--tit);padding:9px 26px 7px;border-radius:8px 8px 0 0;text-transform:uppercase;letter-spacing:.03em}
 .lampade{display:block;padding:17px;border-radius:10px;background:#5a070c radial-gradient(circle at 50% 50%,var(--lampada) 0 3.4px,#0000 4.2px) 0 0/17px 17px round;box-shadow:0 18px 0 -8px #0003,0 30px 50px #0005}
@@ -56,65 +67,133 @@ claude-header a{color:#fff;text-decoration:none;padding:12px 0}claude-header a:h
 
 .chiedi label[for=testo]{display:block;font:400 clamp(30px,3.6vw,40px)/1.05 var(--tit);margin-bottom:12px}
 .box{background:#fff;color:#1e1011;border-radius:10px;padding:6px;display:grid;color-scheme:light}
+main .box,dialog .box{background:var(--bg);color:var(--ink);border:1.5px solid var(--riga);color-scheme:inherit}
 .box textarea{border:0;background:none;resize:none;padding:10px 12px;min-height:84px;width:100%;outline-offset:-2px;border-radius:6px}
-.box textarea::placeholder{color:#75605f}
-.box div{display:flex;gap:8px;justify-content:flex-end}
+.box textarea::placeholder{color:#75605f}main .box textarea::placeholder,dialog .box textarea::placeholder{color:var(--soft)}
+.box div{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.box .senzavoce{margin-inline-end:auto;padding-inline:12px;font-size:14px;color:#6a5253}main .box .senzavoce,dialog .box .senzavoce{color:var(--soft)}
 .pieno{border:0;border-radius:7px;min-height:44px;padding:0 20px;font-weight:700;background:#1e1011;color:#fff}
 .pieno:hover{background:#3b2022}.pieno:disabled{opacity:.55;cursor:default}
+main .pieno,dialog .pieno{background:var(--rosso)}main .pieno:hover,dialog .pieno:hover{background:var(--rosso2)}
 .vuoto{border:1.5px solid currentColor;border-radius:7px;min-height:44px;padding:0 14px;font-weight:600;background:none}
-#mic[aria-pressed=true]{background:#c4161d;color:#fff;border-color:#c4161d}
-.umori{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px;margin-top:14px}
+main .vuoto,dialog .vuoto,.filtri .vuoto{border-color:var(--riga)}main .vuoto:hover,dialog .vuoto:hover,.filtri .vuoto:hover{border-color:var(--ink)}
+main .mic[aria-pressed=true],dialog .mic[aria-pressed=true],.mic[aria-pressed=true]{background:#c4161d;color:#fff;border-color:#c4161d}
+.rapido .mic[aria-pressed=true]{background:#fff;color:#a30f16;border-color:#fff}
+.umori{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
 .umori button{border:0;border-radius:8px;padding:9px 12px;min-height:58px;text-align:start;background:#0003;color:#fff;line-height:1.25;font-weight:700}
 .umori button:first-child{grid-column:1/-1;min-height:48px}
 .umori button small{display:block;font-size:13px;font-weight:400;opacity:.92}
 .umori button:hover{background:#0005}
 .umori button[aria-pressed=true]{background:#fff;color:#a30f16}
 .nota{font-size:14px;margin-top:12px;opacity:.95}
+.invito{display:grid;gap:12px 28px;padding-block:18px;border-bottom:1.5px solid var(--riga)}
+.invito p{max-width:62ch}.invito div{display:flex;flex-wrap:wrap;gap:8px}
 
 .filtri{background:var(--campo);padding-block:12px}
-.filtri .in{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:15px}
+.barra{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;font-size:15px}
 .filtri label{display:flex;gap:8px;align-items:center}
-select{min-height:44px;border:1.5px solid var(--riga);border-radius:7px;background:var(--bg);padding:0 10px;font-size:16px}
+select,.campi input{min-height:44px;border:1.5px solid var(--riga);border-radius:7px;background:var(--bg);padding:0 10px;font-size:16px}
+select{max-width:100%}
 .seg{display:flex;border:1.5px solid var(--riga);border-radius:8px;overflow:hidden;background:var(--bg)}
 .seg button{border:0;background:none;min-height:44px;padding:0 13px;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;padding:18px 0 6px}
+.campi h3{font-size:15px;margin-bottom:6px}.campi h3 small{font-weight:400;color:var(--soft)}
+.campi .largo{grid-column:1/-1}
+.campi div div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.campi select{flex:1 1 90px}.campi input{flex:1;width:100%}
+.pill{display:flex;flex-wrap:wrap;gap:7px}
+.pill button{border:1.5px solid var(--riga);border-radius:22px;background:var(--bg);min-height:44px;padding:0 14px;font-size:15px;font-weight:600;text-align:start}
+.pill button:hover{border-color:var(--ink)}
+.pill button[aria-pressed=true],.pill button[data-g=si]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill button[data-g=no]{background:none;color:var(--acc);border-color:var(--acc);text-decoration:line-through}
+.attivi{margin-top:10px}.attivi:empty{display:none}.attivi button{min-height:44px;font-size:14px}.attivi button::after{content:"×";margin-inline-start:8px;font-weight:700}.attivi button[data-x=tutto]{border-color:transparent;background:none;text-decoration:underline}.attivi button[data-x=tutto]::after{content:none}
 
-section.band{padding-block:clamp(32px,4.5vw,64px)}
-.testa{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:10px}
+section.band{padding-block:clamp(28px,4vw,56px)}
+.testa{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
 .testa p{color:var(--soft);max-width:68ch}
-.film{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 36px;padding-block:28px;border-top:1.5px solid var(--riga)}
-.capo{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-content:start}
-.voto{font:400 72px/.86 var(--tit);color:var(--acc);font-variant-numeric:tabular-nums}
-.voto small{display:block;font:500 13px/1.3 Archivo,Arial,sans-serif;color:var(--soft);margin-top:8px}
-.film h3{font:400 clamp(30px,3.4vw,40px)/1.04 var(--tit);overflow-wrap:anywhere}
-.meta{color:var(--soft);font-size:15px;margin-top:6px}
-.prima{display:inline-block;background:var(--rosso);color:#fff;font-weight:700;font-size:14px;padding:3px 10px;border-radius:5px;margin-bottom:8px}
-.gradi{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px}
+.film{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding-block:28px;border-top:1.5px solid var(--riga)}
+.film .corpo{grid-column:1/-1}
+.capo{display:grid;gap:10px;align-content:start}
+.voto{display:flex;align-items:end;gap:10px;font:400 64px/.86 var(--tit);color:var(--acc);font-variant-numeric:tabular-nums}
+.voto small{font:500 13px/1.3 Archivo,Arial,sans-serif;color:var(--soft)}
+.film h3{font:400 clamp(28px,3.2vw,40px)/1.04 var(--tit);overflow-wrap:anywhere}
+.meta{color:var(--soft);font-size:15px}
+.prima{justify-self:start;background:var(--rosso);color:#fff;font-weight:700;font-size:14px;padding:3px 10px;border-radius:5px}
+.gradi{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
 .gradi span{display:inline-flex;gap:7px;align-items:center}
 .gradi b{display:inline-flex;gap:3px}.gradi b i{width:13px;height:7px;border-radius:2px;background:var(--riga)}.gradi b i.on{background:var(--acc)}
 .corpo{max-width:70ch}
 .simile{font-size:17px;line-height:1.45;margin-bottom:10px}.simile b{color:var(--acc)}
+.anche{margin-top:10px}
+.innesto{display:grid;gap:10px;margin-bottom:14px}.innesto p{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;line-height:1.4}.innesto b{color:var(--acc)}
 .occhio{margin-top:10px;color:var(--soft);font-size:15px}.occhio b{color:var(--ink)}
 .azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
-.azioni .vuoto{border-color:var(--riga);font-size:15px}.azioni .vuoto:hover{border-color:var(--ink)}
-.azioni .pieno{background:var(--rosso);font-size:15px;padding:0 16px}
+.azioni .vuoto,.azioni .pieno{font-size:15px;padding:0 16px}
 .link{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px;margin-top:6px}
-.link a,.link button{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
+.link a,.link button,.testuale{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
 .link button{font-weight:700;color:var(--acc)}
 .arringa{background:var(--campo);border-radius:8px;padding:14px 16px;margin-top:10px;white-space:pre-wrap}
+.esito .arringa{background:#fbf1ef}
 .affina{display:flex;flex-wrap:wrap;gap:8px;padding-top:22px;border-top:1.5px solid var(--riga)}
 .affina p{width:100%;font-weight:700}
-.affina .vuoto{border-color:var(--riga);border-radius:22px;font-size:15px}.affina .vuoto:hover{border-color:var(--ink)}
+.affina .vuoto{border-radius:22px;font-size:15px}
 .affina .vuoto[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .avviso{padding:22px 0;border-top:1.5px solid var(--riga);max-width:68ch}
 
-.gusti{background:var(--campo)}
-.cerca{position:relative;max-width:560px;margin:18px 0 22px}
+.banco{display:grid;grid-template-columns:minmax(0,1fr);gap:36px 56px;margin-top:20px}
+.qz{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px 20px;align-content:start}
+.qz h3,.dom h3{font:400 clamp(32px,4vw,50px)/1.04 var(--tit);overflow-wrap:anywhere}
+.qz .tasti,.qz .perche,.qz .piede{grid-column:1/-1}
+.tasti{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tasti button{min-height:56px;padding:6px 12px;line-height:1.25}.tasti button:first-child{grid-column:1/-1}
+.piede{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;font-size:15px}
+.piede label{display:inline-flex;gap:9px;align-items:center;min-height:44px}.piede input{width:20px;height:20px;accent-color:var(--rosso)}
+.perche h4,.dom h4{font:700 18px/1.35 Archivo,Arial,sans-serif;margin:0 0 12px}
+.perche .box,.dom .box{margin-top:12px}
+.dom{display:grid;gap:16px;align-content:start}.dom .volti{display:flex;gap:12px}.dom .volti .loc{width:96px}
+.eco{background:var(--campo);border-radius:8px;padding:12px 16px}
+.dito{color:var(--soft);font-size:14px}@media(hover:none){.dito{display:none}}
+.ritratto h3{font:400 34px/1.1 var(--tit);margin-bottom:4px}
+.ritratto h4{font:700 15px/1.4 Archivo,Arial,sans-serif;margin:22px 0 6px}
+.frase{font-size:17px;line-height:1.5;margin-top:8px}
+.barre{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.barre li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 12px;align-items:center;font-size:15px;line-height:1.3}
+.barre div{display:flex;gap:2px;height:14px}.barre i{border-radius:2px;background:var(--spento)}.barre i.a{background:var(--acc)}.barre i.o{background:var(--mezzo)}
+.barre small{grid-column:2;color:var(--soft);font-size:13px}
+.tratti{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.tratti li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-top:1.5px solid var(--riga);line-height:1.35;padding-block:4px}
+.tratti small{display:block;color:var(--soft);font-size:14px}.tratti button{border:0;background:none;min-height:44px;font-size:22px;line-height:1;color:var(--soft)}.tratti button:hover{color:var(--ink)}
+
+.mix{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:center;max-width:460px}
+.mix>span{font:400 54px/1 var(--tit);text-align:center;color:var(--acc)}
+.posto{border:2.5px solid transparent;border-radius:9px;background:none;padding:6px;display:grid;gap:8px;text-align:start;font-weight:700;line-height:1.25;align-self:start}
+.posto[aria-pressed=true]{border-color:var(--acc)}
+.posto .loc.libero{background:var(--campo);color:var(--soft);border:2px dashed var(--spento);font:600 15px/1.3 Archivo,Arial,sans-serif;text-transform:none;letter-spacing:0;padding:10px}
+.banco .cerca{margin:0 0 14px;max-width:none}
+.striscia{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;max-height:470px;overflow:auto;padding:4px;margin:-4px}
+.striscia button,.muro button{border:0;background:none;padding:0;text-align:start;border-radius:6px}
+.striscia button[aria-pressed=true] .loc{outline:4px solid var(--acc);outline-offset:-4px}
+.mixgiu{display:grid;gap:14px;margin-top:20px;max-width:460px}.mixgiu .seg button{flex:1;line-height:1.2;padding:6px 8px;overflow-wrap:anywhere}
+
+.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:20px 12px}
+.muro button{display:grid;gap:4px;align-content:start;line-height:1.25}
+.muro b{font:400 28px/1 var(--tit);color:var(--acc);margin-top:4px}.muro b small{font:600 13px/1 Archivo,Arial,sans-serif;color:var(--soft);margin-inline-start:6px}
+.muro strong{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}.muro span span{color:var(--soft)}
+.muro button:hover strong{text-decoration:underline}
+.ancora{margin-top:26px;display:flex;justify-content:center}
+.testa label{display:flex;gap:8px;align-items:center;font-size:15px}
+dialog{border:1px solid var(--riga);border-radius:12px;padding:0;background:var(--bg);color:var(--ink);width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#1e1011c9}
+dialog>div{padding:8px clamp(16px,3vw,32px) 28px}dialog .film{border-top:0;padding-block:0}
+.chiudi{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;background:var(--bg);margin-inline:calc(-1*clamp(16px,3vw,32px));padding-inline:clamp(16px,3vw,32px)}
+
+.cerca{max-width:560px;margin:18px 0 22px}
 .cerca input{width:100%;min-height:48px;border:1.5px solid var(--riga);border-radius:8px;background:var(--bg);padding:0 14px}
 .cerca label{display:block;font-weight:700;margin-bottom:6px}
-.righe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:0 36px}
-.riga{border-top:1.5px solid var(--riga);padding:12px 0;display:grid;gap:8px;align-content:start}
-.riga strong{display:block;line-height:1.3}.riga span{color:var(--soft);font-size:14px}
+.righe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:0 36px}
+.riga{border-top:1.5px solid var(--riga);padding:12px 0;display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px 14px;align-content:start}
+.riga .loc{align-self:start}
+.riga strong{display:block;line-height:1.3}.riga p{color:var(--soft);font-size:14px}.riga .voti{margin-top:8px}
 .voti{display:flex;flex-wrap:wrap;gap:6px}
 .voti button{border:1.5px solid var(--riga);background:var(--bg);border-radius:7px;min-height:44px;padding:0 11px;font-size:14px;font-weight:600}
 .voti button:hover{border-color:var(--ink)}
@@ -125,25 +204,35 @@ section.band{padding-block:clamp(32px,4.5vw,64px)}
 footer{background:var(--rosso2);color:#fff;padding-block:26px;font-size:14px}footer p{max-width:85ch}footer p+p{margin-top:6px}
 #toast{position:fixed;inset:auto 16px 18px;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:#1e1011;color:#fff;border:1px solid #fff3;border-radius:9px;padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center;z-index:9;font-size:15px}
 #toast button{border:0;background:none;color:var(--lampada);font-weight:700;min-height:44px;padding:0 10px}
-@media(min-width:960px){.scena{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:18px}.esito.due{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.pannello{height:clamp(280px,25vw,350px)}.film{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-@media(max-width:520px){.azioni .pieno,.azioni .vuoto{padding:0 11px}.seg{width:100%}.seg button{flex:1;padding:0 6px}.capo{grid-template-columns:66px minmax(0,1fr);gap:12px}.voto{font-size:58px}.filtri label{flex:1 1 100%;justify-content:space-between}}
+@media(min-width:720px){.muro{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px}.muro strong{font-size:15.5px}
+.qz{grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:16px 32px;grid-template-rows:auto auto auto 1fr}.qz>.loc{grid-row:1/5}.qz .tasti,.qz .perche,.qz .piede{grid-column:2}
+.film{grid-template-columns:180px minmax(0,1fr);gap:18px 28px}.film .loc{grid-row:1/3}.film .innesto .loc{grid-row:auto}.film .corpo{grid-column:2}.film{grid-template-rows:auto 1fr}
+.invito{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+@media(min-width:960px){.tabs{margin:-44px 0 0 212px;width:max-content;position:relative;gap:4px}.tabs button{padding:0 14px;font-size:15.5px}
+.rapido{gap:8px 16px;margin-top:14px}.rapido label{flex:0 0 auto}
+.scena{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center}.esito.due{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.pannello{height:clamp(280px,25vw,350px)}
+.banco{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}.banco.pari{grid-template-columns:460px minmax(0,1fr)}
+main>section .film{grid-template-columns:200px minmax(0,4fr) minmax(0,7fr);grid-template-rows:auto}main>section .film .corpo{grid-column:3;grid-row:1}main>section .film>.loc{grid-row:1}}
+.esito .film{border:0;padding:0;grid-template-columns:96px minmax(0,1fr);gap:16px}.esito .film .loc{grid-row:auto}.esito .film>div:last-child{grid-column:1/-1}
+@media(max-width:520px){.azioni .pieno,.azioni .vuoto{padding:0 11px}.seg{width:100%}.seg button{flex:1;padding:0 6px}.voto{font-size:52px}.barra>label{flex:1 1 100%;justify-content:space-between}.film,.qz{grid-template-columns:104px minmax(0,1fr)}.tabs button{padding:0 7px;font-size:14px}.barra>.vuoto{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body data-v="consigli">
 <header class="hero band"><div class="in">
-  <claude-header><nav aria-label="Sezioni"><a href="#stasera">Consigli</a><a href="#gusti">I miei gusti</a><a href="#miei">I miei film</a></nav></claude-header>
-  <form class="rapido" id="rapido" role="search"><label for="vq">Che voto ha?</label><input id="vq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Titolo, es. Heat"><div class="esito" id="esito" hidden></div><p class="sr" id="vs" role="status"></p></form>
-  <div class="scena">
+  <claude-header><span class="marchio">Stasera si guarda</span></claude-header>
+  <nav class="tabs" id="tabs" aria-label="Sezioni"><button type="button" data-v="consigli" aria-current="page">Consigli</button><button type="button" data-v="quiz">Quiz</button><button type="button" data-v="mescola">Mescola</button><button type="button" data-v="sfoglia">Sfoglia</button><button type="button" data-v="miei">Miei film</button></nav>
+  <form class="rapido" id="rapido" role="search"><label for="vq">Che voto ha?</label><input id="vq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Scrivi un titolo, es. Heat"><button class="vuoto mic" type="button" data-mic="vq" aria-pressed="false" hidden>Detta</button><div class="esito" id="esito" hidden></div><p class="sr" id="vs" role="status"></p></form>
+  <div class="scena" data-per="consigli">
     <button class="insegna" id="insegna" type="button" aria-label="Vai al film consigliato">
-      <span class="cappello">Stasera si guarda</span>
+      <span class="cappello">Stasera danno</span>
       <span class="lampade"><span class="pannello"><span class="lettere" id="lettere"><i>Un</i> <i>attimo</i></span><span class="sotto" id="sotto">Accendo l'insegna</span></span></span>
     </button>
     <form class="chiedi" id="chiedi">
       <label for="testo">Che hai voglia di vedere?</label>
       <div class="box">
-        <textarea id="testo" rows="3" placeholder="Es. un film su una rapina, teso, tipo Nella tana dei lupi ma più intelligente. Oppure: sono stanco, voglio ridere"></textarea>
-        <div><button class="vuoto" id="mic" type="button" aria-pressed="false" hidden>Detta</button><button class="vuoto" id="ferma" type="button" hidden>Ferma</button><button class="pieno" id="trova" type="submit">Trovami il film</button></div>
+        <textarea id="testo" rows="3" placeholder="Es. stile Interstellar ma con l'energia di The Wolf of Wall Street. Oppure: sono stanco, voglio ridere"></textarea>
+        <div><span class="senzavoce" hidden></span><button class="vuoto mic" type="button" data-mic="testo" aria-pressed="false" hidden>Detta</button><button class="vuoto" id="ferma" type="button" hidden>Ferma</button><button class="pieno" id="trova" type="submit">Trovami il film</button></div>
       </div>
       <div class="umori" id="umori" role="group" aria-label="Umori pronti"></div>
       <p class="nota" id="nota"></p>
@@ -151,34 +240,67 @@ footer{background:var(--rosso2);color:#fff;padding-block:26px;font-size:14px}foo
   </div>
 </div></header>
 
-<div class="filtri band"><div class="in">
-  <div class="seg" id="modo" role="group" aria-label="Film nuovi o già visti"><button type="button" data-v="nuovi">Mai visti</button><button type="button" data-v="rivedere">Da rivedere</button><button type="button" data-v="tutti">Tutti e due</button></div>
-  <label for="min">Voto IMDb <select id="min"><option value="6.5">da 6,5</option><option value="7">da 7</option><option value="7.5">da 7,5</option><option value="8">da 8</option></select></label>
-  <label for="dal">Anni <select id="dal"><option value="1990">dal 2000, raramente '90</option><option value="2000">solo dal 2000</option><option value="2010">solo dal 2010</option><option value="2020">solo dal 2020</option></select></label>
-  <label for="max">Durata <select id="max"><option value="999">qualsiasi</option><option value="120">massimo 2 ore</option><option value="100">massimo 1 ora e 40</option></select></label>
+<div class="filtri band" id="filtri" data-per="consigli mescola sfoglia"><div class="in">
+  <div class="barra">
+    <div class="seg" id="modo" role="group" aria-label="Film nuovi o già visti"><button type="button" data-v="nuovi">Mai visti</button><button type="button" data-v="rivedere">Da rivedere</button><button type="button" data-v="tutti">Tutti e due</button></div>
+    <button class="vuoto" id="apri" type="button" aria-expanded="false" aria-controls="campi">Tutti i filtri</button>
+  </div>
+  <div class="campi" id="campi" hidden>
+    <div><h3 id="h-voto">Voto IMDb</h3><div role="group" aria-labelledby="h-voto"><select id="min" aria-label="Voto minimo"></select><span>a</span><select id="vmax" aria-label="Voto massimo"></select></div></div>
+    <div><h3 id="h-anni">Anno di uscita</h3><div role="group" aria-labelledby="h-anni"><select id="dal" aria-label="Dall'anno"></select><span>a</span><select id="al" aria-label="All'anno"></select></div></div>
+    <div><h3 id="h-dur">Durata</h3><div role="group" aria-labelledby="h-dur"><select id="dmin" aria-label="Durata minima"></select><span>a</span><select id="max" aria-label="Durata massima"></select></div></div>
+    <div><h3><label for="fama">Quanto è conosciuto</label></h3><select id="fama" style="width:100%"></select></div>
+    <div><h3><label for="paese">Paese</label></h3><select id="paese" style="width:100%"></select></div>
+    <div><h3><label for="lin">Lingua originale</label></h3><select id="lin" style="width:100%"></select></div>
+    <div><h3><label for="chi">Attore o regista</label></h3><input id="chi" type="search" list="nomi" autocomplete="off" placeholder="Es. Leonardo DiCaprio"><datalist id="nomi"></datalist></div>
+    <div><h3 id="h-tono">Tono <small>solo per i film con la mia scheda</small></h3><div role="group" aria-labelledby="h-tono"><select id="cr" aria-label="Crudezza"></select><select id="im" aria-label="Impegno"></select></div></div>
+    <div class="largo"><h3 id="h-gen">Generi <small>un tocco: lo voglio. Due tocchi: lo escludo</small></h3><div class="pill" id="generi" role="group" aria-labelledby="h-gen"></div></div>
+    <div class="largo"><h3 id="h-temi">Temi <small>ne basta uno di quelli scelti</small></h3><div class="pill" id="temi" role="group" aria-labelledby="h-temi"></div></div>
+  </div>
+  <div class="pill attivi" id="attivi" role="group" aria-label="Filtri attivi, tocca per togliere"></div>
 </div></div>
 
 <main>
-<section class="band" id="stasera"><div class="in">
-  <div class="testa"><h2 id="titolo">Cinque film per stasera</h2><p id="spiega" aria-live="polite"></p></div>
+<section class="band" id="quiz" data-per="quiz" hidden><div class="in">
+  <div class="testa"><h2 id="qtitolo" tabindex="-1">L'hai visto?</h2><div class="seg" id="qmodo" role="group" aria-label="Tipo di domande"><button type="button" data-v="raffica">Film a raffica</button><button type="button" data-v="intervista">Intervista</button></div></div>
+  <div class="banco"><div id="banco"></div><aside class="ritratto" id="ritratto" aria-label="Cosa ho capito di te"></aside></div>
+</div></section>
+
+<section class="band" id="mescola" data-per="mescola" hidden><div class="in">
+  <div class="testa"><h2 tabindex="-1">Mescola due stili</h2><p>Scegli due film. Cerco qualcosa che abbia un po' dell'uno e un po' dell'altro, e ti dico cosa prende da ciascuno.</p></div>
+  <div class="banco pari">
+    <div><div class="mix" id="mix"></div>
+      <div class="mixgiu"><div class="seg" id="peso" role="group" aria-label="Quale conta di più"></div>
+      <div class="box"><textarea id="mnota" rows="2" aria-label="Aggiungi un dettaglio" placeholder="Aggiungi un dettaglio, se vuoi. Es. ma più corto e senza finale triste"></textarea><div><span class="senzavoce" hidden></span><button class="vuoto mic" type="button" data-mic="mnota" aria-pressed="false" hidden>Detta</button><button class="vuoto" id="mferma" type="button" hidden>Ferma</button><button class="pieno" id="mtrova" type="button">Trova la combinazione</button></div></div>
+      <p class="meta" id="mstato" role="status"></p></div></div>
+    <div><div class="cerca"><label for="mcerca">Scegli tra quelli che ami o cercane un altro</label><input id="mcerca" type="search" autocomplete="off" placeholder="Titolo di qualsiasi film"></div><div class="striscia" id="striscia"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="stasera" data-per="consigli"><div class="in">
+  <div class="invito" id="invito" data-per="consigli"><p id="invitot"></p><div><button class="pieno" type="button" data-vai="quiz">Fammi il quiz</button><button class="vuoto" type="button" data-vai="mescola">Mescola due film</button></div></div>
+  <div class="testa" style="margin-top:28px"><h2 id="titolo" tabindex="-1">Cinque film per stasera</h2><p id="spiega" aria-live="polite"></p></div>
   <div id="lista"></div>
   <div class="affina" id="affina"></div>
 </div></section>
 
-<section class="band gusti" id="gusti"><div class="in">
-  <div class="testa"><h2>Dimmi cosa hai già visto</h2><p>Più ne segni, meno ti propongo film che conosci e meglio capisco cosa ti piace. Quelli che ami tornano quando scegli «Da rivedere».</p></div>
-  <div class="cerca"><label for="cerca">Cerca un film da segnare</label><input id="cerca" type="search" autocomplete="off" placeholder="Titolo, regista o attore"></div>
-  <div class="righe" id="prova"></div>
+<section class="band" id="sfoglia" data-per="sfoglia" hidden><div class="in">
+  <div class="testa"><h2 tabindex="-1" id="quantim">Sfoglia</h2><label for="ordine">Ordina per <select id="ordine"><option value="voto">voto IMDb</option><option value="adatti">più adatti a me</option><option value="anno">più recenti</option><option value="fama">più famosi</option><option value="durata">più corti</option></select></label></div>
+  <div class="muro" id="muro"></div>
+  <div class="ancora"><button class="vuoto" id="ancora" type="button">Mostrane altri</button></div>
 </div></section>
 
-<section class="band" id="miei"><div class="in">
-  <div class="testa"><h2>I miei film</h2><p id="dove"></p></div>
+<section class="band" id="miei" data-per="miei" hidden><div class="in">
+  <div class="testa"><h2 tabindex="-1">I miei film</h2><p id="dove"></p></div>
+  <div class="cerca"><label for="cerca">Cerca un film da segnare</label><input id="cerca" type="search" autocomplete="off" placeholder="Titolo, regista o attore"></div>
+  <div class="righe" id="prova"></div>
   <div class="schede" id="schede" role="group" aria-label="Elenchi"></div>
   <div class="righe" id="elenco"></div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><p id="fonte"></p><p>Information courtesy of IMDb (<a href="https://www.imdb.com">https://www.imdb.com</a>). Used with permission. Pagina personale, uso non commerciale.</p></div></footer>
+<footer class="band"><div class="in"><p id="fonte"></p><p>Information courtesy of IMDb (<a href="https://www.imdb.com">https://www.imdb.com</a>). Used with permission. Locandine, paesi, lingue e temi vengono da <a href="https://www.themoviedb.org">TMDB</a>: this product uses TMDB data but is not endorsed or certified by TMDB. Pagina personale, uso non commerciale.</p></div></footer>
+<dialog id="finestra" aria-label="Scheda del film"><div><div class="chiudi"><button class="testuale" type="button" id="chiudi">Chiudi</button></div><div id="dentro"></div></div></dialog>
 <div id="toast" role="status" hidden><span></span><button type="button">Annulla</button></div>
 
 <script>
@@ -187,28 +309,91 @@ const $=i=>document.getElementById(i),
  e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
  voto=v=>v.toFixed(1).replace('.',','),
  norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim(),
+ maiu=s=>s?s[0].toUpperCase()+s.slice(1):'',
  UMORI=[
   {k:'X',n:'Sorprendimi',s:'uno per ogni tuo genere'},
-  {k:'M',n:'Cervellotico',s:'tipo Tenet, Interstellar'},
-  {k:'V',n:'Ambizione e storie vere',s:'tipo The Social Network'},
-  {k:'C',n:'Azione cruda',s:'tipo Nella tana dei lupi'},
+  {k:'M',n:'Cervellotico',s:'ti fa ragionare'},
+  {k:'V',n:'Ambizione e storie vere',s:'soldi, talento, ossessione'},
+  {k:'C',n:'Azione cruda',s:'rapine, polizia, botte'},
   {k:'T',n:'Tensione',s:'thriller che non molli'},
-  {k:'L',n:'Leggero ma bello',s:'tipo This Is Where I Leave You'},
-  {k:'S',n:'Stupido da ridere',s:'tipo American Pie'}],
+  {k:'L',n:'Leggero ma bello',s:'si ride e si pensa'},
+  {k:'S',n:'Stupido da ridere',s:'cervello spento'}],
  SEGUITI={tt15239678:'tt1160419',tt2294449:'tt1232829',tt1605630:'tt0163651',tt36408401:'tt7131622'}, // da proporre dopo il primo
- STATI={amato:'Amato',visto:'Visto, ok',no:'Visto, no',lista:'Da vedere',scartato:'Non mi va'},
+ STATI={amato:'Amato',visto:'Visto, ok',no:'Visto, no',lista:'Da vedere',scartato:'Non mi va',mai:'Mai visto'},
  VISTI=['amato','visto','no'],
  AFFINA=[['crudo','Più crudo'],['leggero','Più leggero'],['mente','Più cervellotico'],['corto','Più corto'],['recente','Più recente'],['nascosto','Meno famoso']],
- GENERI={Action:'azione',Adventure:'avventura',Animation:'animazione',Biography:'biografico',Comedy:'commedia',Crime:'crimine',Drama:'drammatico',Family:'famiglia',Fantasy:'fantasy',History:'storico',Horror:'horror',Music:'musica',Musical:'musical',Mystery:'mistero',Romance:'sentimentale','Sci-Fi':'fantascienza',Sport:'sport',Thriller:'thriller',War:'guerra',Western:'western'};
+ GENERI={Action:'azione',Adventure:'avventura',Animation:'animazione',Biography:'biografico',Comedy:'commedia',Crime:'crimine',Drama:'drammatico',Family:'famiglia',Fantasy:'fantasy',History:'storico',Horror:'horror',Music:'musica',Musical:'musical',Mystery:'mistero',Romance:'sentimentale','Sci-Fi':'fantascienza',Sport:'sport',Thriller:'thriller',War:'guerra',Western:'western'},
+ TEMI={rapina:'rapine',truffa:'truffe',tempo:'viaggi nel tempo',spazio:'spazio',mente:'mente e memoria',svolta:'colpo di scena',vera:'storia vera',soldi:'soldi e potere',crimine:'criminalità',polizia:'polizia',vendetta:'vendetta',spie:'spie',guerra:'guerra',carcere:'carcere',killer:'assassini',sopravvivenza:'sopravvivenza',sport:'sport',musica:'musica',tribunale:'tribunale',scuola:'scuola e college',festa:'feste ed eccessi',famiglia:'famiglia',amore:'storia d\'amore',tecnologia:'tecnologia',viaggio:'viaggio',supereroi:'supereroi'},
+ // tratti dedotti per i film senza scheda scritta a mano
+ DAT={rapina:'truffa',truffa:'truffa',tempo:'rompicapo',spazio:'spettacolo',mente:'dubbio',svolta:'colpo',vera:'vera',soldi:'soldi',polizia:'tensione',vendetta:'scontri',guerra:'scontri',carcere:'tensione',killer:'tensione',sopravvivenza:'sopravvivenza',sport:'sfida',musica:'musica',tribunale:'dialoghi',festa:'assurdo',famiglia:'legami',amore:'amore',tecnologia:'idee',supereroi:'spettacolo'},
+ DAG={Comedy:'ridere',Romance:'amore',Thriller:'tensione',Action:'scontri',Biography:'vera','Sci-Fi':'idee',Mystery:'dubbio',Adventure:'spettacolo',Music:'musica',Sport:'sfida'},
+ NEG=new Set(['lento','triste','cupo','confuso','aperto','antipatici','sottotitoli','lungo','volgare','crudo','assurdo']),
+ haG=(c,g)=>(','+c.g+',').includes(','+g+','), haT=(c,t)=>(' '+(c.te||'')+' ').includes(' '+t+' '),
+ FILONI=[ // i «generi» del quiz: più vicini a come se ne parla che alle etichette di IMDb
+  ['Fantascienza',c=>haG(c,'Sci-Fi')&&!haT(c,'supereroi')],
+  ['Azione',c=>haG(c,'Action')&&!haT(c,'supereroi')&&!haG(c,'Animation')],
+  ['Commedia',c=>haG(c,'Comedy')&&!haG(c,'Animation')],
+  ['Crimine e rapine',c=>haG(c,'Crime')],
+  ['Thriller e misteri',c=>haG(c,'Thriller')||haG(c,'Mystery')],
+  ['Storie vere',c=>haG(c,'Biography')||haT(c,'vera')],
+  ['Drammatico',c=>haG(c,'Drama')&&!['Action','Comedy','Crime','Sci-Fi','Thriller','Animation'].some(g=>haG(c,g))],
+  ['Romantico',c=>haG(c,'Romance')],
+  ['Fantasy e avventura',c=>(haG(c,'Fantasy')||haG(c,'Adventure'))&&!haG(c,'Animation')&&!haG(c,'Sci-Fi')&&!haT(c,'supereroi')],
+  ['Supereroi',c=>haT(c,'supereroi')&&!haG(c,'Animation')],
+  ['Guerra e storia',c=>haG(c,'War')||haG(c,'History')],
+  ['Animazione',c=>haG(c,'Animation')],
+  ['Sport',c=>haG(c,'Sport')],
+  ['Musica',c=>haG(c,'Music')||haG(c,'Musical')],
+  ['Western',c=>haG(c,'Western')],
+  ['Italiani',c=>c.ln==='it'],
+  ['Altri Paesi',c=>c.ln&&!['en','it','xx'].includes(c.ln)]],
+ DEF={min:6.5,vmax:10,dal:1990,al:2099,dmin:0,max:999,gsi:[],gno:['Horror'],temi:[],paese:'',lin:'',fama:'50000',chi:'',cr:'',im:''},
+ raro={idee:1.5,rompicapo:1.5,soldi:1.5,truffa:1.5,ossessione:1.4,genio:1.2,sfida:1.2,musica:1.2,sopravvivenza:1.1,assurdo:1,crudo:1,colpo:1,dialoghi:1,volgare:.9,vera:.8,dubbio:.8,scontri:.8,amore:.8,antipatici:.8,spettacolo:.7,ritmo:.7,tensione:.7,stile:.6,emozione:.5,legami:.5,ridere:.5,cupo:.5,triste:.3,lento:.3,confuso:.2,sottotitoli:.1,aperto:.1}, // quanto un tratto caratterizza un film
+ VISTE=['consigli','quiz','mescola','sfoglia','miei'];
 
-let cat=[],idx=new Map,nomi=new Map,scelte=[],stati=new Map,sample=null,db=null,dbErr=false,agg='',
- f={umore:'X',modo:'nuovi',min:6.5,dal:1990,max:999},mod=new Set,mostrati=new Set,
- vista={fonte:'mia',film:[],riserva:[],prima:'',testo:'',scarti:0},turni=[],scheda='lista',saltati=new Set,ctl=null,annulla=null,tT;
+let cat=[],idx=new Map,nomi=new Map,scelte=[],S=new Map,dom=null,ex=new Map,stati=new Map,risp=new Map,prof={},sample=null,db=null,dbErr=false,agg='',
+ f={umore:'X',modo:'nuovi',ordine:'voto',...structuredClone(DEF)},mod=new Set,mostrati=new Set,
+ vista={fonte:'mia',film:[],riserva:[],prima:'',testo:'',scarti:0},turni=[],scheda='lista',ctl=null,annulla=null,tT,
+ pagina='consigli',vecchia=false,muroN=24,mx={a:'tt0816692',b:'tt0993846',w:.5,attivo:'a'},
+ qz={modo:'raffica',i:'',poi:'',fase:'voto',n:0,storia:[],perche:true,filone:-1},iv={d:null,n:0,di:0,eco:'',salta:new Set,attende:false};
 
 const leggi=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
  scrivi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
  st=i=>stati.get(i)?.s, visto=i=>VISTI.includes(st(i)),
- breve=t=>{const [a,b]=t.split(' - ');if(b&&!/^parte/i.test(b)&&t.length>24)t=a;return t.length>40?t.split(': ')[0]:t};
+ breve=t=>{const [a,b]=t.split(' - ');if(b&&!/^parte/i.test(b)&&t.length>24)t=a;return t.length>40?t.split(': ')[0]:t},
+ nomeB=i=>{const c=idx.get(i);return c?breve(c.t):''};
+function veste(c){const x=ex.get(c.i);if(x){c.l=x.slice(1,5);c.ln=x[5];c.pa=x[6];c.te=x[7]}return c}
+
+/* ---------- locandine: fogli con tante immagini, caricati solo quando si vedono ---------- */
+const occhio=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){x.target.style.backgroundImage=`url(${x.target.dataset.u})`;occhio.unobserve(x.target)}},{rootMargin:'300px'}),
+ foglio=(c,grande)=>{const x=c?.l;if(!x)return null;const G=x[2]>=0&&(grande||x[0]<0);if(!G&&x[0]<0)return null;
+  const[s,k,col,rig]=G?[x[2],x[3],4,3]:[x[0],x[1],6,5];return{u:`loc/${G?'g'+String(s).padStart(2,'0'):'s'+String(s).padStart(3,'0')}.webp`,k,col,rig}},
+ loc=(c,grande)=>{const x=foglio(c,grande);if(!x)return`<span class="loc vuota" aria-hidden="true">${e(breve(c?.t||''))}</span>`;
+  return`<span class="loc" aria-hidden="true" data-u="${x.u}" style="background-size:${x.col*100}% ${x.rig*100}%;background-position:${x.k%x.col/(x.col-1)*100}% ${Math.floor(x.k/x.col)/(x.rig-1)*100}%"></span>`},
+ metti=(b,h)=>{b.innerHTML=h;b.querySelectorAll('.loc[data-u]').forEach(x=>occhio.observe(x))};
+
+/* ---------- dettatura: una sola, per il campo accanto al bottone toccato ---------- */
+const voce={tipo:'',d:null,r:null,campo:null,bt:null,base:'',on:false,fine:null},
+ mic=per=>`<span class="senzavoce"${voce.tipo||!voce.avviso?' hidden':''}>${voce.avviso||''}</span><button class="vuoto mic" type="button" data-mic="${per}" aria-pressed="false"${voce.tipo?'':' hidden'}>Detta</button>`;
+function voceE(tipo){ // 'd' dettatura di Claude, 's' quella del browser, '' nessuna
+ voce.tipo=tipo;voce.avviso=tipo?'':matchMedia('(pointer:coarse)').matches?'Per dettare usa il microfono della tastiera.':'Per dettare apri la pagina in Chrome, Edge o Safari.';
+ document.querySelectorAll('.mic').forEach(b=>b.hidden=!tipo);document.querySelectorAll('.senzavoce').forEach(x=>{x.hidden=!!tipo;x.textContent=voce.avviso})}
+const voceStato=on=>{voce.on=on;const b=voce.bt;if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'Ti ascolto…':'Detta'}if(!on){voce.fine?.();voce.fine=null}},
+ voceTesto=(t,ok)=>{const k=voce.campo;if(!k)return;k.value=(voce.base+' '+t).trim();if(ok)voce.base=k.value;k.dispatchEvent(new Event('input',{bubbles:true}))};
+async function zitta(){ // aspetta le ultime parole
+ if(!voce.on)return;if(voce.tipo==='d'){await Promise.race([voce.d.stop(),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});if(voce.on)voceStato(false)}
+ else{await new Promise(r=>{voce.fine=r;voce.r.stop();setTimeout(r,2500)});if(voce.on)voceStato(false)}}
+function prepara(d){
+ if(d){voce.d=d;d.onPartial(({text})=>voceTesto(text));d.onFinal(({text})=>voceTesto(text,true));d.onState(({state})=>voceStato(state==='listening'));voceE('d');return}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){voceE('');return}
+ const r=voce.r=new R;r.lang='it-IT';r.interimResults=true;r.continuous=true;
+ r.onresult=x=>{let t='';for(let k=x.resultIndex;k<x.results.length;k++){const y=x.results[k];if(y.isFinal){voceTesto(y[0].transcript.trim(),true);t=''}else t+=y[0].transcript}if(t)voceTesto(t)};
+ r.onend=()=>voceStato(false);r.onerror=x=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(x.error)){voceStato(false);voceE('')}};voceE('s')}
+document.addEventListener('click',async x=>{const b=x.target.closest('[data-mic]');if(!b)return;
+ const era=voce.on&&voce.bt===b;if(voce.on)await zitta();if(era)return;
+ voce.bt=b;voce.campo=$(b.dataset.mic);voce.base=voce.campo.value;
+ if(voce.tipo==='d')voce.d.start().catch(z=>{voceStato(false);if(z?.code==='not_granted')voceE('')});
+ else try{voce.r.start();voceStato(true)}catch{voceStato(false)}});
 
 /* ---------- «Che voto ha?»: ricerca su tutti i film, anche vecchi o brutti ---------- */
 const ART=/^(the|il|la|lo|l|i|gli|le|a|an|un|una|uno) /,ROM={ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10},
@@ -219,9 +404,9 @@ let vd=null,vPronti=false,vErr=false,rap={q:'',i:'',l:[],forse:false};
 function caricaVoti(){ // pesa qualche MB: si scarica solo quando serve
  return vd??=(async()=>{vErr=false;const r=await fetch('voti.json');if(!r.ok)throw r;const l=await r.json();
   for(let k=altri.length;k<l.length;k+=3000){
-   for(const[i,t,o,p,a,v,n,d,g,r]of l.slice(k,k+3000)){const c={i,t,o,p,a,v,n,d,g,r,c:'',k:norm(r)};chiavi(c);altri.push(c);idx.set(i,c)}
+   for(const[i,t,o,p,a,v,n,d,g,r]of l.slice(k,k+3000)){const c={i,t,o,p,a,v,n,d,g,r,c:'',k:norm(r)};chiavi(c);altri.push(veste(c));idx.set(i,c)}
    await new Promise(r=>setTimeout(r))}
-  vPronti=true})().catch(()=>{vd=null;vErr=true}).then(()=>{if(!rap.toccato)rapido();else esito();if($('cerca').value)gusti();miei()})}
+  vPronti=true})().catch(()=>{vd=null;vErr=true}).then(()=>{if(!rap.toccato)rapido();else esito();_g=null;if(pagina==='miei'){gusti();miei()}else if(pagina==='mescola')mixa();else if(pagina==='quiz')ritratto()})}
 const dist=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return 9;let o,p=Array.from({length:b.length+1},(_,k)=>k); // conta anche due lettere scambiate come un errore solo
  for(let i=1;i<=a.length;i++){const c=[i];let min=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],o[j-2]+1);if(c[j]<min)min=c[j]}if(min>m)return 9;o=p;p=c}
  return p[b.length]};
@@ -256,7 +441,7 @@ async function daRiquadro(t){ // vero se era una domanda sul voto e ho risposto
 function rapido(){const q=$('vq').value.trim();rap={q,i:'',toccato:false,...cercaFilm(q,6)};rap.i=rap.l[0]?.c.i||'';esito()}
 function verdetto(c){
  const s=st(c.i),a=[];
- a.push(s==='amato'?'L\'hai visto e lo ami.':s==='visto'?'L\'hai già visto e ti andava bene.':s==='no'?'L\'hai già visto e non ti è piaciuto.':c.v>=7?'Il voto è dal 7 in su, come piace a te.':c.v>=6.5?'Il voto è tra 6,5 e 7: per te solo se ti convince la storia.':'Il voto è sotto il tuo 6,5: di solito lo salteresti.');
+ a.push(s==='amato'?'L\'hai visto e lo ami.':s==='visto'?'L\'hai già visto e ti andava bene.':s==='no'?'L\'hai già visto e non ti è piaciuto.':s==='scartato'?'L\'avevi scartato.':c.v>=7?'Il voto è dal 7 in su, come piace a te.':c.v>=6.5?'Il voto è tra 6,5 e 7: per te solo se ti convince la storia.':'Il voto è sotto il tuo 6,5: di solito lo salteresti.');
  if(/Horror/.test(c.g))a.push('Però è un horror.');
  if(!visto(c.i)&&c.a<1990)a.push('È più vecchio di quelli che scegli di solito.');
  if(c.n<5000)a.push('Ha pochi voti, quindi vale come indicazione.');
@@ -265,135 +450,266 @@ function esito(){
  const b=$('esito'),{q,l,i,forse}=rap,c=idx.get(i);b.hidden=!q;if(!q){b.innerHTML='';$('vs').textContent='';return}
  const resto=l.filter(x=>x.c.i!==i).slice(0,5),in_corso=!vPronti&&!vErr;b.classList.toggle('due',!!c&&!!resto.length);
  if(!c){b.innerHTML=in_corso?'<p>Cerco tra tutti i film…</p>':`<p>Non trovo «${e(q)}». Può essere una serie, un film con meno di mille voti o uscito dopo ${quando()}. <a href="https://www.imdb.com/find/?q=${encodeURIComponent(q)}">Cercalo su IMDb</a></p>`;$('vs').textContent=in_corso?'':'Nessun film trovato';return}
- const s=scelte.find(x=>x.i===i),k=l.find(x=>x.c.i===i)?.s,
+ const p=paragone(i,new Set,new Set),k=l.find(x=>x.c.i===i)?.s,
   avviso=rap.toccato||in_corso?'':forse?`Non trovo «${e(q)}». Forse cercavi questo:`:k<0?`Nessun titolo così. Il più famoso di o con «${e(q)}»:`:k<1?'Nessun titolo esatto. Il più vicino è:':'';
- b.innerHTML=`<article data-i="${i}">${avviso?`<p class="avv">${avviso}</p>`:''}<div class="capo"><div class="voto">${voto(c.v)}<small>IMDb<br>${quanti(c.n)} voti</small></div><div>
- <h2 tabindex="-1">${e(c.t)}</h2><p class="meta">${dati(c)}</p></div></div>
- <p class="verdetto">${verdetto(c)}</p>${s?`<p class="simile"><b>Molto simile a ${e(s.si)}</b>. ${e(s.co)}.</p>`:''}
+ metti(b,`<article data-i="${i}">${avviso?`<p class="avv">${avviso}</p>`:''}<div class="film">${loc(c,true)}<div class="capo">${testaVoto(c)}
+ <h2 tabindex="-1">${e(c.t)}</h2><p class="meta">${dati(c)}</p></div><div>
+ <p class="verdetto">${verdetto(c)}</p>${somiglia(i,p)}
  ${bottoni(i)}<div class="link">${sample?'<button type="button" data-a="perme">Fa per me?</button>':''}${link(c)}</div>
- <div class="arringa" hidden aria-live="polite"></div></article>
- ${resto.length?`<div class="altri"><p>${'Oppure'}</p>${resto.map(({c})=>`<button type="button" data-i="${c.i}" data-a="apri"><b>${voto(c.v)}</b><span><strong>${e(c.t)}</strong> <span>${c.o?e(c.o)+', ':''}${c.a}</span></span></button>`).join('')}</div>`:''}
- ${in_corso?'<p class="meta">Per ora cerco tra i più famosi, sto caricando tutti gli altri…</p>':vErr?'<p class="meta">Non riesco a caricare l\'elenco completo: qui ci sono solo i film più famosi.</p>':''}`;
+ <div class="arringa" hidden aria-live="polite"></div></div></div></article>
+ ${resto.length?`<div class="altri"><p>${'Oppure'}</p>${resto.map(({c})=>`<button type="button" data-i="${c.i}" data-a="apri">${loc(c)}<b>${voto(c.v)}</b><span><strong>${e(c.t)}</strong> <span>${c.o?e(c.o)+', ':''}${c.a}</span></span></button>`).join('')}</div>`:''}
+ ${in_corso?'<p class="meta">Per ora cerco tra i più famosi, sto caricando tutti gli altri…</p>':vErr?'<p class="meta">Non riesco a caricare l\'elenco completo: qui ci sono solo i film più famosi.</p>':''}`);
  $('vs').textContent=`${avviso?'Titolo non esatto. ':''}${c.t}, ${c.a}: IMDb ${voto(c.v)}`}
 function aggiornaEsito(){ // cambia solo i bottoni, così non si perde quello che stai leggendo
  const a=$('esito').querySelector('article');if(!a)return;const i=a.dataset.i;
  a.querySelectorAll('.voti [data-s]').forEach(b=>b.setAttribute('aria-pressed',st(i)===b.dataset.s));a.querySelector('.verdetto').textContent=verdetto(idx.get(i))}
 
-/* ---------- motore locale: sceglie tra le schede scritte a mano ---------- */
+
+/* ---------- gusti: cosa si capisce da film segnati, motivi e risposte ---------- */
 const seme=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return((h>>>0)%1000)/1000},
- oggi=()=>{const d=new Date;return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
-function profilo(){
- const p={u:{},r:{},n:0};
- for(const[i,x]of stati){const s=scelte.find(q=>q.i===i),c=idx.get(i),w={amato:1,visto:.2,no:-1,scartato:-.35,lista:.4}[x.s]||0;
-  if(s)s.u.forEach((u,k)=>p.u[u]=(p.u[u]||0)+w*(k?.5:1));
-  if(c?.r)c.r.split(', ').forEach(r=>p.r[r]=(p.r[r]||0)+w)}
- p.n=Math.max(1,...Object.values(p.u).map(Math.abs));return p}
+ oggi=()=>{const d=new Date;return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()},
+ codici=m=>(m||[]).map(x=>x.split('|')[1]).filter(Boolean), testi=m=>(m||[]).map(x=>x.split('|')[0]),
+ tratti=c=>S.get(c.i)?.tr||(c.tr0??=[...new Set([...(c.te||'').split(' ').map(t=>DAT[t]),...c.g.split(',').map(g=>DAG[g])].filter(Boolean))].slice(0,6)),
+ etich=t=>dom.tratti[t]?.[1]||t,
+ stretto=(x,a)=>Math.max(-a,Math.min(a,x));
+let _g=null; // si ricalcola solo quando cambia qualcosa
+function gusto(){
+ if(_g)return _g;
+ const p={u:{},r:{},w:{},si:{},no:{},fil:FILONI.map(()=>({a:0,o:0,n:0}))},via=new Set(prof.tolte||[]);
+ for(const[i,x]of stati){const c=idx.get(i);if(!c)continue;const s=S.get(i),w={amato:1,visto:.2,no:-1,scartato:-.35,lista:.4}[x.s]||0;
+  s?.u.forEach((u,k)=>p.u[u]=(p.u[u]||0)+w*(k?.5:1));
+  if(w&&c.r)c.r.split(', ').forEach(r=>p.r[r]=(p.r[r]||0)+w);
+  if(visto(i))FILONI.forEach(([,q],k)=>{if(q(c))p.fil[k][x.s==='amato'?'a':x.s==='visto'?'o':'n']++});
+  const k=codici(x.m),buono=x.s==='amato'||x.s==='visto';
+  if(k.length)for(const t of k){if(t==='prevedibile'){p.w.colpo=(p.w.colpo||0)+.5;continue}
+    if(via.has(t))continue;p.w[t]=(p.w[t]||0)+(buono?1:-1);((buono?p.si:p.no)[t]??=[]).push(i)}
+  else if(x.s==='amato'||x.s==='no')for(const t of tratti(c))if(!via.has(t)&&(x.s==='amato'||!NEG.has(t)))p.w[t]=(p.w[t]||0)+(x.s==='amato'?.12:-.15)}
+ for(const r of risp.values())for(const o of r.o||[])for(const z of(o.split('|')[1]||'').split(' ')){const t=z.slice(1);if(!t||via.has(t))continue;
+  if(z[0]==='+'||z[0]==='-'){p.w[t]=(p.w[t]||0)+(z[0]==='+'?1:-1);((z[0]==='+'?p.si:p.no)[t]??=[]).push('')}}
+ p.n=Math.max(1,...Object.values(p.u).map(Math.abs));p.m=Math.max(2,...Object.values(p.w).map(Math.abs));
+ p.fs=p.fil.map(x=>{const n=x.a+x.o+x.n;return n<2?0:(x.a+.3*x.o-x.n)/n});
+ return _g=p}
+function affine(c){ // quanto un film qualsiasi assomiglia ai tuoi gusti
+ const p=gusto();let x=0,y=0,k=0;for(const t of tratti(c))x+=(p.w[t]||0)/p.m;
+ FILONI.forEach(([,q],j)=>{if(p.fs[j]&&q(c)){y+=p.fs[j];k++}});if(k)y/=k;
+ for(const r of c.r.split(', '))x+=stretto(.4*(p.r[r]||0),1);
+ if(c.d>150&&(p.w.lungo||0)<0)x-=.8;
+ return x+y*1.6}
 function punti(s,u,p,rif){
  let x=(s.v-6.5)*(u==='X'?.8:.6)+seme(s.i+oggi())*1.3;
  if(u!=='X')x+=s.u[0]===u?3:s.u.includes(u)?1.5:-9;
  for(const k of s.u)x+=.5*(p.u[k]||0)/p.n;
- for(const r of s.r.split(', '))x+=Math.max(-1,Math.min(1,.5*(p.r[r]||0)));
- if(st(s.sid)==='amato'){const k=scelte.find(q=>q.i===s.sid)?.u||[];x+=u==='X'?1:k[0]===u?2.2:k.includes(u)?1:0} if(st(s.sid)==='no')x-=1;
+ x+=stretto(affine(s)*.7,2.2);
+ const sid=st(s.sid);if(sid==='amato'){const k=S.get(s.sid)?.u||[];x+=u==='X'?.8:k[0]===u?1.6:k.includes(u)?.8:0}if(sid==='no'||sid==='scartato')x-=1;
  if(u==='C')x+=(s.cr-1)*.5;
  if(SEGUITI[s.i]&&!visto(SEGUITI[s.i]))x-=s.i==='tt36408401'?1.5:9;
- if(rif?.size&&(rif.has(s.sid)||rif.has(s.i)))x+=4;
- if(s.a<2000)x-=1; if(s.v<7)x-=.5; if(st(s.i)==='lista')x-=.6;
- if(mod.has('crudo'))x+=s.cr*1.3; if(mod.has('leggero'))x-=s.cr*1.2+s.im*1.2;
- if(mod.has('mente'))x+=s.im*1.4; if(mod.has('nascosto'))x-=Math.log10(s.n/2e4)*2.4;
+ if(rif?.size&&(rif.has(s.sid)||rif.has(s.sid2)||rif.has(s.i)))x+=4;
+ if(s.a<2000)x-=1;if(s.v<7)x-=.5;if(st(s.i)==='lista')x-=.6;
+ if(mod.has('crudo'))x+=s.cr*1.3;if(mod.has('leggero'))x-=s.cr*1.2+s.im*1.2;
+ if(mod.has('mente'))x+=s.im*1.4;if(mod.has('nascosto'))x-=Math.log10(s.n/2e4)*2.4;
  return x}
-const passa=c=>c.v>=f.min&&c.a>=f.dal&&c.d<=(mod.has('corto')?Math.min(f.max,115):f.max)&&!/Horror/.test(c.g)&&(!mod.has('recente')||c.a>=2015);
-function schedaDi(i){ // un film già visto senza scheda mia: testo onesto e generico
- const s=scelte.find(x=>x.i===i);if(s)return s;const c=idx.get(i);
- return c&&{...c,u:[],si:'',co:'',pe:st(i)==='amato'?'L\'hai segnato tra quelli che ami, e in questo elenco ha uno dei voti più alti: con te vale sempre il ripasso.':'L\'hai già visto e non ti era dispiaciuto: può meritare una seconda visione.',oc:''}}
+
+/* ---------- filtri ---------- */
+const uguale=(a,b)=>JSON.stringify(a)===JSON.stringify(b),
+ fascia=(v,x)=>!v||(x!==undefined&&(v==='alto'?x>=2:x<=1));
+function passa(c,o={}){ // o.fama: conta anche il filtro predefinito; o.k: dati di Claude per film senza scheda
+ const s=S.get(c.i)||o.k||{};
+ return c.v>=f.min&&c.v<=f.vmax&&c.a>=f.dal&&c.a<=f.al&&(c.d?c.d>=f.dmin&&c.d<=(mod.has('corto')?Math.min(f.max,115):f.max):!f.dmin&&f.max>900)
+  &&f.gsi.every(g=>haG(c,g))&&!f.gno.some(g=>haG(c,g))&&(!f.temi.length||f.temi.some(t=>haT(c,t)))
+  &&(!f.paese||(' '+c.pa+' ').includes(' '+f.paese+' '))&&(!f.lin||c.ln===f.lin)
+  &&(!o.fama&&f.fama===DEF.fama||famaOk(c.n))
+  &&(!f.chi||norm(f.chi).split(' ').every(w=>(c.k||'').includes(w)))
+  &&fascia(f.cr,s.cr)&&fascia(f.im,s.im)&&(!mod.has('recente')||c.a>=2015)}
+const famaOk=n=>!f.fama||(f.fama==='noti'?n>=3e5:f.fama==='medi'?n>=5e4&&n<3e5:f.fama==='pochi'?n<5e4:n>=+f.fama),
+ cambiati=()=>Object.keys(DEF).filter(k=>!uguale(f[k],DEF[k]));
+
+/* ---------- somiglianze: paragoni sempre diversi e mescolanza di due film ---------- */
+const PG={Drama:.1,Adventure:.25,Thriller:.35,Comedy:.35,Family:.3,'Sci-Fi':1,Biography:.5,Crime:.6,Music:1,Musical:1,Sport:1,War:1,Western:1.2,Fantasy:.7,Mystery:.5},
+ NG={'Sci-Fi':'la fantascienza',Crime:'il lato criminale',Thriller:'il passo da thriller',Action:'l\'azione',Adventure:'l\'avventura',Fantasy:'il fantasy',History:'la storia',War:'la guerra',Romance:'la storia d\'amore',Music:'la musica',Musical:'il musical',Sport:'lo sport',Western:'il western',Mystery:'il mistero',Animation:'l\'animazione',Comedy:'la commedia',Biography:'la biografia',Family:'il tono per tutti'},
+ gen=c=>c.g?c.g.split(','):[],tem=c=>c.te?c.te.split(' '):[];
+function sim(a,b){
+ const A=tratti(a),B=tratti(b);let x=0;for(const t of A)if(B.includes(t))x+=raro[t]||1;
+ const ta=tem(a),tb=tem(b);for(const t of ta)if(tb.includes(t))x+=.55;
+ const ga=gen(a),gb=gen(b);for(const g of ga)if(gb.includes(g))x+=PG[g]??.4;
+ if(a.r&&a.r===b.r)x+=.8;
+ const p=S.get(a.i),q=S.get(b.i);if(p&&q)x+=p.u[0]===q.u[0]?.6:p.u.some(u=>q.u.includes(u))?.3:0;if(q&&(q.sid===a.i||q.sid2===a.i))x+=1.5;if(p&&(p.sid===b.i||p.sid2===b.i))x+=.8;
+ return x/Math.sqrt(A.length+3)}
+function comune(a,c,usati){ // in parole: cosa hanno in comune, partendo da quello più raro
+ const s=S.get(c.i);if(s?.sid===a.i)return s.co;if(s?.sid2===a.i)return s.co2;
+ const B=tratti(c),k=tratti(a).filter(t=>B.includes(t)&&!['lento','confuso','triste','aperto','sottotitoli'].includes(t)).sort((x,y)=>(raro[y]||1)-(usati?.has(y)?2:0)-(raro[x]||1)+(usati?.has(x)?2:0)).slice(0,2);
+ k.forEach(t=>usati?.add(t));const l=k.map(etich);
+ if(l.length<2){const G=gen(c),g=gen(a).find(g=>G.includes(g)&&g!=='Drama'&&!k.includes(DAG[g]));if(g)l.push(NG[g]||GENERI[g]||g)}
+ if(l.length<2){const T=tem(c),t=tem(a).find(t=>T.includes(t)&&!k.includes(DAT[t]));if(t)l.push(TEMI[t])}
+ if(a.r&&a.r===c.r)l.push('lo stesso regista');
+ return maiu(l.length>1?l.slice(0,-1).join(', ')+' e '+l.at(-1):l[0]||'')}
+function vicino(c,usati){ // il film che ami più simile a questo, tra quelli non ancora citati
+ let m=null,b=0;for(const[i,x]of stati)if(x.s==='amato'&&i!==c.i&&!usati?.has(i)&&S.get(c.i)?.sid!==i&&S.get(c.i)?.sid2!==i){const a=idx.get(i);if(!a)continue;const y=sim(a,c);if(y>b){b=y;m=a}}
+ return m&&b>.7?{id:m.i,t:m.t,co:comune(m,c),b}:null}
+let conto={}; // quante volte ho già citato un film come paragone
+function paragone(i,usati,tuoi){
+ const c=idx.get(i),s=S.get(i),k=vista.schede?.[i],C=[],p={};
+ if(k?.si){const r=trovaFilm(k.si);C.push({id:r?.i||norm(k.si),t:r?.t||k.si,co:k.co,b:2.5,fisso:true})}
+ if(s)C.push({id:s.sid,t:s.si,co:s.co,b:1.2,fisso:true},{id:s.sid2,t:s.si2,co:s.co2,b:1.2,fisso:true});
+ const v=vicino(c,usati);if(v)C.push({...v,auto:true,b:-.5});
+ const val=x=>x.b+({amato:1.6,visto:.8,no:-6,scartato:-3}[st(x.id)]||0)-(usati.has(x.id)?9:0)-Math.min(1.8,.3*(conto[x.id]||0)),
+  l=C.filter(x=>x.id!==i&&x.co).map(x=>[val(x),x]).filter(x=>x[0]>-2).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+ if(l[0]){Object.assign(p,{id:l[0].id,t:l[0].t,co:l[0].co,auto:!!l[0].auto});usati.add(p.id)}
+ const d=l.slice(1).find(x=>x.id!==p.id&&!usati.has(x.id)&&(x.fisso?st(p.id)==='amato'||st(x.id)==='amato':st(p.id)!=='amato'))||l.slice(1).find(x=>x.fisso&&x.id!==p.id&&!usati.has(x.id));if(d){Object.assign(p,{id2:d.id,t2:d.t,co2:d.co,auto2:!!d.auto});usati.add(d.id)}
+ const B=tratti(c);let m=null;for(const[j,x]of stati)if(x.s==='amato'&&j!==i&&!tuoi.has(j)&&idx.has(j))for(const o of x.m||[]){const t=o.split('|')[1];if(t&&B.includes(t)&&(!m||(raro[t]||1)>(raro[m[2]]||1)))m=[j,o.split('|')[0],t]}
+ if(m){p.tuo=m;tuoi.add(m[0])}
+ return p}
+function paragoni(){ // un paragone diverso per ogni scheda, mai lo stesso film due volte nella stessa lista
+ const P=vista.par??={};for(const i in P)if(!vista.film.includes(i))delete P[i];
+ const usati=new Set,tuoi=new Set;for(const x of Object.values(P)){if(x.id)usati.add(x.id);if(x.id2)usati.add(x.id2);if(x.tuo)tuoi.add(x.tuo[0])}
+ for(const i of vista.film)if(!P[i]){P[i]=paragone(i,usati,tuoi);if(P[i].id)conto[P[i].id]=(conto[P[i].id]||0)+1}
+ scrivi('ssg-paragoni',conto)}
+
+/* ---------- motore locale ---------- */
+function schedaDi(i){ // film senza scheda mia: testo onesto e generico
+ const s=S.get(i);if(s)return s;const c=idx.get(i);
+ return c&&{...c,u:[],si:'',co:'',pe:st(i)==='amato'?'L\'hai segnato tra quelli che ami, e in questo elenco ha uno dei voti più alti: con te vale sempre il ripasso.':visto(i)?'L\'hai già visto: può meritare una seconda occhiata.':'Per questo non ho una scheda scritta apposta: te lo propongo per generi e temi in comune con i film che ami.',oc:''}}
+const libero=i=>{const s=st(i);return f.modo==='rivedere'?s==='amato'||s==='visto':f.modo==='tutti'?s!=='scartato'&&s!=='no':!VISTI.includes(s)&&s!=='scartato'},
+ GU={M:/Sci-Fi|Mystery/,V:/Biography|History|Drama/,C:/Action|Crime/,T:/Thriller|Mystery/,L:/Comedy|Romance/,S:/Comedy/};
 function scegli(n=5,rif){
- const p=profilo(),u=f.umore,vecchi=[...stati.keys()].filter(i=>st(i)==='amato'||st(i)==='visto').map(schedaDi).filter(Boolean),
+ const p=gusto(),u=f.umore,vecchi=[...stati.keys()].filter(i=>st(i)==='amato'||st(i)==='visto').map(schedaDi).filter(Boolean),
   nuovi=scelte.filter(s=>!visto(s.i)&&st(s.i)!=='scartato'),
   ord=(l,um)=>l.filter(s=>passa(s)&&!mostrati.has(s.i)).map(s=>[punti(s,um,p,rif),s]).filter(x=>x[0]>-4).sort((a,b)=>b[0]-a[0]);
- let out=[];const prendi=(l,q)=>{for(const[x,s]of l){if(q<1||out.length>=n)break;if(out.some(o=>o[1]===s))continue;
+ let out=[];const prendi=(l,q)=>{for(const[x,s]of l){if(q<1||out.length>=n)break;if(out.some(o=>o[1].i===s.i))continue;
    if(s.v<7&&out.some(o=>o[1].v<7)&&l.length>n+4)continue;if(s.a<2000&&out.some(o=>o[1].a<2000)&&l.length>n+4)continue;
    if(out.filter(o=>o[1].r===s.r).length>1&&l.length>n+4)continue;out.push([x,s]);q--}};
  const riv=()=>{const l=vecchi.filter(s=>passa(s)&&!mostrati.has(s.i)&&(u==='X'||s.u.includes(u))).map(s=>[(st(s.i)==='amato'?2:0)+seme(s.i+oggi())*2+(s.v-7)*.4,s]);return l.sort((a,b)=>b[0]-a[0])};
  if(f.modo==='rivedere')prendi(riv(),n);
- else{ if(f.modo==='tutti')prendi(riv(),1);
+ else{if(f.modo==='tutti')prendi(riv(),1);
   if(u==='X'&&!rif?.size)for(const k of['M','C','V','L','S','T'])prendi(ord(nuovi.filter(s=>s.u[0]===k),'X'),1);
-  prendi(ord(nuovi,u),n)}
+  prendi(ord(nuovi,u),n);
+  if(out.length<n) // finite le schede: pesco dal catalogo quelli più vicini ai tuoi gusti
+   prendi(cat.filter(c=>!S.has(c.i)&&c.n>=5e4&&!visto(c.i)&&st(c.i)!=='scartato'&&!mostrati.has(c.i)&&(u==='X'||GU[u].test(c.g))&&passa(c)).map(c=>[affine(c)+(c.v-6.5)-9,c]).sort((a,b)=>b[0]-a[0]),n)}
  return out.sort((a,b)=>b[0]-a[0])}
 function mia(testo='',rif){
  const r=scegli(5,rif);
  vista={fonte:'mia',film:r.map(x=>x[1].i),riserva:[],prima:(r.find(x=>!visto(x[1].i))||r[0])?.[1].i||'',testo,scarti:0,schede:{}};
+ vista.film.forEach(i=>mostrati.add(i));vecchia=false;disegna()}
+const VAGHI=['','Una storia vera','Un ritmo che non molla','Risate vere','Un\'emozione forte','Il legame tra i personaggi','Scene enormi','Tensione che sale','La fantascienza','Il passo da thriller','L\'avventura'];
+function mescola(a,b,w=.5,testo=''){ // in mezzo tra due film, senza Claude
+ const A=idx.get(a),B=idx.get(b),l=[],top=[],sch={};let usa=new Set,usb=new Set;
+ const va=c=>c&&c.i!==a&&c.i!==b&&libero(c.i)&&!mostrati.has(c.i)&&passa(c)&&!(SEGUITI[c.i]&&!visto(SEGUITI[c.i])),gir=!dom.mix?.[a+'+'+b];
+ for(const[i,x,y,pe,oc]of w===.5&&(dom.mix?.[a+'+'+b]||dom.mix?.[b+'+'+a])||[])if(va(idx.get(i))){top.push(idx.get(i));sch[i]={da:[{f:a,p:gir?y:x},{f:b,p:gir?x:y}],...(pe&&!S.has(i)?{pe,oc}:{})}} // coppie scelte a mano
+ for(const c of[...scelte,...cat]){if((!S.has(c.i)&&c.n<12e4)||(c.u===undefined&&S.has(c.i))||sch[c.i]||!va(c))continue;
+  const x=sim(A,c),y=sim(B,c);if(x<.35||y<.35)continue;
+  l.push([(1-w)*x+w*y+1.3*Math.sqrt(x*y)+(c.v-7)*.45+(S.has(c.i)?.6:0)+stretto(affine(c)*.12,.5)-(c.a<2000?.7:0)-(/Animation|Family/.test(c.g)&&!/Animation|Family/.test(A.g+B.g)?1.5:0),c])}
+ l.sort((x,y)=>y[0]-x[0]);
+ for(const stretta of[true,false])for(const[,c]of l){if(top.length>4)break;if(sch[c.i]||((c.v<7&&top.some(t=>t.v<7)||c.a<2000&&top.some(t=>t.a<2000))&&l.length>9))continue;
+  const ua=new Set(usa),ub=new Set(usb),pa=comune(A,c,ua),pb=comune(B,c,ub);if(stretta&&(VAGHI.includes(pa)||VAGHI.includes(pb)))continue; // un solo punto in comune, e pure vago: solo se non c'è di meglio
+  usa=ua;usb=ub;top.push(c);sch[c.i]={da:[{f:a,p:pa},{f:b,p:pb}]}}
+ vista={fonte:'mia',film:top.map(c=>c.i),riserva:[],prima:top[0]?.i||'',testo,scarti:0,schede:sch,mix:{a,b,w}};
  vista.film.forEach(i=>mostrati.add(i));disegna()}
 
 /* ---------- lettura del testo quando Claude non è disponibile ---------- */
+function citati(t){ // film nominati in una frase
+ const p=norm(t).split(' '),out=[];
+ for(let i=0;i<p.length;i++)for(let n=Math.min(9,p.length-i);n>0;n--){const k=p.slice(i,i+n).join(' ');if(k.length<4)continue;
+  const c=(nomi.get(k)||[]).filter(c=>n>2||(n===2?c.n>=1e5:k.length>4&&(c.n>=5e5||(S.has(c.i)&&c.n>1e5)||stati.has(c.i)))).sort((x,y)=>y.n-x.n)[0];
+  if(c){if(!out.includes(c.i))out.push(c.i);i+=n-1;break}}
+ return out}
 function capisci(t){
- const q=' '+norm(t)+' ',rif=new Set;mod.clear();
- for(const c of scelte)for(const k of[c.t,c.o,c.p,breve(c.t)]){const m=norm(k);if(m.length>3&&q.includes(' '+m+' '))rif.add(c.i)}
- const R={S:/stupid|demenzial|scem|ridere|risate|american pie/,C:/crud| azione|sparator|rapin|violent|botte|vendett|pistol|gangster|mafia/,M:/cervell| mente |fantascien|spazio|tempo|nolan|intellig|complicat/,V:/ ver[aeo] |biograf|soldi|finanza|ambizion|business|startup/,T:/thriller|tension|teso|suspense|indagin|giallo|assassin/,L:/ legger|famigli|romantic|commedia|amore|dolce|rilass|stanc/};
- let u='X';for(const k in R)if(R[k].test(q)){u=k;break}
- if(u==='X'&&rif.size)u=scelte.find(s=>s.i===[...rif][0]).u[0];
+ const q=' '+norm(t)+' ',c=citati(t),rif=new Set(c);mod.clear();
  if(/piu crud|molto crud/.test(q))mod.add('crudo');if(/cort|breve/.test(q))mod.add('corto');if(/recent|nuov/.test(q))mod.add('recente');if(/poco famos|poco conosciut|nascost|sconosciut/.test(q))mod.add('nascosto');
- f.umore=u;mostrati=new Set(rif);mia(t,rif)}
+ mostrati=new Set(rif);
+ if(c.length>1){mescola(c[0],c[1],.5,t);if(vista.film.length)return}
+ const R={S:/stupid|demenzial|scem|ridere|risate/,C:/crud| azione|sparator|rapin|violent|botte|vendett|pistol|gangster|mafia/,M:/cervell| mente |fantascien|spazio|tempo|intellig|complicat/,V:/ ver[aeo] |biograf|soldi|finanza|ambizion|business|startup/,T:/thriller|tension|teso|suspense|indagin|giallo|assassin/,L:/ legger|famigli|romantic|commedia|amore|dolce|rilass|stanc/};
+ let u='X';for(const k in R)if(R[k].test(q)){u=k;break}
+ if(u==='X'&&rif.size)u=c.map(i=>S.get(i)?.u[0]).find(Boolean)||'X';
+ f.umore=u;mia(t,rif)}
 
 /* ---------- Claude: propone; il catalogo IMDb controlla ---------- */
 const nome=i=>{const c=idx.get(i);return c?`${c.o||c.t}${c.o?` («${breve(c.t)}»)`:''} ${c.a}`:''},
- elenco=(...s)=>[...stati].filter(([,x])=>s.includes(x.s)).sort((a,b)=>(b[1].q||0)-(a[1].q||0)).slice(0,160).map(([i])=>nome(i)).filter(Boolean).join('; ')||'nessuno';
-function regole(){
- const nuovi=cat.filter(c=>c.a>=2025&&c.v>=Math.max(6.5,f.min)&&c.n>=4e4&&!/Horror|Animation|Family/.test(c.g)).slice(0,70).map(c=>`${c.o||c.t} ${c.a} (${c.v}, ${c.g})`).join('; ');
- return `Sei il consulente di cinema di una persona italiana difficile da convincere. Trova i film giusti per la sua richiesta e motivali così bene da farglieli guardare davvero. Scrivi in italiano, dandole del tu.
-
-GUSTI
-Ama la fantascienza che fa pensare (Interstellar, Tenet), le storie di ambizione con dialoghi serrati (The Social Network), le commedie familiari agrodolci (This Is Where I Leave You), quelle stupide (American Pie), l'azione cruda e realistica (Nella tana dei lupi). Si fida molto dei voti IMDb. Riguarda volentieri i film che ha amato. Ha tutti i servizi di streaming.
+ motivo=x=>[...testi(x.m),x.pe?`parole sue: «${x.pe.slice(0,220)}»`:''].filter(Boolean).join('; '),
+ elenco=(...s)=>[...stati].filter(([,x])=>s.includes(x.s)).sort((a,b)=>(motivo(b[1])?1:0)-(motivo(a[1])?1:0)||(b[1].q||0)-(a[1].q||0)).slice(0,170).map(([i,x])=>{const n=nome(i),m=motivo(x);return n&&n+(m?` [perché: ${m}]`:'')}).filter(Boolean).join('; ')||'nessuno',
+ nomeLingua=c=>{try{return{cn:'cantonese',xx:'senza dialoghi'}[c]||new Intl.DisplayNames('it',{type:'language'}).of(c)}catch{return c}},
+ nomePaese=c=>{try{return new Intl.DisplayNames('it',{type:'region'}).of(c)}catch{return c}};
+function dossier(){ // tutto quello che si sa della persona
+ const p=gusto(),g=FILONI.map(([n],k)=>[n,p.fil[k],p.fs[k]]).filter(([,x])=>x.a+x.o+x.n>1).sort((a,b)=>b[2]-a[2]).map(([n,x])=>`${n}: ${x.a} amati, ${x.o} così così, ${x.n} no`).join('; '),
+  r=[...risp.values()].sort((a,b)=>b.q-a.q).slice(0,30).map(x=>`- ${x.d} → ${[...testi(x.o),x.t?`«${x.t.slice(0,300)}»`:''].filter(Boolean).join('; ')}`).join('\n');
+ return `CHI È
+All'inizio ha detto di amare Interstellar, Tenet, The Social Network, i film leggeri come This Is Where I Leave You, quelli stupidi come American Pie e l'azione cruda come Nella tana dei lupi. Niente horror. Si fida molto dei voti IMDb. Riguarda volentieri i film che ha amato. È difficile da convincere.
 
 Ha visto e amato: ${elenco('amato')}
 Ha visto, andava bene: ${elenco('visto')}
-Ha visto, non gli è piaciuto: ${elenco('no')}
+Ha visto, non è piaciuto: ${elenco('no')}
 Ha già in lista da vedere: ${elenco('lista')}
-Ha rifiutato: ${elenco('scartato')}
+Ha rifiutato senza vederli: ${elenco('scartato')}
+${g?`Generi, contando solo i film visti: ${g}\n`:''}${r?`Risposte all'intervista:\n${r}\n`:''}${prof.frase?`Ritratto fin qui: ${prof.frase}\n`:''}${prof.cerca?.length?`Cerca: ${prof.cerca.join('; ')}\n`:''}${prof.evita?.length?`Evita: ${prof.evita.join('; ')}\n`:''}${prof.tolte?.length?`Queste cose NON sono vere, le ha cancellate: ${prof.tolte.map(etich).join('; ')}\n`:''}
+I motivi tra parentesi quadre e le risposte contano più dei titoli: dicono cosa cerca davvero.`}
+function filtriTesto(){
+ const l=[f.dal<2000?`Film dal 2000 in poi; al massimo uno tra il ${f.dal} e il 1999; mai prima del ${f.dal}.`:`Solo film dal ${f.dal} in poi.`];
+ if(f.al<2099)l.push(`Non più recenti del ${f.al}.`);
+ l.push(`Voto IMDb di almeno ${f.min}${f.vmax<10?` e non oltre ${f.vmax}`:''}. ${f.min<7?'Quasi tutti da 7 in su; al massimo due tra 6,5 e 7, e in quel caso di\' apertamente perché vale la pena lo stesso.':''}`);
+ if(f.dmin)l.push(`Durata di almeno ${f.dmin} minuti.`);if(f.max<999)l.push(`Durata massima ${f.max} minuti.`);
+ if(f.gsi.length)l.push(`Su IMDb devono avere tutti questi generi: ${f.gsi.join(', ')}.`);
+ if(f.gno.length)l.push(`Mai questi generi: ${f.gno.join(', ')}.`);
+ if(f.temi.length)l.push(`Almeno uno di questi temi: ${f.temi.map(t=>TEMI[t]).join(', ')}.`);
+ if(f.paese)l.push(`Prodotti in: ${nomePaese(f.paese)}.`);if(f.lin)l.push(`Lingua originale: ${nomeLingua(f.lin)}.`);
+ if(f.chi)l.push(`Con o di: ${f.chi}.`);
+ if(f.fama!==DEF.fama)l.push({noti:'Solo film molto famosi.',medi:'Film conosciuti ma non i più famosi (tra 50 mila e 300 mila voti su IMDb).',pochi:'Solo film poco conosciuti (meno di 50 mila voti su IMDb).'}[f.fama]||'');
+ if(f.cr)l.push(f.cr==='alto'?'Crudi o violenti.':'Poco o per niente violenti.');if(f.im)l.push(f.im==='alto'?'Che chiedano attenzione.':'Facili da seguire.');
+ return l.filter(Boolean).map(x=>'- '+x).join('\n')}
+function regole(){
+ const nuovi=cat.filter(c=>c.a>=2025&&c.n>=4e4&&!/Animation|Family/.test(c.g)&&passa(c)).slice(0,70).map(c=>`${c.o||c.t} ${c.a} (${c.v}, ${c.g})`).join('; ');
+ return `Sei il consulente di cinema di una persona italiana difficile da convincere. Trova i film giusti per la sua richiesta e motivali così bene da farglieli guardare davvero. Scrivi in italiano, dandole del tu.
+
+${dossier()}
 
 REGOLE
-- ${f.dal<2000?'Film dal 2000 in poi; al massimo uno tra il 1990 e il 1999; mai prima del 1990.':`Solo film dal ${f.dal} in poi.`}
-- Voto IMDb di almeno ${f.min}. ${f.min<7?'Quasi tutti da 7 in su; al massimo due tra 6,5 e 7, e in quel caso di\' apertamente perché vale la pena lo stesso.':''}
-- ${f.max<999?`Durata massima ${f.max} minuti.`:'Qualsiasi durata.'}
-- Mai horror. Niente documentari, serie TV o cortometraggi.
+${filtriTesto()}
+- Niente documentari, serie TV o cortometraggi.
 - ${f.modo==='nuovi'?'Solo film che NON sono negli elenchi dei visti o rifiutati.':f.modo==='rivedere'?'Vuole RIVEDERE qualcosa: scegli solo tra quelli che ha già visto (amati o andava bene) e spiega cosa si scopre alla seconda visione.':'Puoi mescolare film nuovi e uno o due già visti e amati che merita rivedere.'}
+- Se la richiesta unisce due film o due stili («stile X ma stile Y»), ogni proposta deve avere davvero qualcosa di entrambi: non cinque film simili al primo e basta. In quel caso compila anche "mix".
+- "simile": ogni film deve avere un paragone DIVERSO dagli altri, preso di preferenza tra quelli che ama, e solo se la somiglianza è vera e precisa. Non ripetere sempre Tenet, Interstellar o The Social Network.
 - Lavora con calma: rileggi la richiesta, pensa a una ventina di candidati, scarta quelli che c'entrano solo in apparenza, poi ricontrolla di ognuno anno, regista, trama e tono. Se di un dettaglio non sei certo, non scriverlo.
 - Evita di riempire la lista di titoli ovvi: almeno due devono essere scelte che forse non conosce.
+- Quando puoi, collega il film a un motivo che ha dato lei, con le sue parole.
 - Niente spoiler. Niente frasi da locandina: fatti concreti (la situazione, una scena, il ritmo, chi c'è).
 
 Uscite recenti che esistono davvero, con voto IMDb di oggi (usale solo se c'entrano): ${nuovi}
 
 FORMATO
 Rispondi solo con 9 righe, dal film più adatto al meno adatto. Ogni riga è un oggetto JSON su una riga sola, senza altro testo:
-{"titolo":"titolo originale","anno":2015,"simile":"un film che ha visto o che conosce di certo","comune":"cosa hanno in comune di preciso, massimo 20 parole","perche":"perché proprio a questa persona, stasera: 2 o 3 frasi concrete, 30-50 parole","occhio":"il difetto o l'avvertenza da sapere prima, massimo 18 parole","crudo":0,"impegno":0}
-"crudo" va da 0 a 3 (violenza), "impegno" da 0 a 3 (quanta attenzione chiede).`}
+{"titolo":"titolo originale","anno":2015,"simile":"un film che ha visto o che conosce di certo","comune":"cosa hanno in comune di preciso, massimo 20 parole","mix":[{"film":"primo film o stile","prende":"cosa prende da quello, massimo 16 parole"},{"film":"secondo","prende":"cosa prende dal secondo"}],"perche":"perché proprio a questa persona, stasera: 2 o 3 frasi concrete, 30-50 parole","occhio":"il difetto o l'avvertenza da sapere prima, massimo 18 parole","crudo":0,"impegno":0}
+"mix" va messo solo se la richiesta unisce due film o stili, altrimenti toglilo. "crudo" va da 0 a 3 (violenza), "impegno" da 0 a 3 (quanta attenzione chiede).`}
 function trovaFilm(t,a){
  const k=norm(t),l=(nomi.get(k)||nomi.get(k.replace(/^(the|il|la|lo|l|a) /,''))||[]).filter(c=>!a||Math.abs(c.a-a)<=1);
  return l.sort((x,y)=>y.n-x.n)[0]}
-async function chiedi(testo){
- if(!sample){capisci(testo);return}
+function dico(t,s){insegna(t,s);$('mstato').textContent=ctl?`${s}: ${t}`:''}
+async function chiedi(testo,mix){
+ const ripiego=()=>mix?(modi(mix.nota||''),mostrati.clear(),mescola(mix.a,mix.b,mix.w,testo)):capisci(testo);
+ if(!sample){ripiego();return}
  ctl?.abort();const mio=ctl=new AbortController;mod.clear();
- const prec=vista.fonte==='claude'?turni:[];
- const msg=[{role:'user',content:regole()},...prec,{role:'user',content:'RICHIESTA: '+testo+(vista.film.length&&prec.length?`\n(Gli hai appena mostrato: ${vista.film.map(nome).join('; ')}. Non ripeterli.)`:'')}];
- occupato(true);insegna('Ci penso su','Leggo la tua richiesta');
+ const prec=vista.fonte==='claude'?turni:[],
+  dom1=mix?`una combinazione di ${nome(mix.a)} e ${nome(mix.b)}. ${mix.w<.5?`Deve pesare di più ${nomeB(mix.a)}.`:mix.w>.5?`Deve pesare di più ${nomeB(mix.b)}.`:'I due devono pesare uguale.'}${mix.nota?` In più: «${mix.nota}».`:''} In "mix" usa proprio questi due film, in quest'ordine.`:testo;
+ const msg=[{role:'user',content:regole()},...prec,{role:'user',content:'RICHIESTA: '+dom1+(vista.film.length&&prec.length?`\n(Gli ultimi mostrati: ${vista.film.map(nome).join('; ')}. Non ripeterli.)`:'')}];
+ occupato(true);dico(mix?'Mescolo gli stili':'Ci penso su','Leggo la tua richiesta');
  $('stasera').setAttribute('aria-busy','true');$('spiega').textContent='Claude sta scegliendo: con calma, può volerci anche un minuto.';
  const righe=s=>s.split('\n').map(l=>{const a=l.indexOf('{'),b=l.lastIndexOf('}');if(a<0||b<a)return;try{return JSON.parse(l.slice(a,b+1))}catch{}}).filter(x=>x?.titolo);
  let testoR='',err=null;
- try{const r=await sample(msg,{modelTier:'complex',cache:false,signal:mio.signal,onText:({text})=>{const l=righe(text),u=l.at(-1);if(u&&ctl===mio)insegna(trovaFilm(u.titolo,+u.anno)?.t||u.titolo,`Candidato ${l.length} di 9`)}});testoR=r.text}
+ try{const r=await sample(msg,{modelTier:'complex',cache:false,signal:mio.signal,onText:({text})=>{const l=righe(text),u=l.at(-1);if(u&&ctl===mio)dico(trovaFilm(u.titolo,+u.anno)?.t||String(u.titolo),`Candidato ${l.length} di 9`)}});testoR=r.text}
  catch(x){err=x;testoR=x?.text||''}
- if(ctl!==mio)return;ctl=null;occupato(false);$('stasera').removeAttribute('aria-busy');
- const visti=new Set(prec.length?vista.film:[]),ok=[],sch={};let scarti=0;
- for(const x of righe(testoR)){const c=trovaFilm(x.titolo,+x.anno);
-  const fuori=!c||!passa(c)||st(c.i)==='scartato'||visti.has(c.i)||(f.modo==='nuovi'&&visto(c.i))||(f.modo==='rivedere'&&!visto(c.i));
+ if(ctl!==mio)return;ctl=null;occupato(false);$('mstato').textContent='';$('stasera').removeAttribute('aria-busy');
+ const visti=new Set(prec.length?vista.film:[]),ok=[],sch={};if(mix){visti.add(mix.a);visti.add(mix.b)}let scarti=0;
+ for(const x of righe(testoR)){const c=trovaFilm(x.titolo,+x.anno),k=c&&{si:x.simile,co:x.comune,pe:x.perche,oc:x.occhio,cr:+x.crudo,im:+x.impegno,u:[]};
+  const fuori=!c||!passa(c,{k})||visti.has(c.i)||!libero(c.i);
   if(fuori){scarti++;continue} visti.add(c.i);ok.push(c.i);
-  sch[c.i]={si:x.simile,co:x.comune,pe:x.perche,oc:x.occhio,cr:+x.crudo,im:+x.impegno,u:[]}}
+  if(Array.isArray(x.mix)&&x.mix.length>1)k.da=x.mix.slice(0,3).filter(m=>m?.film&&m.prende).map((m,j)=>({f:mix&&j<2?[mix.a,mix.b][j]:trovaFilm(m.film)?.i||'',n:m.film,p:m.prende}));
+  sch[c.i]=k}
  if(!ok.length){
-  const m={not_granted:'Senza il permesso di usare Claude rispondo con le mie schede.',rate_limited:'Hai raggiunto il limite di richieste a Claude: riprova più tardi. Intanto uso le mie schede.',cancelled:''}[err?.code]??(err?'Claude non ha risposto. Intanto uso le mie schede: puoi riprovare.':'Nessuna proposta di Claude passa i tuoi filtri sui voti IMDb. Ti lascio le mie schede: prova ad allargare voto, anni o durata.');
+  const m={not_granted:'Senza il permesso di usare Claude rispondo con le mie schede.',rate_limited:'Hai raggiunto il limite di richieste a Claude: riprova più tardi. Intanto uso le mie schede.',cancelled:''}[err?.code]??(err?'Claude non ha risposto. Intanto uso le mie schede: puoi riprovare.':'Nessuna proposta di Claude passa i tuoi filtri. Ti lascio le mie schede: prova ad allargarli.');
   if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(err?.code)){sample=null;stato()}
   if(err?.code==='cancelled'){disegna();return}
-  capisci(testo);if(m)$('spiega').textContent=m;return}
- turni=[...prec,{role:'user',content:'RICHIESTA: '+testo},{role:'assistant',content:'Ho proposto: '+ok.slice(0,5).map(nome).join('; ')}].slice(-8);
- vista={fonte:'claude',film:ok.slice(0,5),riserva:ok.slice(5),prima:ok[0],testo,scarti,schede:sch,monco:!!err};
+  ripiego();if(m)$('spiega').textContent=m+' '+$('spiega').textContent;return}
+ turni=[...prec,{role:'user',content:'RICHIESTA: '+dom1},{role:'assistant',content:'Ho proposto: '+ok.slice(0,5).map(nome).join('; ')}].slice(-8);
+ vista={fonte:'claude',film:ok.slice(0,5),riserva:ok.slice(5),tutti:ok,prima:ok[0],testo,scarti,schede:sch,monco:!!err,...(mix?{mix}:{})};
  ok.forEach(i=>mostrati.add(i));disegna();$('stasera').scrollIntoView()}
-const occupato=x=>{$('trova').disabled=x;$('ferma').hidden=!x;$('trova').textContent=x?'Cerco…':'Trovami il film'};
+const occupato=x=>{for(const[t,g,n]of[['trova','ferma','Trovami il film'],['mtrova','mferma','Trova la combinazione']]){$(t).disabled=x;$(g).hidden=!x;$(t).textContent=x?'Cerco…':n}},
+ modi=t=>{const q=' '+norm(t)+' ';mod.clear();if(/crud/.test(q))mod.add('crudo');if(/cort|breve/.test(q))mod.add('corto');if(/recent|nuov/.test(q))mod.add('recente');if(/legger/.test(q))mod.add('leggero')};
 
 async function racconta(el,testo){
  const b=el.closest('article').querySelector('.arringa');b.hidden=false;b.textContent='Ci penso…';el.disabled=true;
@@ -402,16 +718,117 @@ async function racconta(el,testo){
  el.disabled=false}
 function convinci(i,el){
  const c=idx.get(i),s=info(i);
- racconta(el,`Parla in italiano, dando del tu, a una persona difficile da convincere a guardare un film. Ama: ${elenco('amato')}. Non gli è piaciuto: ${elenco('no')}.
-Film: ${nome(i)}, regia di ${c.r}, con ${c.c}, ${c.d} minuti, IMDb ${c.v}, generi ${c.g}.${vista.testo?` Aveva chiesto: «${vista.testo}».`:''} Gli ho già detto: «${s.pe}»
-Scrivi 90-120 parole che lo convincano davvero, senza ripetere quello che gli ho già detto: collega il film a due di quelli che ama con somiglianze precise, descrivi la situazione di partenza e il tipo di scene che lo aspettano. Poi, a capo, una frase che comincia con «Lascia perdere se» con il caso onesto in cui non fa per lui. Niente spoiler, niente elenchi, niente formattazione, nessun dettaglio di cui non sei sicuro.`)}
+ racconta(el,`Parla in italiano, dando del tu, a una persona difficile da convincere a guardare un film.
+${dossier()}
+
+Film: ${nome(i)}, regia di ${c.r}, con ${c.c}, ${c.d} minuti, IMDb ${c.v}, generi ${c.g}.${vista.testo?` Aveva chiesto: «${vista.testo}».`:''}${s.pe?` Le ho già detto: «${s.pe}»`:''}
+Scrivi 90-120 parole che la convincano davvero, senza ripetere quello che le ho già detto: collega il film a due di quelli che ama con somiglianze precise, meglio se partendo dai motivi che ha dato lei; descrivi la situazione di partenza e il tipo di scene che l'aspettano. Poi, a capo, una frase che comincia con «Lascia perdere se» con il caso onesto in cui non fa per lei. Niente spoiler, niente elenchi, niente formattazione, nessun dettaglio di cui non sei sicuro.`)}
 function perMe(i,el){
  const c=idx.get(i);
  racconta(el,`Parla in italiano, dando del tu, a una persona che ha appena trovato un film e vuole sapere al volo se fa per lei.
-Ama: ${elenco('amato')}. Visti, andavano bene: ${elenco('visto')}. Non le sono piaciuti: ${elenco('no')}.
-Gusti: fantascienza che fa pensare, ambizione e dialoghi serrati, commedie agrodolci, commedie stupide, azione cruda. Mai horror. Di solito guarda film dal 2000 in poi con voto IMDb da 7 in su, a volte da 6,5.
+${dossier()}
+Di solito guarda film dal 2000 in poi con voto IMDb da 7 in su, a volte da 6,5.
+
 Film: ${nome(i)}, regia di ${c.r||'ignota'}${c.c?`, con ${c.c}`:''}, IMDb ${c.v} con ${c.n} voti, generi ${c.g||'ignoti'}.${visto(i)?' Lo ha già visto: dille se merita rivederlo.':''}
 Scrivi 50-70 parole. Comincia con «Sì», «Forse» o «Lascia perdere». Poi di' a quale film che conosce è molto simile e cosa hanno in comune di preciso; se non somiglia a nessuno di quelli, dillo. Chiudi con il difetto da sapere prima. Sii onesto: un voto basso o un genere che non ama contano. Se non conosci bene il film, dillo e ragiona solo sui dati qui sopra. Niente spoiler, elenchi o formattazione.`)}
+
+/* ---------- quiz a raffica ---------- */
+const ALTRE={lungo:'film molto lunghi'},
+ radice=c=>chiave(c.o||c.t).replace(ART,'').split(' ').slice(0,2).join(' '),
+ PESO=[3,3,3,3,3,3,2,2,2,2,2,1,1,1,1,1.6,1.4];
+let famosi=[];
+function prossimo(fuori=[]){ // esplora i generi meno coperti; una volta su tre insiste su quelli che piacciono
+ const p=gusto(),fatti=FILONI.map(()=>0),rad=[];
+ for(const i of[...stati.keys(),...fuori]){const c=idx.get(i);if(!c)continue;FILONI.forEach(([,q],k)=>{if(q(c))fatti[k]++});rad.push(radice(c))}
+ const simili=c=>{const r=radice(c);return rad.some(x=>x===r||x.startsWith(r+' ')||r.startsWith(x+' '))},
+  forte=qz.n%3===2,ord=FILONI.map((_,k)=>k).filter(k=>k!==qz.filone).map(k=>[k,forte?p.fs[k]*2-fatti[k]/PESO[k]/14:-fatti[k]/PESO[k]]).sort((a,b)=>b[1]-a[1]);
+ for(const[k]of ord){const l=famosi.filter(c=>!stati.has(c.i)&&!fuori.includes(c.i)&&!f.gno.some(g=>haG(c,g))&&FILONI[k][1](c));
+  const m=l.slice(0,60).filter(c=>!simili(c)).slice(0,3),c=m[Math.floor(Math.random()*m.length)]||l[0];if(c){qz.filone=k;return c.i}}
+ return''}
+const scalda=i=>{const x=foglio(idx.get(i),true);if(x)new Image().src=x.u};
+function avantiQ(){qz.fase='voto';qz.i=qz.poi&&!stati.has(qz.poi)?qz.poi:prossimo([qz.i]);qz.poi=prossimo([qz.i]);scalda(qz.poi);quiz(true)}
+function votaQ(v){
+ const i=qz.i,prima=stati.get(i);if(!i||qz.fase!=='voto')return;qz.storia.push([i,prima]);qz.storia=qz.storia.slice(-30);qz.n++;
+ imposta(i,{s:v,q:Date.now()});vecchia=true;
+ if(qz.perche&&(v==='amato'||v==='no')){qz.fase='perche';quiz(true)}else avantiQ()}
+function domandaFilm(i){ // la domanda giusta per un film, secondo come l'ha segnato
+ const c=idx.get(i),t=breve(c.t),s=st(i),d=dom.film[i],ok=d&&(s==='amato'?!/ti era andat/.test(d[0]):s==='visto');
+ if(s==='no')return{q:`${t} non ti è piaciuto: cosa non andava?`,o:dom.contro};
+ if(s==='scartato')return{q:`${t}: cosa ti frena?`,o:dom.frena};
+ if(ok)return{q:d[0],o:d.slice(1)};
+ const o=[...new Set([...tratti(c).filter(x=>!['lento','triste','confuso','aperto','sottotitoli'].includes(x)),'ritmo','emozione','colpo','dialoghi'])].slice(0,6);
+ return{q:`Cosa ti è piaciuto di ${t}?`,o:o.map(x=>maiu(dom.tratti[x][0])+'|'+x)}}
+const opzioni=(o,sel=[])=>`<div class="pill" role="group" aria-label="Risposte, puoi sceglierne più di una">${o.map(x=>`<button type="button" data-o="${e(x)}" aria-pressed="${sel.includes(x)}">${e(x.split('|')[0])}</button>`).join('')}</div>`,
+ scritto=(id,ph,v,altro,ok='Avanti')=>`<div class="box"><textarea id="${id}" rows="2" aria-label="Con parole tue" placeholder="${ph}">${e(v)}</textarea><div>${mic(id)}${altro}<button class="pieno" type="button" data-q="avanti">${ok}</button></div></div>`,
+ presi=b=>[...b.querySelectorAll('[data-o][aria-pressed=true]')].map(x=>x.dataset.o);
+function quiz(fuoco){
+ const R=qz.modo==='raffica';document.querySelectorAll('#qmodo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===qz.modo));
+ $('qtitolo').textContent=R?'L\'hai visto?':'Raccontami i tuoi gusti';R?raffica():intervista();ritratto();
+ if(fuoco){const h=$('banco').querySelector('h3,h4');h?.focus({preventScroll:true});if(h&&h.getBoundingClientRect().top<0)$('quiz').scrollIntoView()}}
+function raffica(){
+ if(!qz.i||(qz.fase==='voto'&&stati.has(qz.i)))qz.i=prossimo();
+ if(!qz.poi||qz.poi===qz.i)qz.poi=prossimo([qz.i]);
+ const c=idx.get(qz.i),b=$('banco');if(!c){b.innerHTML='<p>Hai risposto su tutto il catalogo. Ora posso consigliarti sul serio.</p>';return}
+ const d=qz.fase==='perche'&&domandaFilm(qz.i);
+ metti(b,`<article class="qz" data-i="${c.i}">${loc(c,true)}<div><h3 tabindex="-1">${e(c.t)}</h3><p class="meta" style="margin-top:8px">${dati(c)}</p></div>
+ ${d?`<div class="perche"><h4>${e(d.q)}</h4>${opzioni(d.o)}${scritto('qt','Oppure dimmelo con parole tue','','<button class="vuoto" type="button" data-q="salta">Salta</button>')}</div>`
+ :`<div class="tasti"><button class="pieno" type="button" data-q="amato">L'ho amato</button><button class="vuoto" type="button" data-q="visto">Visto, ok</button><button class="vuoto" type="button" data-q="no">Visto, non mi è piaciuto</button><button class="vuoto" type="button" data-q="mai">Mai visto</button><button class="vuoto" type="button" data-q="lista">Mai visto, ma mi ispira</button></div>`}
+ <div class="piede"><label><input type="checkbox" id="qperche"${qz.perche?' checked':''}>Chiedimi anche il perché</label>${qz.storia.length?'<button class="testuale" type="button" data-q="indietro">Torna al precedente</button>':''}<span class="dito">Da tastiera: 1, 2, 3, 4, 5</span></div></article>`)}
+
+/* ---------- intervista ---------- */
+function banca(){ // prossima domanda pronta: alterna film amati, abitudini e film bocciati
+ const senza=(...s)=>[...stati].filter(([i,x])=>s.includes(x.s)&&!x.m?.length&&!x.pe&&!iv.salta.has(i)&&idx.has(i)).sort((a,b)=>(dom.film[b[0]]?1:0)-(dom.film[a[0]]?1:0)||a[1].q-b[1].q).map(x=>x[0]),
+  am=senza('amato'),no=senza('no','scartato'),vi=senza('visto').filter(i=>dom.film[i]),ge=dom.generali.filter(g=>!risp.has('g-'+g[0])&&!iv.salta.has(g[0])),
+  film=l=>l[0]&&{id:l[0],film:[l[0]],...domandaFilm(l[0])},gener=()=>ge[0]&&{id:'g-'+ge[0][0],q:ge[0][1],o:ge[0].slice(2),film:[]};
+ const giro=[()=>film(am),()=>film(no),gener,()=>film(am),()=>film(vi)];
+ for(let k=0;k<giro.length;k++){const d=giro[(iv.n+k)%giro.length]();if(d)return d}
+ return null}
+function intervista(){
+ const b=$('banco');
+ if(iv.attende){b.innerHTML='<div class="dom"><p class="eco">Penso a cosa chiederti…</p><div><button class="vuoto" type="button" data-q="basta">Passa alla prossima</button></div></div>';return}
+ const d=iv.d??=banca();
+ if(!d){b.innerHTML='<div class="dom"><h4 tabindex="-1">Per ora non ho altre domande.</h4><p>Segna altri film nella raffica: su quelli che ami e su quelli che non ti piacciono torno a chiederti il perché.</p></div>';return}
+ metti(b,`<div class="dom">${iv.eco?`<p class="eco">${e(iv.eco)}</p>`:''}${d.film?.length?`<div class="volti">${d.film.map(i=>loc(idx.get(i))).join('')}</div>`:''}<h3 tabindex="-1">${e(d.q)}</h3>
+ ${d.o?.length?opzioni(d.o):''}${scritto('ivt',d.o?.length?'Raccontami meglio, se vuoi':'Raccontami con parole tue','','<button class="vuoto" type="button" data-q="salta">Salta</button>')}
+ <p class="meta">${sample?'Se scrivi o detti, Claude ti fa una domanda in più partendo da quello che dici.':'Ogni risposta cambia i consigli.'}</p></div>`)}
+async function rispondi(){
+ await zitta();const d=iv.d,o=presi($('banco')),t=$('ivt')?.value.trim()||'';if(!d)return;if(!o.length&&!t){$('ivt').focus();return}
+ if(d.film?.length===1&&d.id===d.film[0])motiva(d.id,o,t);else salvaR(d.id,{d:d.q,o,t,film:d.film||[],q:Date.now()});
+ iv.n++;iv.d=null;iv.eco='';vecchia=true;
+ if(sample&&t.length>15&&iv.di<2){iv.di++;await approfondisci(d,o,t)}else iv.di=0;
+ quiz(true)}
+let ivc=null;
+async function approfondisci(d,o,t){
+ const mio=ivc=new AbortController;iv.attende=true;quiz();
+ try{const r=await sample(`Sei bravo a intervistare le persone sul cinema: vai dritto al punto e ascolti. Vuoi capire cosa cerca davvero in un film la persona qui sotto, per consigliarle film. Dalle del tu, in italiano semplice.
+
+${dossier()}
+
+Le hai appena chiesto: «${d.q}»
+Ha risposto: ${[...testi(o),t?`«${t}»`:''].filter(Boolean).join('; ')}
+
+Fai UNA domanda di approfondimento che nasca proprio da quello che ha detto adesso: chiarisci una parola vaga, metti a confronto due film che ha visto, o verifica un'ipotesi sui suoi gusti. Massimo 25 parole. Non ripetere domande già fatte. Non consigliare film.
+Rispondi solo con un oggetto JSON:
+{"eco":"una frase che riprende quello che ha detto e cosa ne ricavi, massimo 22 parole","domanda":"la domanda","film":["titoli originali citati nella domanda, al massimo due"],"opzioni":["risposta possibile|codice","da tre a cinque in tutto, brevi"],"frase":"ritratto dei suoi gusti in 25-35 parole, solo da quello che ha detto o segnato","cerca":["massimo cinque cose che cerca, brevi e concrete"],"evita":["massimo quattro cose che evita, solo se le ha dette o si vedono"]}
+Codici ammessi nelle opzioni, con + se la risposta dice che le piace e - se non le piace, per esempio "+colpo": ${Object.keys(dom.tratti).join(', ')}. Se nessuno va bene lascia vuoto dopo la barra.`,{cache:false,signal:mio.signal});
+  if(ivc!==mio)return;const x=JSON.parse(r.text.slice(r.text.indexOf('{'),r.text.lastIndexOf('}')+1)),T=a=>(Array.isArray(a)?a:[]).filter(y=>typeof y==='string'&&y.trim());
+  if(typeof x.domanda==='string'&&x.domanda){iv.d={id:'c-'+Date.now(),q:x.domanda,film:T(x.film).map(t=>trovaFilm(t)?.i).filter(Boolean).slice(0,2),
+   o:T(x.opzioni).slice(0,5).map(y=>{const[a,b='']=y.split('|'),k=b.trim();return a.trim()+'|'+(/^[+-]/.test(k)&&dom.tratti[k.slice(1)]?k:'')})};iv.eco=typeof x.eco==='string'?x.eco:''}
+  const via=prof.tolte||[];salvaP({...prof,frase:typeof x.frase==='string'?x.frase:prof.frase||'',cerca:T(x.cerca).slice(0,5).filter(y=>!via.includes(y)),evita:T(x.evita).slice(0,4).filter(y=>!via.includes(y)),q:Date.now()})}
+ catch(x){if(ivc!==mio)return;iv.di=0;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(x?.code)){sample=null;stato()}}
+ if(ivc===mio){ivc=null;iv.attende=false}}
+
+/* ---------- ritratto: cosa si è capito, tutto cancellabile ---------- */
+function ritratto(){
+ const p=gusto(),b=$('ritratto'),fil=FILONI.map(([et],k)=>({et,...p.fil[k],t:p.fil[k].a+p.fil[k].o+p.fil[k].n})).filter(x=>x.t).sort((x,y)=>(y.a+.3*y.o-y.n)-(x.a+.3*x.o-x.n)||y.t-x.t).slice(0,10),
+  M=Math.max(1,...fil.map(x=>x.t)),via=prof.tolte||[],
+  voci=(m,segno,sue)=>[...Object.entries(m).filter(([t])=>!via.includes(t)&&(p.w[t]||0)*segno>.4).sort((x,y)=>Math.abs(p.w[y[0]])-Math.abs(p.w[x[0]])).slice(0,6).map(([t,l])=>[t,maiu(ALTRE[t]||etich(t)),[...new Set(l)].filter(Boolean).slice(-3).map(nomeB).join(', ')||'me l\'hai detto tu']),...(sue||[]).filter(t=>!via.includes(t)).map(t=>[t,maiu(t),'dalle tue risposte'])],
+  lista=l=>`<ul class="tratti">${l.map(([t,n,x])=>`<li><span>${e(n)}<small>${e(x)}</small></span><button type="button" data-via="${e(t)}" aria-label="Non è vero, togli: ${e(n)}">×</button></li>`).join('')}</ul>`,
+  si=voci(p.si,1,prof.cerca),no=voci(p.no,-1,prof.evita),n=[...stati.keys()].filter(visto).length;
+ b.innerHTML=`<h3>Cosa ho capito di te</h3>${prof.frase?`<p class="frase">${e(prof.frase)}</p>`:`<p class="meta">${n?`Da ${n} film visti${risp.size?` e ${risp.size} ${risp.size===1?'risposta':'risposte'}`:''}.`:'Rispondi a qualche film: qui vedi cosa sto capendo.'}</p>`}
+ ${fil.length?`<h4>I generi che ti piacciono</h4><ul class="barre">${fil.map(x=>`<li><span>${x.et}</span><div aria-hidden="true" style="width:${Math.max(8,x.t/M*100)}%">${x.a?`<i class="a" style="flex:${x.a}"></i>`:''}${x.o?`<i class="o" style="flex:${x.o}"></i>`:''}${x.n?`<i style="flex:${x.n}"></i>`:''}</div><small>${[x.a&&(x.a===1?'1 amato':x.a+' amati'),x.o&&x.o+' ok',x.n&&x.n+' no'].filter(Boolean).join(', ')}</small></li>`).join('')}</ul>`:''}
+ ${si.length?`<h4>In un film cerchi</h4>${lista(si)}`:''}${no.length?`<h4>Ti allontana</h4>${lista(no)}`:''}
+ <div class="azioni"><button class="pieno" type="button" data-q="consiglia">Consigliami su misura</button></div>`}
 
 /* ---------- disegno ---------- */
 function insegna(t,s){
@@ -419,138 +836,288 @@ function insegna(t,s){
 function adatta(){
  const l=$('lettere'),p=l.parentElement,h=p.clientHeight-24-$('sotto').offsetHeight-8;if(h<20)return;
  for(let z=150;z>=26;z-=4){l.style.fontSize=z+'px';if(l.scrollHeight<=h+2&&[...l.children].every(w=>w.offsetWidth<=l.clientWidth))break}}
-const info=i=>{const c=idx.get(i),s=scelte.find(x=>x.i===i)||{},k=vista.schede?.[i];return{...schedaDi(i),...(k?{...k,sid:''}:{}),cr:s.cr??k?.cr,im:s.im??k?.im,c}},
+const info=i=>{const c=idx.get(i),s=S.get(i)||{},k=vista.schede?.[i],d=schedaDi(i);return{...d,...(k?.pe?k:k?{da:k.da}:{}),cr:s.cr??k?.cr,im:s.im??k?.im,c}},
  tacche=(n,v)=>Number.isFinite(v)?`<span>${n} <b role="img" aria-label="${v} su 3">${[1,2,3].map(k=>`<i${k<=v?' class="on"':''}></i>`).join('')}</b></span>`:'',
  ore=d=>d<60?d+' min':Math.floor(d/60)+' h'+(d%60?' '+d%60:''),
- generi=g=>{if(!g)return'';const t=g.split(',').map(x=>GENERI[x]||x.toLowerCase()).join(', ');return t[0].toUpperCase()+t.slice(1)},
+ generi=g=>g?maiu(g.split(',').map(x=>GENERI[x]||x.toLowerCase()).join(', ')):'',
  quanti=n=>n>=1e6?voto(n/1e6)+' mln di':n>=1e4?Math.round(n/1e3)+' mila':n.toLocaleString('it-IT'),
  quando=()=>'il '+new Date(agg+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}),
  dati=c=>`${c.o?e(c.o)+', ':''}${c.a}${c.d?', '+ore(c.d):''}.${c.g?` ${e(generi(c.g))}.`:''}<br>${c.r?`Di ${e(c.r.replace(/\.$/,''))}.`:''}${c.c?` Con ${e(c.c.replace(/\.$/,''))}.`:''}`,
- link=c=>{const q=encodeURIComponent(breve(c.t));return`<a href="https://www.justwatch.com/it/cerca?q=${q}">Dove vederlo</a><a href="https://www.youtube.com/results?search_query=${q}+${c.a}+trailer+ita">Trailer</a><a href="https://www.imdb.com/title/${c.i}/">Scheda IMDb</a>`};
-function cartella(i){
- const s=info(i),c=s.c,sid=s.sid||trovaFilm(s.si)?.i,am=sid&&st(sid)==='amato';
- return `<article class="film" data-i="${i}"><div class="capo"><div class="voto">${voto(c.v)}<small>IMDb<br>${quanti(c.n)} voti</small></div><div>
- ${i===vista.prima&&vista.film.length>1?'<span class="prima">Partirei da questo</span>':''}<h3>${e(c.t)}</h3>
+ minu=t=>/^\p{Lu}(\p{Ll}|'| )/u.test(t)&&/^(un|una|uno|il|lo|la|i|gli|le|l'|un'|e|è|si|non|chi|due|qualcuno|risate|soldi|tensione|azione|immagini|legami|dialoghi|personaggi|lo stile|storia|stesso|gente|come|dove|quando|nessuno|tanta) ?/i.test(t)?t[0].toLowerCase()+t.slice(1):t,
+ punto=t=>String(t??'').trim().replace(/[.\s]+$/,''),
+ link=c=>{const q=encodeURIComponent(breve(c.t));return`<a href="https://www.justwatch.com/it/cerca?q=${q}">Dove vederlo</a><a href="https://www.youtube.com/results?search_query=${q}+${c.a}+trailer+ita">Trailer</a><a href="https://www.imdb.com/title/${c.i}/">Scheda IMDb</a>`},
+ testaVoto=c=>`<div class="voto">${voto(c.v)}<small>IMDb<br>${quanti(c.n)} voti</small></div>`,
+ bottoni=(i,altri='')=>`<div class="voti" data-i="${i}">${['amato','visto','no','lista'].map(k=>`<button type="button" data-s="${k}" aria-pressed="${st(i)===k}">${STATI[k]}</button>`).join('')}${altri}</div>`;
+function somiglia(i,p,da){ // perché te lo propongo, con parole precise
+ if(da?.length>1)return`<div class="innesto">${da.map(m=>{const c=idx.get(m.f);return`<p>${c?loc(c):'<span></span>'}<span><b>Da ${e(c?breve(c.t):m.n)}</b> prende: ${e(minu(punto(m.p)))}.</span></p>`}).join('')}</div>`;
+ if(!p?.t)return'';const am=j=>st(j)==='amato'?', che ami':'';
+ if(p.auto)return`<p class="simile"><b>Ha qualcosa di ${e(breve(p.t))}</b>${am(p.id)}: ${e(minu(punto(p.co)))}.</p>`;
+ return`<p class="simile"><b>Molto simile a ${e(breve(p.t))}</b>${am(p.id)}. ${e(punto(p.co))}.</p>`}
+const anche=p=>`${p?.t2?p.auto2?`<p class="anche">Con <strong>${e(breve(p.t2))}</strong>, che ami, ha in comune ${e(minu(punto(p.co2)))}.</p>`:`<p class="anche">Ricorda anche <strong>${e(breve(p.t2))}</strong>. ${e(punto(p.co2))}.</p>`:''}${p?.tuo?`<p class="anche">Di ${e(nomeB(p.tuo[0]))} mi hai detto «${e(p.tuo[1].toLowerCase())}»: anche qui trovi ${e(etich(p.tuo[2]))}.</p>`:''}`;
+function cartella(i,sola){ // sola: aperta da sola nella finestra
+ const s=info(i),c=s.c,p=sola?paragone(i,new Set,new Set):vista.par?.[i];
+ return `<article class="film" data-i="${i}">${loc(c,true)}<div class="capo">
+ ${!sola&&i===vista.prima&&vista.film.length>1?'<span class="prima">Partirei da questo</span>':''}${testaVoto(c)}<h3 tabindex="-1">${e(c.t)}</h3>
  <p class="meta">${dati(c)}</p>
- <div class="gradi">${tacche('Crudo',s.cr)}${tacche('Impegno',s.im)}${visto(i)?'<span><strong>Già visto</strong></span>':st(i)==='lista'?'<span><strong>In lista</strong></span>':''}</div></div></div>
- <div class="corpo">${s.si?`<p class="simile"><b>Molto simile a ${e(s.si)}</b>${am?', che ami':''}. ${e(s.co)}.</p>`:''}<p>${e(s.pe)}</p>${s.oc?`<p class="occhio"><b>Da sapere prima:</b> ${e(s.oc)}</p>`:''}
- <div class="azioni">${visto(i)?'':`<button class="pieno" type="button" data-s="lista">${st(i)==='lista'?'È in lista':'Lo voglio vedere'}</button><button class="vuoto" type="button" data-a="visto">Già visto</button><button class="vuoto" type="button" data-s="scartato">Non mi va</button>`}</div>
- <div class="azioni" data-r hidden><span>Com'era?</span>${VISTI.map(k=>`<button class="vuoto" type="button" data-s="${k}">${STATI[k]}</button>`).join('')}</div>
- <div class="link">${sample?'<button type="button" data-a="convinci">Convincimi meglio</button>':''}${link(c)}</div>
+ <div class="gradi">${tacche('Crudo',s.cr)}${tacche('Impegno',s.im)}${!sola&&visto(i)?'<span><strong>Già visto</strong></span>':!sola&&st(i)==='lista'?'<span><strong>In lista</strong></span>':''}</div></div>
+ <div class="corpo">${somiglia(i,p,sola?null:s.da)}<p>${e(sola&&!S.has(i)&&!visto(i)?`Per questo non ho ancora scritto una scheda.${sample?' Con «Fa per me?» te lo dico al volo.':''}`:s.pe)}</p>${anche(!sola&&s.da?{tuo:p?.tuo}:p)}${s.oc?`<p class="occhio"><b>Da sapere prima:</b> ${e(s.oc)}</p>`:''}
+ ${sola?`<div class="azioni">${bottoni(i,['amato','no','scartato'].includes(st(i))?'<button type="button" data-a="perche">Perché?</button>':'')}</div>`
+ :`<div class="azioni">${visto(i)?'':`<button class="pieno" type="button" data-s="lista">${st(i)==='lista'?'È in lista':'Lo voglio vedere'}</button><button class="vuoto" type="button" data-a="visto">Già visto</button><button class="vuoto" type="button" data-s="scartato">Non mi va</button>`}</div>
+ <div class="azioni" data-r hidden><span>Com'era?</span>${VISTI.map(k=>`<button class="vuoto" type="button" data-s="${k}">${STATI[k]}</button>`).join('')}</div>`}
+ <div class="link">${sample?`<button type="button" data-a="${S.has(i)||vista.schede?.[i]?.pe?'convinci':'perme'}">${S.has(i)||vista.schede?.[i]?.pe?'Convincimi meglio':'Fa per me?'}</button>`:''}${link(c)}</div>
  <div class="arringa" hidden aria-live="polite"></div></div></article>`}
 function disegna(){
- vista.film.sort((a,b)=>idx.get(b).v-idx.get(a).v||idx.get(b).n-idx.get(a).n);
- const n=vista.film.length,u=UMORI.find(x=>x.k===f.umore),num=['Nessun film','Un film','Due film','Tre film','Quattro film','Cinque film'][n];
- $('titolo').textContent=vista.fonte==='claude'?`${num} per la tua richiesta`:f.modo==='rivedere'?`${num} da rivedere`:f.umore==='X'?`${num} per stasera`:`${num}: ${u.n.toLowerCase()}`;
- $('spiega').textContent=n?(vista.testo?`Hai chiesto: «${vista.testo}». `:'')+(n>1?'In ordine di voto IMDb, dal più alto.':'')+(vista.scarti?` Ho tolto ${vista.scarti===1?'una proposta che non passava':vista.scarti+' proposte che non passavano'} i tuoi filtri.`:'')+(vista.monco?' La risposta si è interrotta: questi sono arrivati.':''):'';
- $('lista').innerHTML=n?vista.film.map(cartella).join(''):`<p class="avviso">${f.modo==='rivedere'?'Non trovo film da rivedere con questi filtri. Segna qui sotto quelli che hai già visto e amato, oppure cambia umore.':'Con questi filtri ho finito le proposte. Abbassa il voto minimo, allarga gli anni o scrivi cosa ti va: cerco in tutto il catalogo.'}</p>`;
+ vista.film.sort((a,b)=>idx.get(b).v-idx.get(a).v||idx.get(b).n-idx.get(a).n);paragoni();
+ const n=vista.film.length,u=UMORI.find(x=>x.k===f.umore),num=['Nessun film','Un film','Due film','Tre film','Quattro film','Cinque film'][n],m=vista.mix;
+ $('titolo').textContent=m?`${nomeB(m.a)} + ${nomeB(m.b)}`:vista.fonte==='claude'?`${num} per la tua richiesta`:f.modo==='rivedere'?`${num} da rivedere`:f.umore==='X'?`${num} per stasera`:`${num}: ${u.n.toLowerCase()}`;
+ $('spiega').textContent=n?(vista.testo&&!m?`Hai chiesto: «${vista.testo}». `:'')+(m?`${num} che ${n>1?'stanno':'sta'} in mezzo tra i due. `:'')+(n>1?'In ordine di voto IMDb, dal più alto.':'')+(vista.scarti?` Ho tolto ${vista.scarti===1?'una proposta che non passava':vista.scarti+' proposte che non passavano'} i tuoi filtri.`:'')+(vista.monco?' La risposta si è interrotta: questi sono arrivati.':''):'';
+ metti($('lista'),n?vista.film.map(i=>cartella(i)).join(''):`<p class="avviso">${m?'Con questi filtri non trovo niente che stia in mezzo ai due. Allarga i filtri o cambia uno dei film.':f.modo==='rivedere'?'Non trovo film da rivedere con questi filtri. Segna quelli che hai già visto e amato, oppure cambia umore.':'Con questi filtri ho finito le proposte. Togline qualcuno o scrivi cosa ti va: cerco in tutto il catalogo.'}</p>`);
  const p=vista.film.includes(vista.prima)?vista.prima:(vista.prima=vista.film[0]||'');
  if(!ctl)p?insegna(breve(idx.get(p).t),`IMDb ${voto(idx.get(p).v)} · ${idx.get(p).a} · ${ore(idx.get(p).d)}`):insegna('Tutto esaurito','Cambia i filtri');
  $('affina').innerHTML='<p>Non ti convince nessuno? Aggiusta il tiro:</p>'+AFFINA.map(([k,t])=>`<button class="vuoto" type="button" data-k="${k}" aria-pressed="${mod.has(k)}">${t}</button>`).join('')+'<button class="vuoto" type="button" data-k="altri">Altri cinque</button>';
- document.querySelectorAll('#umori button').forEach(b=>b.setAttribute('aria-pressed',vista.fonte==='mia'&&!vista.testo&&b.dataset.k===f.umore));
- document.querySelectorAll('#modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===f.modo))}
-const bottoni=(i,altri='')=>`<div class="voti" data-i="${i}">${['amato','visto','no','lista'].map(k=>`<button type="button" data-s="${k}" aria-pressed="${st(i)===k}">${STATI[k]}</button>`).join('')}${altri}</div>`,
- riga=(c,x)=>`<div class="riga"><div><strong>${e(c.t)}</strong><span>${c.a}, IMDb ${voto(c.v)}, ${e(c.r)}</span></div>${bottoni(c.i,x)}</div>`;
+ document.querySelectorAll('#umori button').forEach(b=>b.setAttribute('aria-pressed',vista.fonte==='mia'&&!vista.testo&&!m&&b.dataset.k===f.umore));
+ mostra();invito()}
+function invito(){
+ const am=[...stati.values()].filter(x=>x.s==='amato'),k=am.filter(x=>x.m?.length||x.pe).length;
+ $('invitot').textContent=k<4?`Hai segnato ${am.length===1?'un film che ami':am.length+' film che ami'}, ma ${k?'di quasi tutti ':''}non so ancora perché. Il quiz ti chiede tanti film, visti o no, e cosa ci hai trovato: da lì i consigli diventano tuoi.`:`So perché ami ${k} film su ${am.length}. Più film segni nel quiz, più i consigli ti somigliano.`}
+function umori(){ // esempi presi dai film che ami, diversi ogni giorno
+ $('umori').innerHTML=UMORI.map(u=>{const l=[...stati].filter(([i,x])=>x.s==='amato'&&S.get(i)?.u[0]===u.k).map(x=>x[0]).sort((a,b)=>seme(a+oggi())-seme(b+oggi()));
+  return`<button type="button" data-k="${u.k}" aria-pressed="${vista.fonte==='mia'&&!vista.testo&&!vista.mix&&f.umore===u.k}">${u.n}<small>${l.length?`tipo ${e(l.slice(0,l.length>1&&(nomeB(l[0])+nomeB(l[1])).length<30?2:1).map(nomeB).join(', '))}`:u.s}</small></button>`}).join('')}
+
+/* ---------- mescola ---------- */
+function mixa(){
+ const corto=i=>{const t=nomeB(i);return t.length>22?t.slice(0,20).trim()+'…':t},P=k=>{const c=idx.get(mx[k]);return`<button class="posto" type="button" data-p="${k}" aria-pressed="${mx.attivo===k}">${c?loc(c,true):'<span class="loc vuota libero">Scegli un film</span>'}<span>${c?e(breve(c.t)):k==='a'?'Primo film':'Secondo film'}</span></button>`};
+ metti($('mix'),P('a')+'<span aria-hidden="true">+</span>'+P('b'));
+ $('peso').innerHTML=[[.25,mx.a?'Più '+corto(mx.a):'Più il primo'],[.5,'Metà e metà'],[.75,mx.b?'Più '+corto(mx.b):'Più il secondo']].map(([w,t])=>`<button type="button" data-w="${w}" aria-pressed="${mx.w===w}">${e(t)}</button>`).join('');
+ const q=$('mcerca').value.trim(),l=q.length>1?cercaFilm(q,18).l.map(x=>x.c):[...stati].filter(([,x])=>x.s==='amato').concat([...stati].filter(([,x])=>x.s==='visto')).map(([i])=>idx.get(i)).filter(Boolean);
+ metti($('striscia'),l.length?l.map(c=>`<button type="button" data-i="${c.i}" aria-label="${e(c.t)}, ${c.a}" aria-pressed="${c.i===mx.a||c.i===mx.b}">${loc(c)}</button>`).join(''):`<p style="grid-column:1/-1">${q?vPronti||vErr?'Non trovo questo titolo.':'Cerco…':'Cerca un titolo qui sopra.'}</p>`)}
+async function mixTrova(){
+ const{a,b,w}=mx;if(!idx.has(a)||!idx.has(b)||a===b){$('mstato').textContent='Scegli due film diversi.';return}
+ await zitta();const nota=$('mnota').value.trim(),testo=`${nomeB(a)} + ${nomeB(b)}${nota?', '+nota:''}`;turni=[];if(vista.fonte==='claude')vista.fonte='mia';
+ if(sample)await chiedi(testo,{a,b,w,nota});else{modi(nota);mostrati.clear();mescola(a,b,w,testo)}
+ if(vista.mix)$('stasera').scrollIntoView()}
+
+/* ---------- sfoglia ---------- */
+function muro(){
+ const l=cat.filter(c=>passa(c,{fama:true})&&(f.modo==='tutti'||libero(c.i))),o=f.ordine,ad=o==='adatti'&&new Map(l.map(c=>[c.i,affine(c)+(c.v-6.5)*.5]));
+ l.sort(o==='anno'?(a,b)=>b.a-a.a||b.v-a.v:o==='fama'?(a,b)=>b.n-a.n:o==='durata'?(a,b)=>(a.d||999)-(b.d||999)||b.v-a.v:ad?(a,b)=>ad.get(b.i)-ad.get(a.i):(a,b)=>b.v-a.v||b.n-a.n);
+ $('quantim').textContent=l.length===1?'Un film':`${l.length.toLocaleString('it-IT')} film`;$('ancora').hidden=l.length<=muroN;
+ metti($('muro'),l.length?l.slice(0,muroN).map(c=>`<button type="button" data-i="${c.i}" data-a="scheda">${loc(c)}<b>${voto(c.v)}${st(c.i)&&st(c.i)!=='mai'?`<small>${STATI[st(c.i)]}</small>`:''}</b><span><strong>${e(c.t)}</strong> <span>${c.a}</span></span></button>`).join(''):'<p style="grid-column:1/-1">Nessun film con tutti questi filtri insieme: togline uno.</p>')}
+function apriScheda(i){const d=$('finestra');metti($('dentro'),cartella(i,true));d.dataset.i=i;d.dataset.t='scheda';if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('h3')?.focus({preventScroll:true})}
+function apriPerche(i){
+ const d=$('finestra'),c=idx.get(i),x=stati.get(i),q=domandaFilm(i),o=[...new Set([...q.o,...(x?.m||[])])];
+ metti($('dentro'),`<div class="dom" data-i="${i}"><div class="volti">${loc(c)}</div><h3 tabindex="-1">${e(q.q)}</h3>${opzioni(o,x?.m)}${scritto('pt','Oppure dimmelo con parole tue',x?.pe,'','Salva')}</div>`);
+ d.dataset.i=i;d.dataset.t='perche';if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('h3').focus({preventScroll:true})}
+
+/* ---------- i miei film ---------- */
+const riga=(c,x)=>{const y=stati.get(c.i),m=y&&motivo(y);return`<div class="riga" data-i="${c.i}">${loc(c)}<div><strong>${e(c.t)}</strong><p>${c.a}, IMDb ${voto(c.v)}${c.r?', '+e(c.r):''}</p>${m?`<p>Perché: ${e(m)}</p>`:''}${bottoni(c.i,(['amato','no','scartato'].includes(y?.s)?`<button type="button" data-a="perche">Perché?</button>`:'')+(x||''))}</div></div>`};
 function gusti(){
- const q=norm($('cerca').value);let l;
- if(q.length>1)l=cercaFilm(q,12).l.map(x=>x.c);
- else l=[...scelte].sort((a,b)=>b.n-a.n).map(s=>idx.get(s.i)).filter(c=>!stati.has(c.i)&&!saltati.has(c.i)).slice(0,9);
- $('prova').innerHTML=l.length?l.map(c=>riga(c,q.length>1||stati.has(c.i)?'':'<button type="button" data-a="salta">Mai visto</button>')).join(''):`<p>${q.length>1?!vPronti&&!vErr?'Cerco tra tutti i film…':'Nessun film con queste parole. Prova col titolo originale o con il regista.':'Li hai segnati tutti. Cerca qui sopra per aggiungerne altri.'}</p>`}
+ const q=norm($('cerca').value);if(q.length<2){$('prova').innerHTML='';return}
+ const l=cercaFilm(q,12).l.map(x=>x.c);
+ metti($('prova'),l.length?l.map(c=>riga(c)).join(''):`<p>${!vPronti&&!vErr?'Cerco tra tutti i film…':'Nessun film con queste parole. Prova col titolo originale o con il regista.'}</p>`)}
 function miei(){
  if(!vd&&!vErr&&[...stati.keys()].some(i=>!idx.has(i)))caricaVoti(); // hai segnato film fuori dal catalogo dei consigli
  const g={};for(const[i,x]of stati)if(idx.has(i))(g[x.s]??=[]).push(idx.get(i));
- $('schede').innerHTML=['lista','amato','visto','no','scartato'].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===scheda}">${STATI[k]} (${g[k]?.length||0})</button>`).join('');
+ $('schede').innerHTML=Object.keys(STATI).sort((a,b)=>(b==='lista')-(a==='lista')).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===scheda}">${STATI[k]} (${g[k]?.length||0})</button>`).join('');
  const l=(g[scheda]||[]).sort((a,b)=>b.v-a.v||b.n-a.n);
- $('elenco').innerHTML=l.length?l.map(c=>riga(c,'<button type="button" data-a="togli">Togli</button>')).join(''):`<p>${{lista:'La lista è vuota: quando un consiglio ti convince, premi «Lo voglio vedere» e lo ritrovi qui.',amato:'Nessun film amato segnato.',visto:'Nessun film in questo elenco.',no:'Nessun film in questo elenco.',scartato:'Non hai ancora rifiutato niente.'}[scheda]}</p>`;
+ metti($('elenco'),l.length?l.map(c=>riga(c,'<button type="button" data-a="togli">Togli</button>')).join(''):`<p>${{lista:'La lista è vuota: quando un consiglio ti convince, premi «Lo voglio vedere» e lo ritrovi qui.',amato:'Nessun film amato segnato.',visto:'Nessun film in questo elenco.',no:'Nessun film in questo elenco.',scartato:'Non hai ancora rifiutato niente.',mai:'Qui finiscono i film del quiz che non hai mai visto.'}[scheda]}</p>`);
  $('dove').textContent=db?'In ordine di voto IMDb. Salvati nel tuo account, li ritrovi su ogni dispositivo.':dbErr?'In ordine di voto IMDb. Per ora salvati solo su questo dispositivo.':'In ordine di voto IMDb.'}
 function stato(){$('nota').textContent=sample?'Se scrivi, ti risponde Claude in diretta e la pagina controlla i voti su IMDb. Gli umori qui sopra sono immediati.':'Tocca un umore o scrivi cosa ti va: cerco tra i film che ho scelto per te.'}
 
+/* ---------- pannello dei filtri ---------- */
+const GRUPPI={voto:['min','vmax'],anni:['dal','al'],durata:['dmin','max']};
+function campi(){
+ const op=l=>l.map(([v,t])=>`<option value="${v}">${e(t)}</option>`).join(''),V=[6.5,7,7.5,8,8.5],conta=k=>{const m={};for(const c of cat)for(const x of(c[k]||'').split(' '))if(x&&x!=='XX')m[x]=(m[x]||0)+1;return Object.entries(m).filter(x=>x[1]>9).sort((a,b)=>b[1]-a[1])},anni=[];
+ for(let a=Math.max(...cat.map(c=>c.a));a>=1990;a--)anni.push([a,String(a)]);
+ $('min').innerHTML=op(V.map(v=>[v,'da '+voto(v)]));$('vmax').innerHTML=op([[10,'qualsiasi'],...V.slice(1).map(v=>[v,voto(v)])]);
+ $('dal').innerHTML=op([...anni].reverse().map(([v,t])=>[v,'dal '+t]));$('al').innerHTML=op([[2099,'oggi'],...anni.slice(1)]);
+ $('dmin').innerHTML=op([[0,'qualsiasi'],[80,'da 1 h 20'],[100,'da 1 h 40'],[120,'da 2 ore'],[150,'da 2 h 30']]);$('max').innerHTML=op([[999,'qualsiasi'],[90,'1 h 30'],[100,'1 h 40'],[120,'2 ore'],[150,'2 h 30'],[180,'3 ore']]);
+ $('fama').innerHTML=op([['50000','Da 50 mila voti in su'],['noti','Molto famosi, oltre 300 mila voti'],['medi','Conosciuti, tra 50 e 300 mila voti'],['pochi','Poco conosciuti, sotto 50 mila voti'],['','Tutti']]);
+ $('paese').innerHTML=op([['','Qualsiasi paese'],...conta('pa').map(([k,n])=>[k,`${nomePaese(k)} (${n})`])]);$('lin').innerHTML=op([['','Qualsiasi lingua'],...conta('ln').map(([k,n])=>[k,`${maiu(nomeLingua(k))} (${n})`])]);
+ $('cr').innerHTML=op([['','Violenza'],['basso','Poca'],['alto','Crudo']]);$('im').innerHTML=op([['','Impegno'],['basso','Facile'],['alto','Alto']]);
+ const m={};for(const c of cat)if(c.n>1e5)for(const x of(c.r+', '+c.c).split(', '))if(x)m[x]=(m[x]||0)+1;
+ $('nomi').innerHTML=Object.entries(m).filter(x=>x[1]>3).sort((a,b)=>b[1]-a[1]).slice(0,500).map(x=>`<option value="${e(x[0])}">`).join('');
+ for(const k of['min','vmax','dal','al','dmin','max','fama','paese','lin','cr','im'])$(k).onchange=x=>{f[k]=typeof DEF[k]==='number'?+x.target.value:x.target.value;
+  for(const[a,b]of Object.values(GRUPPI))if(f[a]>f[b]&&(k===a||k===b))f[k===a?b:a]=DEF[k===a?b:a];filtra()};
+ $('chi').onchange=x=>{f.chi=x.target.value.trim();filtra()}}
+function filtri(){ // riporta i valori nei campi e mostra quelli attivi
+ for(const k of['min','vmax','dal','al','dmin','max','fama','paese','lin','cr','im','chi'])$(k).value=f[k];$('ordine').value=f.ordine;
+ document.querySelectorAll('#modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===f.modo));
+ const G=Object.keys(GENERI).filter(g=>cat.some(c=>haG(c,g)));
+ $('generi').innerHTML=G.map(g=>{const s=f.gsi.includes(g)?'si':f.gno.includes(g)?'no':'';return`<button type="button" data-g="${s}" data-x="${g}" aria-label="${GENERI[g]}: ${s==='si'?'lo voglio':s==='no'?'escluso':'indifferente'}">${maiu(GENERI[g])}</button>`}).join('');
+ $('temi').innerHTML=Object.entries(TEMI).map(([k,t])=>`<button type="button" data-x="${k}" aria-pressed="${f.temi.includes(k)}">${maiu(t)}</button>`).join('');
+ const c=cambiati(),l=[],D=(a,b)=>c.includes(a)||c.includes(b);
+ if(D('min','vmax'))l.push(['voto',f.vmax<10?`Voto da ${voto(f.min)} a ${voto(f.vmax)}`:`Voto da ${voto(f.min)}`]);
+ if(D('dal','al'))l.push(['anni',f.al<2099?`Dal ${f.dal} al ${f.al}`:`Dal ${f.dal}`]);
+ if(D('dmin','max'))l.push(['durata',[f.dmin?'da '+ore(f.dmin):'',f.max<999?'fino a '+ore(f.max):''].filter(Boolean).join(' ')]);
+ f.gsi.forEach(g=>l.push(['si:'+g,maiu(GENERI[g])]));f.gno.filter(g=>!DEF.gno.includes(g)).forEach(g=>l.push(['no:'+g,'Niente '+GENERI[g]]));DEF.gno.filter(g=>!f.gno.includes(g)&&!f.gsi.includes(g)).forEach(g=>l.push(['horror','Anche horror']));
+ f.temi.forEach(t=>l.push(['tema:'+t,maiu(TEMI[t])]));
+ if(f.fama!==DEF.fama)l.push(['fama',{noti:'Molto famosi',medi:'Conosciuti',pochi:'Poco conosciuti'}[f.fama]||'Anche sconosciuti']);
+ if(f.paese)l.push(['paese',nomePaese(f.paese)]);if(f.lin)l.push(['lin','In '+nomeLingua(f.lin)]);if(f.chi)l.push(['chi',f.chi]);
+ if(f.cr)l.push(['cr',f.cr==='alto'?'Crudo':'Poco violento']);if(f.im)l.push(['im',f.im==='alto'?'Da seguire bene':'Facile da seguire']);
+ $('attivi').innerHTML=l.map(([k,t])=>`<button type="button" data-x="${e(k)}">${e(t)}</button>`).join('')+(l.length>1?'<button type="button" data-x="tutto">Azzera</button>':'');
+ $('apri').textContent=$('campi').hidden?`Tutti i filtri${l.length?` (${l.length})`:''}`:'Chiudi i filtri'}
+const ricorda=()=>scrivi('ssg-filtri',f);
+function filtra(){
+ ricorda();filtri();if(!cat.length)return;ferma();mostrati.clear();
+ if(pagina==='sfoglia'){muroN=24;muro();vecchia=true;return}
+ rifai()}
+function rifai(){ // stessa richiesta, filtri nuovi
+ if(vista.fonte==='claude'){const l=(vista.tutti||[...vista.film,...vista.riserva]).filter(i=>passa(idx.get(i),{k:vista.schede?.[i]})&&libero(i));
+  if(l.length){vista.film=l.slice(0,5);vista.riserva=l.slice(5);if(!vista.film.includes(vista.prima))vista.prima=l[0];vecchia=false;disegna();return}}
+ vista.mix?mescola(vista.mix.a,vista.mix.b,vista.mix.w,vista.testo):vista.testo&&vista.fonte==='mia'?mia(vista.testo,new Set(citati(vista.testo))):mia()}
+
 /* ---------- salvataggio ---------- */
-const coda=new Map,attesa=new Map;
-function salva(i,x){ // una scrittura alla volta per film
- if(!db){attesa.set(i,x);return}const p=(coda.get(i)||Promise.resolve()).then(()=>x?db.doc('film/'+i).set({stato:x.s,quando:x.q,titolo:idx.get(i)?.t||'',anno:idx.get(i)?.a||0}):db.doc('film/'+i).delete()).catch(()=>avvisa('Non sono riuscito a salvare. Resta su questo dispositivo.'));coda.set(i,p)}
-function segna(i,s,msg){
- const prima=stati.get(i),x=s&&s!==prima?.s?{s,q:Date.now()}:null;
- x?stati.set(i,x):stati.delete(i);scrivi('ssg-stati',[...stati]);salva(i,x);
- const vecchia=structuredClone(vista);
- if(vista.film.includes(i)&&x&&x.s!=='lista'){ // tolgo la scheda e faccio salire la prossima
-  if(!(f.modo!=='nuovi'&&visto(i)&&x.s!=='no')){vista.film=vista.film.filter(k=>k!==i);
-   const n=vista.riserva.shift()||(vista.fonte==='mia'?scegli(1)[0]?.[1].i:0);if(n){vista.film.push(n);mostrati.add(n)}}}
+const coda=new Map,attesa=new Map,pronte=new Set,fresche=new Map;
+function salva(p,v){ // una scrittura alla volta per documento; aspetta che il database abbia risposto
+ fresche.set(p,[v,Date.now()]);if(!pronte.has(p.split('/')[0])){attesa.set(p,v);return}
+ coda.set(p,(coda.get(p)||Promise.resolve()).then(()=>v?db.doc(p).set(v):db.doc(p).delete()).catch(()=>avvisa('Non sono riuscito a salvare. Resta su questo dispositivo.')))}
+const scheda2=(i,x)=>x?{stato:x.s,quando:x.q,titolo:idx.get(i)?.t||'',anno:idx.get(i)?.a||0,...(x.m?.length?{motivi:x.m}:{}),...(x.pe?{perche:x.pe}:{})}:null;
+function imposta(i,x){
+ const p=stati.get(i);if(x&&p&&!x.m&&!x.pe&&(p.m||p.pe)&&(x.s===p.s||['amato','visto'].includes(x.s)&&['amato','visto'].includes(p.s)))x={...x,m:p.m,pe:p.pe}; // il perché resta se il giudizio non si ribalta
+ x?stati.set(i,x):stati.delete(i);_g=null;scrivi('ssg-stati',[...stati]);salva('film/'+i,scheda2(i,x))}
+const motiva=(i,m,pe)=>{const x=stati.get(i);if(x){const{m:_,pe:__,...r}=x;imposta(i,{...r,m,pe:pe||''});vecchia=true}},
+ salvaR=(id,x)=>{risp.set(id,x);_g=null;scrivi('ssg-risposte',[...risp]);salva('risposte/'+id,{domanda:x.d,opzioni:x.o||[],testo:x.t||'',film:x.film||[],quando:x.q})},
+ salvaP=x=>{prof=x;_g=null;scrivi('ssg-profilo',prof);salva('profilo/gusti',{frase:x.frase||'',cerca:x.cerca||[],evita:x.evita||[],tolte:x.tolte||[],quando:x.q||Date.now()})};
+function segna(i,s){
+ const prima=stati.get(i),x=s&&s!==prima?.s?{s,q:Date.now()}:null,copia=structuredClone(vista);imposta(i,x);
+ if(pagina!=='consigli'&&pagina!=='mescola')vecchia=true;
+ else if(vista.film.includes(i)&&x&&x.s!=='lista'&&!(f.modo!=='nuovi'&&visto(i)&&x.s!=='no')){ // tolgo la scheda e faccio salire la prossima
+  vista.film=vista.film.filter(k=>k!==i);const n=vista.riserva.find(k=>!vista.film.includes(k)&&libero(k))||(vista.fonte==='mia'&&!vista.mix?scegli(1)[0]?.[1].i:0);
+  if(n){vista.riserva=vista.riserva.filter(k=>k!==n);vista.film.push(n);mostrati.add(n)}}
  tutto();
- avvisa(msg||(x?`${breve(idx.get(i).t)}: ${STATI[s].toLowerCase()}`:`${breve(idx.get(i).t)}: tolto`),()=>{prima?stati.set(i,prima):stati.delete(i);scrivi('ssg-stati',[...stati]);salva(i,prima);vista=vecchia;tutto()})}
-function avvisa(t,un){const b=$('toast');b.firstElementChild.textContent=t;b.lastElementChild.hidden=!un;annulla=un;b.hidden=false;clearTimeout(tT);tT=setTimeout(()=>b.hidden=true,7000)}
-const tutto=()=>{disegna();gusti();miei();aggiornaEsito()};
+ avvisa(x?`${nomeB(i)}: ${STATI[s].toLowerCase()}`:`${nomeB(i)}: tolto`,()=>{imposta(i,prima);vista=copia;tutto()})}
+function avvisa(t,un){const b=$('toast'),d=$('finestra');(d.open?d:document.body).append(b);b.firstElementChild.textContent=t;b.lastElementChild.hidden=!un;annulla=un;b.hidden=false;clearTimeout(tT);tT=setTimeout(()=>b.hidden=true,7000)}
+function tutto(){
+ if(pagina==='consigli'||pagina==='mescola')disegna();if(pagina==='sfoglia')muro();if(pagina==='mescola')mixa();
+ if(pagina==='miei'){gusti();miei()}if(pagina==='quiz')ritratto();aggiornaEsito();const d=$('finestra');if(d.open&&d.dataset.t==='scheda')apriScheda(d.dataset.i)}
+
+/* ---------- pagine ---------- */
+function mostra(){
+ document.body.dataset.v=pagina;document.querySelectorAll('[data-per]').forEach(x=>x.hidden=!x.dataset.per.split(' ').includes(pagina));
+ $('vq').placeholder=pagina==='consigli'?'Scrivi un titolo, es. Heat':'Che voto ha? Scrivi un titolo';
+ if(pagina==='mescola')$('stasera').hidden=!vista.mix;
+ document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===pagina?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+async function vai(v){
+ if(!cat.length||!VISTE.includes(v))return;if(voce.on)await zitta();pagina=v;mostra();
+ if(v==='consigli'){umori();if(vecchia&&vista.fonte==='mia'&&!vista.testo&&!vista.mix&&!ctl){mostrati.clear();mia()}else disegna()}
+ if(v==='quiz')quiz();if(v==='mescola'){mixa();if(vista.mix)disegna()}if(v==='sfoglia'){muroN=24;muro()}if(v==='miei'){gusti();miei()}
+ adatta();scrollTo({top:0,behavior:'instant'})}
 
 /* ---------- eventi ---------- */
 $('toast').lastElementChild.onclick=()=>{annulla?.();$('toast').hidden=true};
-$('umori').innerHTML=UMORI.map(u=>`<button type="button" data-k="${u.k}" aria-pressed="false">${u.n}<small>${u.s}</small></button>`).join('');
-$('umori').onclick=x=>{const b=x.target.closest('button');if(!b||!cat.length)return;ferma();if(f.umore!==b.dataset.k||vista.fonte!=='mia'||vista.testo){mostrati.clear()}f.umore=b.dataset.k;mod.clear();ricorda();mia();if(innerWidth<960)$('stasera').scrollIntoView()};
+$('tabs').onclick=x=>{const b=x.target.closest('button');if(b)vai(b.dataset.v)};
+$('invito').onclick=x=>{const b=x.target.closest('[data-vai]');if(b)vai(b.dataset.vai)};
+$('umori').onclick=x=>{const b=x.target.closest('button');if(!b||!cat.length)return;ferma();if(f.umore!==b.dataset.k||vista.fonte!=='mia'||vista.testo)mostrati.clear();f.umore=b.dataset.k;mod.clear();ricorda();mia();if(innerWidth<960)$('titolo').scrollIntoView()};
 $('modo').onclick=x=>{const b=x.target.closest('button');if(!b)return;f.modo=b.dataset.v;filtra()};
-for(const k of['min','dal','max'])$(k).onchange=x=>{f[k]=+x.target.value;filtra()};
-const ricorda=()=>scrivi('ssg-filtri',f);
-function filtra(){ricorda();if(!cat.length)return;mostrati.clear();ferma();mia()}
-function ferma(){if(ctl){const c=ctl;ctl=null;c.abort();occupato(false);$('stasera').removeAttribute('aria-busy')}}
-$('ferma').onclick=()=>{ferma();disegna()};
-$('chiedi').onsubmit=async x=>{x.preventDefault();const t=$('testo').value.trim();if(!t){$('testo').focus();return}if(cat.length){if(domanda(t)&&await daRiquadro(t))return;turni=[];if(vista.fonte==='claude')vista.fonte='mia';chiedi(t)}};
+$('apri').onclick=()=>{const c=$('campi');c.hidden=!c.hidden;$('apri').setAttribute('aria-expanded',!c.hidden);if(cat.length)filtri()};
+const ridai=(id,x)=>$(id).querySelector(`[data-x="${x}"]`)?.focus(); // il fuoco resta sul bottone ridisegnato
+$('generi').onclick=x=>{const g=x.target.closest('button')?.dataset.x;if(!g)return;const s=f.gsi.includes(g)?1:f.gno.includes(g)?2:0;f.gsi=f.gsi.filter(k=>k!==g);f.gno=f.gno.filter(k=>k!==g);if(s===0)f.gsi.push(g);if(s===1)f.gno.push(g);filtra();ridai('generi',g)};
+$('temi').onclick=x=>{const t=x.target.closest('button')?.dataset.x;if(!t)return;f.temi=f.temi.includes(t)?f.temi.filter(k=>k!==t):[...f.temi,t];filtra();ridai('temi',t)};
+$('attivi').onclick=x=>{const k=x.target.closest('button')?.dataset.x;if(!k)return;const[a,b]=k.split(':');
+ if(k==='tutto')Object.assign(f,structuredClone(DEF));else if(GRUPPI[k])GRUPPI[k].forEach(z=>f[z]=DEF[z]);
+ else if(a==='si')f.gsi=f.gsi.filter(z=>z!==b);else if(a==='no')f.gno=f.gno.filter(z=>z!==b);else if(a==='tema')f.temi=f.temi.filter(z=>z!==b);else if(k==='horror')f.gno=[...f.gno,'Horror'];else f[k]=DEF[k];
+ filtra();$('apri').focus({preventScroll:true})};
+$('ordine').onchange=x=>{f.ordine=x.target.value;ricorda();muroN=24;muro()};
+$('ancora').onclick=()=>{const n=muroN;muroN+=24;muro();$('muro').children[n]?.focus({preventScroll:true})};
+function ferma(){if(ctl){const c=ctl;ctl=null;c.abort();occupato(false);$('mstato').textContent='';$('stasera').removeAttribute('aria-busy')}}
+$('ferma').onclick=$('mferma').onclick=()=>{ferma();disegna()};
+$('chiedi').onsubmit=async x=>{x.preventDefault();await zitta();const t=$('testo').value.trim();if(!t){$('testo').focus();return}if(cat.length){if(domanda(t)&&await daRiquadro(t))return;turni=[];if(vista.fonte==='claude')vista.fonte='mia';chiedi(t)}};
 $('testo').onkeydown=x=>{if(x.key==='Enter'&&!x.shiftKey){x.preventDefault();$('chiedi').requestSubmit()}};
-$('insegna').onclick=()=>(document.querySelector(`.film[data-i="${vista.prima}"]`)||$('stasera')).scrollIntoView();
+$('insegna').onclick=()=>(document.querySelector(`#lista [data-i="${vista.prima}"]`)||$('stasera')).scrollIntoView();
 $('affina').onclick=x=>{const b=x.target.closest('button');if(!b||ctl)return;const k=b.dataset.k;
  if(vista.fonte==='claude'&&sample){chiedi(k==='altri'?'Nessuno di questi mi convince: proponimene altri cinque diversi, sempre per la richiesta di prima.':`${b.textContent} rispetto a questi, restando sulla richiesta di prima.`);return}
- if(k==='altri'){mia(vista.testo);if(!vista.film.length){mostrati.clear();disegna()}}
- else{const op={crudo:'leggero',leggero:'crudo'}[k];if(mod.has(k))mod.delete(k);else{mod.add(k);mod.delete(op)}mostrati.clear();mia(vista.testo)}
- $('stasera').scrollIntoView()};
-$('vq').onfocus=$('cerca').onfocus=()=>{if(cat.length)caricaVoti()};
+ if(k==='altri'){rifai();if(!vista.film.length){mostrati.clear();rifai()}}
+ else{const op={crudo:'leggero',leggero:'crudo'}[k];if(mod.has(k))mod.delete(k);else{mod.add(k);mod.delete(op)}mostrati.clear();rifai()}
+ $('titolo').scrollIntoView()};
+$('vq').onfocus=$('cerca').onfocus=$('mcerca').onfocus=()=>{if(cat.length)caricaVoti()};
 $('vq').oninput=()=>{if(cat.length){caricaVoti();rapido()}};
 $('rapido').onsubmit=x=>{x.preventDefault();$('vq').blur()};
-for(const z of[document.querySelector('main'),$('esito')])z.addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;const i=b.closest('[data-i]')?.dataset.i;if(!i)return;
+function agisci(x){const b=x.target.closest('button');if(!b)return;const i=b.closest('[data-i]')?.dataset.i;if(!i||b.closest('#banco,#striscia'))return;
  if(b.dataset.s)segna(i,b.dataset.s);
  else if(b.dataset.a==='visto'){const r=b.closest('.film').querySelector('[data-r]');r.hidden=false;b.closest('.azioni').hidden=true;r.querySelector('button').focus()}
  else if(b.dataset.a==='convinci')convinci(i,b);
  else if(b.dataset.a==='perme')perMe(i,b);
+ else if(b.dataset.a==='scheda')apriScheda(i);
+ else if(b.dataset.a==='perche')apriPerche(i);
  else if(b.dataset.a==='apri'){rap.i=i;rap.toccato=true;esito();$('esito').querySelector('h2').focus({preventScroll:true});$('rapido').scrollIntoView({block:'nearest'})}
- else if(b.dataset.a==='salta'){saltati.add(i);scrivi('ssg-saltati',[...saltati]);gusti()}
- else if(b.dataset.a==='togli')segna(i,null)});
+ else if(b.dataset.a==='togli')segna(i,null)}
+for(const z of[document.querySelector('main'),$('esito'),$('finestra')])z.addEventListener('click',agisci);
+document.addEventListener('click',x=>{const b=x.target.closest('[data-o]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+$('chiudi').onclick=()=>$('finestra').close();
+$('finestra').onclick=x=>{if(x.target===$('finestra'))$('finestra').close()};
+$('finestra').onclose=async()=>{document.body.append($('toast'));if(voce.on)await zitta();$('dentro').innerHTML=''};
+$('dentro').addEventListener('click',async x=>{if(!x.target.closest('[data-q=avanti]'))return;await zitta();const i=$('finestra').dataset.i;motiva(i,presi($('dentro')),$('pt').value.trim());$('finestra').close();tutto();avvisa(`${nomeB(i)}: ho segnato il perché`)});
 $('schede').onclick=x=>{const b=x.target.closest('button');if(b){scheda=b.dataset.k;miei()}};
 $('cerca').oninput=()=>cat.length&&gusti();
+$('mcerca').oninput=()=>cat.length&&mixa();
+$('mix').onclick=x=>{const b=x.target.closest('[data-p]');if(b){mx.attivo=b.dataset.p;mixa();$('mix').querySelector(`[data-p=${mx.attivo}]`).focus()}};
+$('striscia').onclick=x=>{const i=x.target.closest('button')?.dataset.i;if(!i)return;const alt=mx.attivo==='a'?'b':'a';if(mx[alt]===i)mx[alt]=mx[mx.attivo];mx[mx.attivo]=i;mx.attivo=alt;$('mstato').textContent='';mixa();scrivi('ssg-mix',mx)};
+$('peso').onclick=x=>{const b=x.target.closest('button');if(b){mx.w=+b.dataset.w;mixa()}};
+$('mtrova').onclick=()=>cat.length&&!ctl&&mixTrova();
+$('qmodo').onclick=async x=>{const b=x.target.closest('button');if(!b)return;await zitta();qz.modo=b.dataset.v;quiz()};
+$('banco').addEventListener('change',x=>{if(x.target.id==='qperche'){qz.perche=x.target.checked;scrivi('ssg-perche',qz.perche)}});
+$('quiz').addEventListener('click',async x=>{const b=x.target.closest('[data-q],[data-via]');if(!b)return;const q=b.dataset.q;
+ if(b.dataset.via!==undefined){const t=b.dataset.via,p=structuredClone(prof);salvaP({...prof,tolte:[...new Set([...(prof.tolte||[]),t])],cerca:(prof.cerca||[]).filter(y=>y!==t),evita:(prof.evita||[]).filter(y=>y!==t),q:Date.now()});vecchia=true;ritratto();$('ritratto').querySelector('h3').scrollIntoView({block:'nearest'});avvisa('Tolto: non ne tengo più conto',()=>{salvaP({...p,q:Date.now()});ritratto()});return}
+ if(q==='consiglia'){pagina='consigli';vecchia=true;turni=[];if(sample){await vai('consigli');chiedi('Consigliami tu, in base a quello che hai capito dei miei gusti: voglio varietà, non cinque film dello stesso tipo.')}else{vista.testo='';vista.mix=null;vista.fonte='mia';f.umore='X';vai('consigli')}return}
+ if(qz.modo==='intervista'){
+  if(q==='avanti')rispondi();else if(q==='salta'){await zitta();const d=iv.d;if(d)iv.salta.add(d.id.replace(/^g-/,''));iv.d=null;iv.eco='';iv.n++;iv.di=0;quiz(true)}
+  else if(q==='basta'){const c=ivc;ivc=null;iv.attende=false;iv.d=null;iv.di=0;c?.abort();quiz(true)}return}
+ if(STATI[q])votaQ(q);
+ else if(q==='avanti'){await zitta();motiva(qz.i,presi($('banco')),$('qt').value.trim());avantiQ()}
+ else if(q==='salta'){await zitta();avantiQ()}
+ else if(q==='indietro'){await zitta();const[i,p]=qz.storia.pop();imposta(i,p||null);qz.poi=qz.fase==='voto'?qz.i:qz.poi;qz.i=i;qz.fase='voto';qz.n=Math.max(0,qz.n-1);quiz(true)}});
+document.addEventListener('keydown',x=>{
+ if(x.target.matches('textarea')&&x.key==='Enter'&&!x.shiftKey&&['qt','ivt','pt'].includes(x.target.id)){x.preventDefault();x.target.closest('.box').querySelector('[data-q=avanti]').click();return}
+ if(pagina!=='quiz'||qz.modo!=='raffica'||qz.fase!=='voto'||x.target.matches('input:not([type=checkbox]),textarea,select')||x.metaKey||x.ctrlKey||x.altKey||$('finestra').open)return;
+ const v=['amato','visto','no','mai','lista'][x.key-1];if(v){x.preventDefault();votaQ(v)}});
 
 /* ---------- avvio ---------- */
 async function avvia(dati){
- f={...f,...leggi('ssg-filtri',{})};if(!UMORI.some(u=>u.k===f.umore))f.umore='X';
- saltati=new Set(leggi('ssg-saltati',[]));stati=new Map(leggi('ssg-stati',[]));
- for(const k of['min','dal','max'])$(k).value=f[k];stato();
- try{[cat,scelte]=await Promise.all(['catalogo.json','scelte.json'].map(async u=>{const r=await fetch(u);if(!r.ok)throw r;return r.json()}))}
+ const v=leggi('ssg-filtri',{});for(const k in v)if(k in f&&typeof v[k]===typeof f[k])f[k]=v[k];if(!UMORI.some(u=>u.k===f.umore))f.umore='X';
+ stati=new Map(leggi('ssg-stati',[]));for(const i of leggi('ssg-saltati',[]))if(!stati.has(i))stati.set(i,{s:'mai',q:1});
+ risp=new Map(leggi('ssg-risposte',[]));prof=leggi('ssg-profilo',{});conto=leggi('ssg-paragoni',{});qz.perche=leggi('ssg-perche',true);mx={...mx,...leggi('ssg-mix',{})};stato();
+ let extra;
+ try{[cat,scelte,dom,extra]=await Promise.all(['catalogo.json','scelte.json','domande.json','extra.json'].map(async u=>{const r=await fetch(u);if(!r.ok)throw r;return r.json()}))}
  catch{insegna('Intervallo','Ricarica la pagina');$('spiega').textContent='Non riesco a caricare il catalogo dei film. Ricarica la pagina.';return}
- agg=scelte[0].agg;const metti=(k,c)=>{if(k)nomi.has(k)?nomi.get(k).includes(c)||nomi.get(k).push(c):nomi.set(k,[c])};
- for(const c of cat){idx.set(c.i,c);chiavi(c);c.k=norm([c.t,c.o,c.p,c.r,c.c].join(' '));for(const t of[c.t,c.o,c.p,breve(c.t)])if(t){const k=norm(t);metti(k,c);metti(k.replace(/^(the|il|la|lo|l|a) /,''),c)}}
+ for(const x of extra)ex.set(x[0],x);
+ agg=scelte[0].agg;const agg1=(k,c)=>{if(k)nomi.has(k)?nomi.get(k).includes(c)||nomi.get(k).push(c):nomi.set(k,[c])};
+ for(const c of cat){idx.set(c.i,veste(c));chiavi(c);c.k=norm([c.t,c.o,c.p,c.r,c.c].join(' '));for(const t of[c.t,c.o,c.p,breve(c.t)])if(t){const k=norm(t);agg1(k,c);agg1(k.replace(/^(the|il|la|lo|l|a) /,''),c)}}
+ for(const s of scelte){const c=idx.get(s.i);Object.assign(s,{l:c.l,ln:c.ln,pa:c.pa,te:c.te,k:c.k});S.set(s.i,s)}
+ famosi=cat.filter(c=>c.l&&!/Horror/.test(c.g)).sort((a,b)=>b.n-a.n);
  $('fonte').textContent=`Voti IMDb del ${new Date(agg+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}: ${cat.length.toLocaleString('it-IT')} film tra cui scelgo i consigli, ${scelte.length} con scheda scritta apposta, ${scelte[0].tot.toLocaleString('it-IT')} in «Che voto ha?».`;
- if(dati?.vista?.film?.every(i=>idx.has(i))&&dati.vista.film.length){vista=dati.vista;turni=dati.turni||[];$('testo').value=dati.testo||'';dati.mostrati?.forEach(i=>mostrati.add(i));tutto()}
- else{mia();gusti();miei()}
+ campi();if(!idx.has(mx.a))mx.a='';if(!idx.has(mx.b))mx.b='';
+ if(VISTE.includes(dati?.pagina))pagina=dati.pagina;
+ if(dati?.vista?.film?.every(i=>idx.has(i))&&dati.vista.film.length){vista=dati.vista;turni=dati.turni||[];$('testo').value=dati.testo||'';dati.mostrati?.forEach(i=>mostrati.add(i));disegna()}
+ else mia();
+ filtri();umori();if(pagina!=='consigli')vai(pagina);
  if(dati?.vq)$('vq').value=dati.vq;if($('vq').value||document.activeElement===$('vq')){caricaVoti();rapido()}
  collega()}
 async function collega(){
- const c=window.claude;if(!c?.use){dbErr=true;miei();return}
- c.use('sample').then(s=>{sample=s;stato();if(s&&!ctl)disegna();if(s&&rap.q)esito()}).catch(()=>{});
- c.use('dictation').then(detta).catch(()=>{});
- const d=await c.use('db').catch(()=>null);if(!d){dbErr=true;miei();return}
- let primo=true;const t=setTimeout(()=>{dbErr=true;miei()},10000);
- d.collection('film').onSnapshot(s=>{
-  if(s.metadata.fromCache&&primo)return;clearTimeout(t);db=d;dbErr=false;
-  if(s.metadata.hasPendingWrites)return;
-  const n=new Map;s.docs.forEach(x=>{const v=x.data();if(STATI[v?.stato])n.set(x.id,{s:v.stato,q:+v.quando||0})});
-  const uguale=n.size===stati.size&&[...n].every(([k,v])=>stati.get(k)?.s===v.s);
-  const pend=[...attesa];attesa.clear();for(const[i,x]of pend)x?n.set(i,x):n.delete(i); // segnati prima che rispondesse il database
-  stati=n;scrivi('ssg-stati',[...stati]);pend.forEach(([i,x])=>salva(i,x));
-  if(primo){primo=false;if(!uguale&&vista.fonte==='mia'&&!ctl){mostrati.clear();mia(vista.testo)}gusti();miei()}
-  else if(!uguale){gusti();miei()}
- },()=>{clearTimeout(t);db=null;dbErr=true;miei()})}
-function detta(d){
- if(!d)return;const m=$('mic');let base='';m.hidden=false;
- const metti=t=>{$('testo').value=(base+' '+t).trim()};
- d.onPartial(({text})=>metti(text));d.onFinal(({text})=>{metti(text);base=$('testo').value});
- d.onState(({state})=>{const s=state==='listening';m.setAttribute('aria-pressed',s);m.textContent=s?'Ti ascolto…':'Detta'});
- m.onclick=()=>{if(m.getAttribute('aria-pressed')==='true'){d.stop();return}base=$('testo').value;d.start().catch(x=>{if(x?.code==='not_granted')m.hidden=true})}}
+ const c=window.claude;if(!c?.use){dbErr=true;prepara(null);return}
+ c.use('sample').then(s=>{sample=s;stato();if(s&&!ctl&&(pagina==='consigli'||pagina==='mescola'))disegna();if(s&&rap.q)esito()}).catch(()=>{});
+ c.use('dictation').then(prepara).catch(()=>prepara(null));
+ const d=await c.use('db').catch(()=>null);if(!d){dbErr=true;if(pagina==='miei')miei();return}
+ const t=setTimeout(()=>{dbErr=true;if(pagina==='miei')miei()},10000),lista=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];
+ const ascolta=(nome,leggiDoc,fatto)=>d.collection(nome).onSnapshot(s=>{
+  const primo=!pronte.has(nome);if(s.metadata.fromCache&&primo)return;db=d;dbErr=false;if(s.metadata.hasPendingWrites)return;
+  const m=new Map;s.docs.forEach(x=>{const v=leggiDoc(x.data()||{});if(v)m.set(x.id,v)});
+  const pend=[...attesa].filter(([p])=>p.startsWith(nome+'/'));pend.forEach(([p])=>attesa.delete(p)); // scritti prima che rispondesse il database
+  const rec=[...fresche].filter(([p,[,t]])=>p.startsWith(nome+'/')&&Date.now()-t<8000).map(([p,[v]])=>[p,v]); // le risposte rapidissime non si perdono se arriva una copia vecchia
+  pronte.add(nome);fatto(m,[...pend,...rec].map(([p,v])=>[p.split('/')[1],v]),primo);pend.forEach(([p,v])=>salva(p,v))
+ },()=>{pronte.delete(nome);dbErr=true;if(pagina==='miei')miei()});
+ const film=v=>STATI[v.stato]&&{s:v.stato,q:+v.quando||0,...(lista(v.motivi).length?{m:lista(v.motivi)}:{}),...(typeof v.perche==='string'&&v.perche?{pe:v.perche}:{})},
+  rs=v=>typeof v.domanda==='string'&&{d:v.domanda,o:lista(v.opzioni),t:typeof v.testo==='string'?v.testo:'',film:lista(v.film),q:+v.quando||0};
+ ascolta('film',film,(n,pend,primo)=>{
+  clearTimeout(t);for(const[i,x]of pend)x?n.set(i,film(x)):n.delete(i);
+  const firma=m=>JSON.stringify([...m].map(([k,x])=>[k,x.s,x.m||[],x.pe||'']).sort()),diverso=firma(n)!==firma(stati);
+  stati=n;_g=null;scrivi('ssg-stati',[...stati]);if(!diverso){if(primo&&pagina==='miei')miei();return}
+  if(primo&&pagina!=='quiz')umori();
+  if(primo&&vista.fonte==='mia'&&!vista.mix&&!ctl&&pagina==='consigli'){mostrati.clear();mia(vista.testo)}else{vecchia=true;if(pagina==='quiz'){if(qz.fase==='voto'&&!$('banco').contains(document.activeElement))quiz();else ritratto()}else if(!$('finestra').open)tutto()}});
+ ascolta('risposte',rs,(n,pend)=>{for(const[i,x]of pend)if(x)n.set(i,rs(x));risp=n;_g=null;scrivi('ssg-risposte',[...risp]);if(pagina==='quiz')ritratto()});
+ ascolta('profilo',v=>({frase:typeof v.frase==='string'?v.frase:'',cerca:lista(v.cerca),evita:lista(v.evita),tolte:lista(v.tolte),q:+v.quando||0}),(n,pend)=>{prof=pend.length?prof:n.get('gusti')||{};_g=null;scrivi('ssg-profilo',prof);if(pagina==='quiz')ritratto()})}
 const ro=new ResizeObserver(adatta);ro.observe($('insegna'));document.fonts?.ready.then(adatta);
-const h=window.claude?.hot;h?.snapshot?.(()=>({vista,turni,testo:$('testo').value,vq:$('vq').value,mostrati:[...mostrati]}));
+const h=window.claude?.hot;h?.snapshot?.(()=>({vista,turni,pagina,testo:$('testo').value,vq:$('vq').value,mostrati:[...mostrati]}));
 h?.ready?h.ready(avvia):avvia(h?.data??{});
 }
 </script>
